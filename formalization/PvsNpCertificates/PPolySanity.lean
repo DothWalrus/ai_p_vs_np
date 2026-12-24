@@ -179,6 +179,7 @@ theorem exists_inPPoly_not_inP : ∃ L : Language Bool, InPPoly L ∧ ¬ InP L :
   exact not_countable_inPPoly (countable_inP.mono fun L hL => hcon L hL)
 
 #print axioms ofFn_surjective_length
+#print axioms ofFn_injective_bits
 #print axioms inPPoly_iff_lists
 #print axioms eval_le_mul_pow
 #print axioms exists_poly_le_shannon

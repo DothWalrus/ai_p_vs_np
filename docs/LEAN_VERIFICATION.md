@@ -83,6 +83,11 @@ and `Quot.sound`:
   `exists_not_inPPoly`, `not_countable_inPPoly`, `exists_inPPoly_not_inP`.
 - [`Khrapchenko.lean`](../formalization/PvsNpCertificates/Khrapchenko.lean):
   `khrapchenko`, `parity_formula_size`, `exists_formula`.
+- [`LowerBoundSanity.lean`](../formalization/PvsNpCertificates/LowerBoundSanity.lean):
+  `parity_three_formula`, `edges_card_sq_le_sq_mul`, `parity_formulaC_size`,
+  `inP_ssubset_inPPoly`.
+- [`Diagonal.lean`](../formalization/PvsNpCertificates/Diagonal.lean):
+  `diagLanguage`, `diagLanguage_not_inP`.
 - [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean):
   `exists_computedBySize`, `exists_function_with_large_min_size`.
 

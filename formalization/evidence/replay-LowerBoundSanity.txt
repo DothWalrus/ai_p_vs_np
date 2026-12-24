@@ -1,0 +1,9 @@
+'PvsNpCertificates.parity_three_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.parity_one_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.Formula.size_pos' does not depend on any axioms
+'PvsNpCertificates.edges_card_sq_le_sq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.FormulaC.simplify' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.parity_formulaC_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_formulaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.eq_lenLang_of_length_determined' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.inP_ssubset_inPPoly' depends on axioms: [propext, Classical.choice, Quot.sound]

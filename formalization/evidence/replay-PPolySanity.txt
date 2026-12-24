@@ -1,4 +1,5 @@
 'PvsNpCertificates.ofFn_surjective_length' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.ofFn_injective_bits' depends on axioms: [propext, Quot.sound]
 'PvsNpCertificates.inPPoly_iff_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.eval_le_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.exists_poly_le_shannon' depends on axioms: [propext, Classical.choice, Quot.sound]

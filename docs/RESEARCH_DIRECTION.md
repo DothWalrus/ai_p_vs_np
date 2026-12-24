@@ -56,8 +56,8 @@ As of 2026-12-23 the question is stated in Lean (`PEqNP`, `PNeNP`) with P ⊆ NP
 and basic sanity checks proved; see [the progress report](PROGRESS.md). Open
 obligations on the statement itself, from the independent audit:
 
-- an explicit language outside `InP` (the existing proof in `NotAllInP.lean`
-  is by counting), for example via a time-hierarchy argument;
+- an upper bound for the explicit language `diagLanguage` (`Diagonal.lean`),
+  which would turn `diagLanguage_not_inP` into a time-hierarchy theorem;
 - the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
   (`Universal.lean`), but it is an artificial universal language; reducing it
   to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural

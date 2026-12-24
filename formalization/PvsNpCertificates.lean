@@ -22,3 +22,5 @@ public import PvsNpCertificates.Universal
 public import PvsNpCertificates.PPoly
 public import PvsNpCertificates.Khrapchenko
 public import PvsNpCertificates.PPolySanity
+public import PvsNpCertificates.Diagonal
+public import PvsNpCertificates.LowerBoundSanity

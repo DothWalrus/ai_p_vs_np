@@ -159,6 +159,33 @@ On ill-formed strings, membership in `U` is whatever the interpreter returns.
 That does not weaken `exists_npComplete`, whose statement only mentions the
 repository's `NPComplete`.
 
+### An explicit language outside P (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical
+diagonalization.
+
+`NotAllInP.lean` shows by counting that some language is not in P, without
+naming one. [`Diagonal.lean`](../formalization/PvsNpCertificates/Diagonal.lean)
+names one:
+
+```lean
+def diagLanguage : Language Bool := {w | diagFun w = false}
+theorem diagLanguage_not_inP : ¬ InP diagLanguage
+```
+
+`diagFun w` reads `w` as the code of a single-tape transition table (padding
+ignored) and runs the universal interpreter `simF` of `Universal.lean` on that
+table with input `w` itself, step budget `2^|w|` and cell budget `|w|`. It is
+a plain total function with no choice and no quantifier over machines. If a
+polynomial-time machine decided `diagLanguage`, running it on a padded copy of
+its own table would contradict `simF_correct`.
+
+Limits: no upper bound on `diagLanguage` is proved (it is decidable in Lean's
+sense, but no machine deciding it in exponential time is constructed, so this
+is not yet a time-hierarchy theorem); nothing is claimed about NP or P/poly.
+The argument relativizes, so by Baker–Gill–Solovay it cannot by itself bear
+on `PEqNP` or `PNeNP`.
+
 ### Closure properties and coNP (Lean)
 
 Status: **kernel-checked.** Statements independently audited
@@ -312,8 +339,10 @@ connects the circuit model of `Circuits.lean` to the machine classes:
   from the audit: `exists_not_inPPoly` (some language has no polynomial-size
   circuits, so the class is not everything), `not_countable_inPPoly` and
   `exists_inPPoly_not_inP` (the inclusion P ⊆ P/poly is strict: every language
-  determined by input length alone is in P/poly, and there are uncountably
-  many).
+  `{w | |w| ∈ S}` is in P/poly, there are uncountably many of them, and only
+  countably many languages are in P; no explicit language in P/poly outside P
+  is exhibited). `inP_ssubset_inPPoly` in `LowerBoundSanity.lean` states the
+  strict inclusion as one theorem.
 
 No lower bound for a language in NP is proved. Shannon's bound in
 `Circuits.lean` shows only that a hard function exists for each input length,
@@ -325,9 +354,10 @@ argument that would be needed.
 
 ### Khrapchenko's formula lower bound (Lean)
 
-Status: **kernel-checked; prior art (Khrapchenko 1971); not yet independently
-audited.** This is the repository's first lower bound for an explicit
-function.
+Status: **kernel-checked; prior art (Khrapchenko 1971); independently audited**
+([report](../research/reports/2026-12-24-khrapchenko-ppolysanity-independent-audit.md)).
+This is the repository's first lower bound for an explicit function, and it
+is for formula size, not circuit size.
 
 [`Khrapchenko.lean`](../formalization/PvsNpCertificates/Khrapchenko.lean)
 defines De Morgan formulas (binary AND and OR over literals, size = number of
@@ -342,11 +372,21 @@ leaves) and proves:
   bound is not vacuous) and `parity_two_formula` (the bound is attained at
   `n = 2`).
 
-This is the formal counterpart of the inequality that the Python check below
-verifies numerically. The bound is not tight in general: the Python search
-finds minimum size 10 for three-variable parity against the bound 9. The
-method cannot give more than a quadratic bound, concerns formulas rather than
-circuits, and says nothing about P versus NP.
+The Python check below tests this same inequality, in the same formula model,
+on every nonconstant function of three variables; the Lean theorem proves it
+for all formulas and all `n`.
+
+[`LowerBoundSanity.lean`](../formalization/PvsNpCertificates/LowerBoundSanity.lean),
+from the audit, adds: `parity_three_formula` (the Python search's 10-leaf
+witness for three-variable parity is checked in Lean, so 9 ≤ L ≤ 10 there;
+excluding 9 still rests on the Python search alone);
+`edges_card_sq_le_sq_mul` (the quantity `|E|² / (|A|·|B|)` is at most `n²`,
+so this method cannot give more than a quadratic bound);
+`parity_formulaC_size` (allowing constant leaves at no cost does not change
+the bound).
+
+The result concerns formulas rather than circuits and says nothing about P
+versus NP.
 
 ### De Morgan formula sizes for at most three variables (Python)
 
@@ -375,10 +415,11 @@ about growth rates.
 - No superpolynomial circuit lower bound for any language in NP.
 - No circuit lower bound for any explicit function (the only explicit lower
   bound is Khrapchenko's, for formulas).
-- No explicit language has been proved to lie outside `InP`; the existence
-  proof is by counting.
-- No lower bound for any explicit function family has been proved or
-  reproduced beyond three variables.
+- No machine-checked upper bound for the explicit language outside `InP`
+  (`diagLanguage`), hence no time-hierarchy theorem.
+- No lower bound for an explicit function family has been proved other than
+  Khrapchenko's `n²` formula bound for parity; exact minimum formula sizes are
+  computed only up to three variables.
 - No research route has been selected. See
   [the research direction](RESEARCH_DIRECTION.md).
 - `ConstantMachine`, `Determinism`, `Complement`, `PSubsetNP` and `FirstBit`
@@ -390,7 +431,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits), `PPolySanity.lean` (likewise), `Khrapchenko.lean` and the Python formula-size check have had no independent
+  from audits), `LowerBoundSanity.lean` (likewise), `Diagonal.lean` and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.
