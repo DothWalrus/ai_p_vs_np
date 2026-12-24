@@ -10,3 +10,4 @@ public import PvsNpCertificates.FirstBit
 public import PvsNpCertificates.FunctionUnique
 public import PvsNpCertificates.Composition
 public import PvsNpCertificates.NotAllInP
+public import PvsNpCertificates.SingleTape
