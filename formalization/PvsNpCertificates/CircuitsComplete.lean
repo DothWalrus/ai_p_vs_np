@@ -15,7 +15,7 @@ These lemmas originate from the independent audit of 2026-12-24, which noted
 that without them "needs more than k gates" could hold vacuously.
 -/
 
-public section
+@[expose] public section
 
 namespace PvsNpCertificates
 

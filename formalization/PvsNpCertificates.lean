@@ -28,3 +28,4 @@ public import PvsNpCertificates.DiagonalUpper
 public import PvsNpCertificates.FormalConjecturesBridge
 public import PvsNpCertificates.ExpTime
 public import PvsNpCertificates.LeftToSolve
+public import PvsNpCertificates.CircuitSat

@@ -64,6 +64,9 @@ and `Quot.sound`:
 - [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
   `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
   `formal-conjectures` definitions.
+- [`CircuitSat.lean`](../formalization/PvsNpCertificates/CircuitSat.lean):
+  `CircuitSat`, `circuitSat_npComplete`, `pEqNP_iff_inP_circuitSat`,
+  `CSat.encCircuit_mem`.
 - [`ExpTime.lean`](../formalization/PvsNpCertificates/ExpTime.lean): `InEXP`,
   `inEXP_of_inP`, `inEXP_of_inNP`, `exists_inEXP_not_inP`,
   `pNeNP_or_np_ne_exp`.
