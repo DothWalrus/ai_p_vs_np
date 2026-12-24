@@ -126,58 +126,20 @@ InP L` and `inNP_of_singleTapeInNP : SingleTapeInNP L → InNP L`. The tape is
 held on two stacks and each single-tape step costs one multi-stack step; the
 time bound is `3n + 3p(n) + 5`.
 
-So the classes of `Statement.lean` are **at least as large** as the
-single-tape ones. The converse, that a multi-stack machine can be simulated
-on one tape with polynomial overhead, is not proved here. Until it is, the
-equality of the classes still rests on the written audit. The single-tape
-definitions themselves have not been independently reviewed.
+So each class of `Statement.lean` contains the corresponding single-tape
+class: `SingleTapeInP L → InP L` and `SingleTapeInNP L → InNP L`. **This alone
+gives no implication in either direction between `PEqNP` and the single-tape
+statement of P = NP.** That needs the converse inclusions, that a multi-stack
+machine can be simulated on one tape with polynomial overhead, which are not
+proved here. Until they are, the equality of the classes rests on written
+argument.
 
-### Counting Boolean functions (Lean)
-
-Status: **kernel-checked.**
-
-[`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean) proves:
-
-- `card_boolean_functions`: there are exactly `2 ^ 2 ^ n` functions
-  `(Fin n → Bool) → Bool`.
-- `exists_undescribed_function`: for any map from `Fin m` to those functions
-  with `m < 2 ^ 2 ^ n`, some function is outside its range.
-
-This is the pigeonhole step of Shannon's 1949 argument that most Boolean
-functions need large circuits. It is prior art and elementary. The file does
-not define circuits or count them, so it does not yet prove Shannon's bound.
-Shannon's argument is nonconstructive and gives no explicit hard function, so
-even completed it would say nothing about NP.
-
-The recorded axiom report is in
-[`formalization/evidence/counting-axioms.txt`](../formalization/evidence/counting-axioms.txt):
-`propext`, `Classical.choice`, and `Quot.sound` only. It was produced on
-2026-12-23 by compiling this exact source with the same pinned Lean and Mathlib
-revisions. The repository's Lean packages directory is a local link to an
-existing installation of the same pinned revisions; `./formalization/bootstrap.sh`
-has not been run on a fresh clone.
-
-### De Morgan formula sizes for at most three variables (Python)
-
-Status: **computer-assisted finite verification; reproduction of known
-values.**
-
-`research/formula_size.py` computes, for every nonconstant Boolean function of
-three variables, the least number of leaves in a formula over AND, OR and
-literals. The search builds all functions of each size from all splits into
-two smaller sizes, so a function first appears at its minimum size.
-
-The recorded run ([result](../research/formula_size_result.txt)) covers 254
-functions. The largest minimum size is 10, attained only by three-variable
-parity and its negation. Each function's witness formula is re-evaluated
-independently; sizes are checked to be invariant under negation; and
-Khrapchenko's bound is checked exactly over all pairs of subsets. The tests
-compare against a separate unpruned enumeration for small sizes.
-
-The minimality claim rests on the completeness of the search, which is
-reviewed by the tests but not formalized. These values are prior art. Formula
-size is a weaker model than circuit size, and three variables say nothing
-about growth rates.
+The single-tape definitions were independently reviewed
+([report](../research/reports/2026-12-23-single-tape-independent-audit.md)) and
+judged to be the textbook definitions up to conventions that change running
+time by at most a polynomial; that judgement is a written argument, not a Lean
+proof. The review found no feature of the definitions that would make the
+converse false.
 
 ## What has not been done?
 
@@ -196,6 +158,7 @@ about growth rates.
   `Composition.lean`, `NotAllInP.lean`, `FunctionUnique.lean` and the
   definitions of reducibility and NP-completeness were audited likewise
   ([report](../research/reports/2026-12-23-composition-counting-independent-audit.md)).
-  `Counting.lean`, `SingleTape.lean`, `ReductionSanity.lean` and the Python
-  formula-size check have had no independent review.
+  `SingleTape.lean` and `SingleTapeToStack.lean` were audited too. `Counting.lean`,
+  `ReductionSanity.lean` and the Python formula-size check have had no
+  independent review.
 - No language is proved NP-complete.
