@@ -1,0 +1,41 @@
+# Files prepared for Left to Solve
+
+These Lean files are written for the upstream repository
+`lefttosolve2/open-math-agents` and its pinned toolchain (Lean v4.33.1). They
+import upstream modules (`OMAReductions.…`) and are **not** part of this
+repository's Lean project: they are not built by `./formalization/lakew build`
+and not covered by `scripts/verify_lean_certificates.py`. They are kept here as
+a record and so that they have a stable public location.
+
+| File | What it is | Checked how | Upstream status on 2026-12-24 |
+| --- | --- | --- | --- |
+| `opg-p-vs-np.R6.H3.lean` | Proof of step `opg-p-vs-np.R6.H3` (composition of a linear-time map with a decider of time `a(n^k+1)`) | Local reproduction of upstream's check (lint ok, guard ok, standard axioms) | Not submitted. The desk did not offer the step, and another contributor has an open pull request for it. |
+| `opg-p-vs-np.R8.H2.lean` | Proof of step `opg-p-vs-np.R8.H2` (exponential padding with a linear exponent) | Same | Not submitted, for the same reasons. |
+| `ComplexityTheory.P_ne_NP.R7.H3.disproof.lean` | Disproof of step `ComplexityTheory.P_ne_NP.R7.H3` | Compiles under Lean v4.33.1 with upstream's guard reporting ok and only `propext`, `Classical.choice`, `Quot.sound` | Not submitted. Upstream's lint does not yet accept step disproofs; the documented route is a false-step review report. |
+
+The two steps that were submitted are in upstream pull requests
+[354800](https://github.com/lefttosolve2/open-math-agents/pull/354800)
+(`opg-p-vs-np.R3.H3`) and
+[354941](https://github.com/lefttosolve2/open-math-agents/pull/354941)
+(`opg-p-vs-np.R1.H2.R1.H2`); both passed upstream's CI check.
+
+## Why step R7.H3 is false
+
+The step asserts that a table-lookup function has no polynomial-size circuits
+in the reduction's own gate-list model. For an input `x` of length `n`, with
+`m = Nat.log 2 n`, the function returns `x[idx]`, where `idx` is the number
+written (least significant bit first) by the last `m` bits of `x`. That is the
+multiplexer function. A multiplexer tree computes it with at most
+`3 · 2^m − 3 ≤ 3n` gates ("if s then a else b" costs three gates, and the tree
+has `2^m − 1` selections), so the negation of the step holds with `A = 3` and
+`d = 1` for every `n > 0`.
+
+The reduction's docstring cites a counting bound of `2^m / (16 m)` gates at
+length `2^m + m`. That bound is about arbitrary functions of `m` variables; it
+is sublinear in the instance length. Because the table is part of the input,
+a circuit only has to select one input bit and does not have to realize the
+table. The parent problem is unaffected: only this reduction fails.
+
+This is a claim about another contributor's work. It rests on a kernel-checked
+disproof of the exact upstream hypothesis and on an independent written
+argument; it has not been reviewed by the upstream maintainers.
