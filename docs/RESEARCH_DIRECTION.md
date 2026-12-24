@@ -58,11 +58,10 @@ obligations on the statement itself, from the independent audit:
 
 - the general time-hierarchy theorem; `DiagonalUpper.lean` proves only that
   one language is decidable in exponential but not polynomial time;
-- the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
-  (`Universal.lean`), but it is an artificial universal language; reducing it
-  to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural
-  next step. (The circuit model is already connected to the machine classes
-  by `PPoly.lean`.)
+- formula satisfiability (CNF-SAT, 3-SAT). Circuit satisfiability is proved
+  NP-complete in `CircuitSat.lean`, in one unary-reference encoding; a
+  reduction to CNF (Tseitin) and a binary-reference variant are natural next
+  steps, as is a size-bounded translation from codes back to `Circuit`.
 
 ## Candidate first targets
 
