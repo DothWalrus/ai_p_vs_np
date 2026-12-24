@@ -45,6 +45,12 @@ and `Quot.sound`:
 - [`NotAllInP.lean`](../formalization/PvsNpCertificates/NotAllInP.lean):
   `countable_inP`, `countable_inNP`, `exists_not_inP`, `exists_not_inNP`,
   `exists_not_tm2Decidable`.
+- [`ReductionSanity.lean`](../formalization/PvsNpCertificates/ReductionSanity.lean):
+  `not_npHard_empty`, `not_npHard_univ`, `npHard_of_reducible`,
+  `exists_not_inP_not_inNP`.
+- [`SingleTape.lean`](../formalization/PvsNpCertificates/SingleTape.lean):
+  definitions `SingleTapePolyTime`, `SingleTapeInP`, `SingleTapeInNP` on
+  Mathlib's one-tape `TM0`; no equivalence with `InP`/`InNP` is claimed there.
 - [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
   `compComputableInPolyTime`, `polyTimeReducible_refl`,
   `polyTimeReducible_trans`, `inP_of_reducible`, `pEqNP_of_npComplete_inP`,
@@ -56,7 +62,9 @@ and `Quot.sound`:
 No `sorry` or `admit` holes or additional mathematical axioms occur; this was
 checked by text search, warning-free compilation, and the axiom report of each
 explicitly printed declaration. The replay tool checks only declarations with
-a `#print axioms` line, fails on any compiler warning, and fails if a source
+a `#print axioms` line, fails on any compiler warning that Lean prints, rejects
+sources containing the tokens `sorry`, `admit`, `set_option` or
+`native_decide`, and fails if a source
 under `PvsNpCertificates/` is not registered from the root import file. It does
 not tie theorem names in prose to those lines. Recorded
 reports are in [`formalization/evidence/`](../formalization/evidence/). Re-run

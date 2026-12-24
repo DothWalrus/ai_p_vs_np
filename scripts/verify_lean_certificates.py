@@ -67,6 +67,11 @@ def main():
         if not namespaces or any(not (name == namespaces[0]
                                       or '.' not in name) for name in namespaces):
             raise RuntimeError(f"Unexpected namespace layout in {source.name}")
+        # Reject tokens that could hide a hole from the compiler output. This
+        # also rejects them inside comments; reword the comment in that case.
+        forbidden = re.findall(r"\b(?:sorry|admit|set_option|native_decide)\b", content)
+        if forbidden:
+            raise RuntimeError(f"Forbidden token {forbidden[0]!r} in {source.name}")
         declarations = PRINT.findall(content)
         if not declarations:
             raise RuntimeError(f"No explicit axiom checks in {source.name}")
@@ -79,7 +84,7 @@ def main():
         if result.returncode:
             raise RuntimeError(f"Lean failed for {relative}; see {report.relative_to(ROOT)}")
         # A hole in a declaration without a printed axiom line still warns.
-        if re.search(r"\bwarning\b|\bsorry\b", result.stdout):
+        if re.search(r": warning:|declaration uses", result.stdout):
             raise RuntimeError(f"Warnings or holes in {relative}; see {report.relative_to(ROOT)}")
         for declaration in declarations:
             qualified = (declaration if declaration.startswith(namespaces[0] + '.')

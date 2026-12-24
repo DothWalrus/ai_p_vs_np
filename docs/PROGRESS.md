@@ -81,10 +81,11 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 - [`NotAllInP.lean`](../formalization/PvsNpCertificates/NotAllInP.lean):
   `countable_inP`, `countable_inNP`, `exists_not_inP`, `exists_not_inNP`.
   Only countably many languages are in each class, so some language is in
-  neither; the definitions are not trivially everything. The proof shows every
-  machine, including one with infinite work-stack alphabets, is simulated by a
-  machine drawn from a countable family of codes, then applies Cantor's
-  argument. The language is not explicit, and the result says nothing about a
+  neither; the definitions are not trivially everything. The proof shows that
+  every machine computing a Boolean function, including one with infinite
+  work-stack alphabets, has a counterpart in a countable family of codes that
+  accepts exactly the inputs on which the function is true, then applies
+  Cantor's argument. The language is not explicit, and the result says nothing about a
   language in NP that is not in P. `exists_not_tm2Decidable` gives a language
   not decided by any machine of the model in any time.
 - [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
@@ -96,7 +97,16 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
   `inP_of_reducible`, and `pEqNP_iff_npComplete_inP`: for an NP-complete `B`,
   `PEqNP ↔ InP B`. **No language is proved NP-complete**; the Cook–Levin
   theorem is not formalized, so `NPComplete` is not yet known to be
-  satisfiable in this development.
+  satisfiable in this development. `pEqNP_of_npComplete_inP` and
+  `pEqNP_iff_npComplete_inP` are therefore **conditional kernel-checked**:
+  their hypothesis is established for no language. The only reductions
+  exhibited so far are the identity and its compositions, so
+  `PolyTimeReducible A B` has no checked instance with `A ≠ B`.
+- [`ReductionSanity.lean`](../formalization/PvsNpCertificates/ReductionSanity.lean):
+  only the empty language reduces to the empty language and only the full
+  language to the full language, so neither is NP-hard (as with textbook
+  many-one reductions); NP-hardness passes up along reductions; and
+  `exists_not_inP_not_inNP`. These come from the third audit.
 
 These are elementary facts about the definitions. They say nothing about any
 hard language.
@@ -162,7 +172,9 @@ about growth rates.
 - `ConstantMachine`, `Determinism`, `Complement`, `PSubsetNP` and `FirstBit`
   were independently audited for statement-versus-prose agreement
   ([report](../research/reports/2026-12-23-sanity-checks-independent-audit.md)).
-  `Composition.lean`, `NotAllInP.lean`, `FunctionUnique.lean`, the definitions of reducibility
-  and NP-completeness, and the two starter checks have had no independent
-  review beyond the Lean kernel.
+  `Composition.lean`, `NotAllInP.lean`, `FunctionUnique.lean` and the
+  definitions of reducibility and NP-completeness were audited likewise
+  ([report](../research/reports/2026-12-23-composition-counting-independent-audit.md)).
+  `Counting.lean`, `SingleTape.lean`, `ReductionSanity.lean` and the Python
+  formula-size check have had no independent review.
 - No language is proved NP-complete.

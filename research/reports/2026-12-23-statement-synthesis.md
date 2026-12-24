@@ -95,7 +95,9 @@ passes 37 explicit axiom checks.
 - Equivalence of the multi-stack classes with the single-tape textbook ones.
 - No explicit language is proved to lie outside `InP` (existence only).
 - No language is proved NP-complete.
-- `Composition.lean`, `NotAllInP.lean` and `FunctionUnique.lean` have no
-  independent review.
+- `Composition.lean`, `NotAllInP.lean` and `FunctionUnique.lean` were audited
+  afterwards ([report](2026-12-23-composition-counting-independent-audit.md)).
+  The two NP-completeness theorems are conditional: no language is proved
+  NP-complete.
 - `./formalization/bootstrap.sh` has not been run on a fresh clone; the local
   packages directory links to an existing installation of the pinned revisions.
