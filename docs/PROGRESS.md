@@ -170,7 +170,11 @@ that no polynomial-time algorithm inverts on its image. `H1` has no proof
 upstream and, given the other steps, implies P ≠ NP, so it carries the whole
 difficulty of the problem. Independently audited
 ([report](../research/reports/2026-12-24-sat-and-step-r1-independent-audit.md)):
-the statement equals upstream's `H2` token for token and is not vacuous.
+the statement equals upstream's `H2` token for token and is not vacuous. A single-file port passed upstream's `tools/oma.sh check` locally and
+was submitted on 2026-12-24 as
+[pull request 354941](https://github.com/lefttosolve2/open-math-agents/pull/354941);
+the upstream verdict was pending when this was written, and an earlier batch
+pull request from another contributor also covers this step.
 
 Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
 Mathlib. `formal-conjectures` is on Lean v4.36.0 with a different Mathlib, and
