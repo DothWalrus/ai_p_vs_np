@@ -56,8 +56,9 @@ InP, InNP, PEqNP and PNeNP on Mathlib's TM2 polynomial-time machines. This
 is a statement only. Its faithfulness to the textbook definitions is an
 independently reviewed written argument (see research/reports/), NOT YET
 FORMALIZED. ConstantMachine.lean, Determinism.lean, Complement.lean,
-PSubsetNP.lean (P is a subset of NP), FirstBit.lean and Counting.lean are
-KERNEL-CHECKED. See docs/LEAN_VERIFICATION.md for
+PSubsetNP.lean (P is a subset of NP), FirstBit.lean, FunctionUnique.lean,
+Composition.lean (composition, reductions, NP-completeness defined; no
+language proved NP-complete) and Counting.lean are KERNEL-CHECKED. See docs/LEAN_VERIFICATION.md for
 versions, commands, and scope. The formula-size Python computation has no
 Lean formalization. The local packages directory links to an existing
 installation of the pinned revisions; bootstrap has not been run.

@@ -20,6 +20,9 @@ PRINT = re.compile(r"^#print axioms ([A-Za-z0-9_.]+)$", re.M)
 NAMESPACE = re.compile(r"^namespace ([A-Za-z0-9_.]+)$", re.M)
 
 
+ANY_PROJECT_IMPORT = re.compile(r"^.*\bimport\b.*PvsNpCertificates.*$", re.M)
+
+
 def registered_sources():
     seen = set()
     ordered = []
@@ -30,12 +33,21 @@ def registered_sources():
         seen.add(module)
         source = FORMAL.joinpath(*module.split('.')).with_suffix('.lean')
         content = source.read_text(encoding="utf-8")
+        for line in ANY_PROJECT_IMPORT.findall(content):
+            if not IMPORT.fullmatch(line):
+                raise RuntimeError(f"Unrecognized project import in {source.name}: {line}")
         for dependency in IMPORT.findall(content):
             visit(dependency)
         if module != "PvsNpCertificates":
             ordered.append((source, content))
 
     visit("PvsNpCertificates")
+    registered = {source for source, _ in ordered}
+    stray = sorted(path.name for path in (FORMAL / "PvsNpCertificates").rglob("*.lean")
+                   if path not in registered)
+    if stray:
+        raise RuntimeError("Lean sources not registered from the root import file: "
+                           + ", ".join(stray))
     return ordered
 
 
@@ -66,8 +78,12 @@ def main():
         report.write_text(result.stdout, encoding="utf-8")
         if result.returncode:
             raise RuntimeError(f"Lean failed for {relative}; see {report.relative_to(ROOT)}")
+        # A hole in a declaration without a printed axiom line still warns.
+        if re.search(r"\bwarning\b|\bsorry\b", result.stdout):
+            raise RuntimeError(f"Warnings or holes in {relative}; see {report.relative_to(ROOT)}")
         for declaration in declarations:
-            qualified = declaration if '.' in declaration else namespaces[0] + '.' + declaration
+            qualified = (declaration if declaration.startswith(namespaces[0] + '.')
+                         else namespaces[0] + '.' + declaration)
             check(result.stdout, qualified)
             count += 1
         print(f"PASS: {relative}: {len(declarations)} explicit axiom checks")

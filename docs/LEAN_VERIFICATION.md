@@ -40,11 +40,22 @@ and `Quot.sound`:
   `inP_imp_inNP`, `pEqNP_iff_classes_eq`, `verifierOfDecider`.
 - [`FirstBit.lean`](../formalization/PvsNpCertificates/FirstBit.lean):
   `inP_firstBit`, `inNP_firstBit`, `firstBit_ne_empty`, `firstBit_ne_univ`.
+- [`FunctionUnique.lean`](../formalization/PvsNpCertificates/FunctionUnique.lean):
+  `fun_unique`, `same_tm_two_functions`.
+- [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
+  `compComputableInPolyTime`, `polyTimeReducible_refl`,
+  `polyTimeReducible_trans`, `inP_of_reducible`, `pEqNP_of_npComplete_inP`,
+  `pEqNP_iff_npComplete_inP`.
 - [`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean):
   `card_boolean_functions`, `exists_undescribed_function`. These are counting
   facts for Shannon's argument and are independent of the statement above.
 
-No `sorry` or `admit` holes or additional mathematical axioms occur. Recorded
+No `sorry` or `admit` holes or additional mathematical axioms occur; this was
+checked by text search, warning-free compilation, and the axiom report of each
+explicitly printed declaration. The replay tool checks only declarations with
+a `#print axioms` line, fails on any compiler warning, and fails if a source
+under `PvsNpCertificates/` is not registered from the root import file. It does
+not tie theorem names in prose to those lines. Recorded
 reports are in [`formalization/evidence/`](../formalization/evidence/). Re-run
 the checks rather than treating a saved log as a certificate by itself. The
 local packages directory is a link to an existing installation of the pinned

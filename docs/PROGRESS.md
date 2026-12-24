@@ -55,9 +55,16 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
   two-stack machine, `n + 1` steps), so the empty language and the language of
   all bitstrings are in `InP` and in `InNP`. The definitions are not vacuous.
 - [`Determinism.lean`](../formalization/PvsNpCertificates/Determinism.lean):
-  a machine has at most one output and a unique halting time on each input,
-  and never halts in zero steps. So the machine determines the function it is
-  said to compute. These lemmas come from the audit.
+  on each input a machine has at most one output and at most one halting
+  time, and a run that produces an output takes at least one step. These
+  lemmas come from the first audit.
+- [`FunctionUnique.lean`](../formalization/PvsNpCertificates/FunctionUnique.lean):
+  a machine *together with its alphabet identifications* computes at most one
+  Boolean function (`fun_unique`). The bare machine does not determine the
+  function: `same_tm_two_functions` exhibits one machine computing both
+  constant functions under different output labellings. An earlier version of
+  this report claimed the stronger, false statement; the second audit caught
+  it.
 - [`Complement.lean`](../formalization/PvsNpCertificates/Complement.lean):
   if `L` is in `InP` then so is its complement.
 - [`PSubsetNP.lean`](../formalization/PvsNpCertificates/PSubsetNP.lean):
@@ -71,6 +78,16 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 - [`FirstBit.lean`](../formalization/PvsNpCertificates/FirstBit.lean): the
   language of bitstrings whose first bit is 1 is in `InP` and `InNP`, and is
   neither empty nor everything.
+- [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
+  `compComputableInPolyTime`, sequential composition of polynomial-time
+  machines with no extra hypotheses. It rests on `output_length`: a machine's
+  output is at most its input length plus a machine constant times its number
+  of steps. The file then defines `PolyTimeReducible`, `NPHard` and
+  `NPComplete` and proves reducibility is reflexive and transitive,
+  `inP_of_reducible`, and `pEqNP_iff_npComplete_inP`: for an NP-complete `B`,
+  `PEqNP ↔ InP B`. **No language is proved NP-complete**; the Cook–Levin
+  theorem is not formalized, so `NPComplete` is not yet known to be
+  satisfiable in this development.
 
 These are elementary facts about the definitions. They say nothing about any
 hard language.
@@ -133,6 +150,10 @@ about growth rates.
   reproduced beyond three variables.
 - No research route has been selected. See
   [the research direction](RESEARCH_DIRECTION.md).
-- No independent review of the two starter checks or of the sanity-check
-  files has been performed beyond the Lean kernel; only `Statement.lean` was
-  audited by a reviewer.
+- `ConstantMachine`, `Determinism`, `Complement`, `PSubsetNP` and `FirstBit`
+  were independently audited for statement-versus-prose agreement
+  ([report](../research/reports/2026-12-23-sanity-checks-independent-audit.md)).
+  `Composition.lean`, `FunctionUnique.lean`, the definitions of reducibility
+  and NP-completeness, and the two starter checks have had no independent
+  review beyond the Lean kernel.
+- No language is proved NP-complete.

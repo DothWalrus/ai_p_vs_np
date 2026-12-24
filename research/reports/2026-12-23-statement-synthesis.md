@@ -39,7 +39,7 @@ Theorems (all in namespace `PvsNpCertificates`):
 | `inP_complement` | `InP L → InP (complement L)` | `Complement.lean` |
 | `inP_empty`, `inP_univ`, `inNP_empty`, `inNP_univ` | the empty and full languages are in both classes | `ConstantMachine.lean` |
 | `inP_firstBit`, `inNP_firstBit`, `firstBit_ne_empty`, `firstBit_ne_univ` | "first bit is 1" is in both classes and is non-trivial | `FirstBit.lean` |
-| `halting_unique`, `output_unique`, `steps_pos` | a machine has one output and one halting time per input, never zero steps | `Determinism.lean` |
+| `halting_unique`, `output_unique`, `steps_pos` | a machine has at most one output and at most one halting time per input; a run with an output takes at least one step | `Determinism.lean` |
 
 ## Verification level
 
@@ -63,7 +63,7 @@ the others' work. `Determinism.lean` ports the auditor's supporting lemmas.
 `Complement.lean` and the corollary `pEqNP_iff_classes_eq` were added during
 synthesis. The synthesizing agent read the sources for holes, rebuilt the
 project and ran the replay; it did not line-by-line review the 446-line
-P ⊆ NP proof beyond its statements, which is what the kernel check is for.
+P ⊆ NP proof (452 lines after a later corollary was added) beyond its statements, which is what the kernel check is for.
 
 ## Replay
 
@@ -72,16 +72,28 @@ P ⊆ NP proof beyond its statements, which is what the kernel check is for.
 python3 scripts/verify_lean_certificates.py --no-build
 ```
 
-The replay tool was changed to accept a helper namespace nested under the
-project namespace (used by `PSubsetNP.lean`).
+The replay tool was changed to accept additional undotted namespace names
+after the first (used for the helper namespace in `PSubsetNP.lean`); it does
+not check actual nesting.
+
+## Later the same day
+
+A second audit, of the sanity-check files, is in
+[its own report](2026-12-23-sanity-checks-independent-audit.md). It found the
+theorem statements sound and one false documentation claim ("the machine
+determines the function it computes"), now corrected and replaced by
+`fun_unique` and `same_tm_two_functions` in `FunctionUnique.lean`. It also
+listed blind spots in the replay tool; the tool now fails on warnings and on
+unregistered sources. `Composition.lean` adds composition of polynomial-time
+machines, reductions and the definition of NP-completeness; see
+[the progress report](../../docs/PROGRESS.md). The replay now passes 31
+explicit axiom checks.
 
 ## Unresolved
 
 - Equivalence of the multi-stack classes with the single-tape textbook ones.
 - No language is proved to lie outside `InP`.
-- No composition theorem for polynomial-time machines, hence no reductions or
-  NP-completeness yet.
-- The sanity-check files were not reviewed by an independent agent; only the
-  definitions were.
+- No language is proved NP-complete.
+- `Composition.lean` and `FunctionUnique.lean` have no independent review.
 - `./formalization/bootstrap.sh` has not been run on a fresh clone; the local
   packages directory links to an existing installation of the pinned revisions.
