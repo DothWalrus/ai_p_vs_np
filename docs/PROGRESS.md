@@ -146,8 +146,13 @@ upstream to @Ciphore): `lts_PClass_iff`, `lts_NPClass_iff` and
 It also proves `LTS.R3_H3`: the statement of step `opg-p-vs-np.R3.H3` of a
 reduction posted upstream, which the upstream site listed as not yet proved on
 2026-12-24. The statement is proved here for the local copies of the
-definitions; it has not been submitted to or checked by upstream as of this
-writing. It is the textbook padding bound (if `D` is in P then
+definitions. A single-file port to the upstream toolchain (Lean v4.33.1) passed
+upstream's own `tools/oma.sh check` locally ("ACCEPTED: kernel accepted;
+axioms within propext, Classical.choice, Quot.sound") and was submitted on
+2026-12-24 as [pull request 354800](https://github.com/lefttosolve2/open-math-agents/pull/354800)
+by the maintainer's account; the upstream verdict was pending when this was
+written, and another contributor's earlier pull request for the same step was
+also open. It is the textbook padding bound (if `D` is in P then
 `x ↦ D(enc(x) 1^(2^p(|x|)))` is in EXP), a machine-construction fact and not
 progress on the problem. The other unproved step of that reduction, `R3.H1`,
 reads informally as NEXP ⊄ EXP, a well-known open problem.
