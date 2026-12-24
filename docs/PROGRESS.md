@@ -408,8 +408,8 @@ defines `InEXP L := ∃ p, DecidableInTime L (fun n => 2 ^ p.eval n)` and proves
 
 ### Polynomial space: P ⊆ NP ⊆ PSPACE ⊆ EXP (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical.
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-pspace-independent-audit.md)). Classical.
 
 [`PSpace.lean`](../formalization/PvsNpCertificates/PSpace.lean) (about 1250
 lines) defines `SpaceBounded M inp S` (every configuration reachable from the
@@ -427,10 +427,13 @@ machine decides `L`, halting on every input, with its runs space-bounded by
 
 Conventions to know. The space measure is the maximum stack length between
 steps (the sum over stacks is at most a constant factor larger, by
-`SpaceBounded.total_le`); growth inside a single step is not measured, which
-adds at most a machine constant. The input sits on a stack and counts, so
+`SpaceBounded.total_le`); growth inside a single step is not measured; it adds
+at most the machine constant `Composition.pushBound M` (not proved in the
+repository; checked in a scratch Lean file by the independent audit). The input sits on a stack and counts, so
 there is no sublinear space in this model. Halting is required and there is
-no time bound in the definition.
+no time bound in the definition. That this class equals polynomial space on
+single-tape (or work-tape) machines is standard but **not formalized**: the
+single-tape equivalences in this repository are for the time classes only.
 
 PSPACE ⊆ EXP is by counting: a halting deterministic run never repeats a
 configuration, and with stacks bounded by `S` over the finitely many symbols a
