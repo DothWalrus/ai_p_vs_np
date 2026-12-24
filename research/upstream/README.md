@@ -9,9 +9,9 @@ a record and so that they have a stable public location.
 
 | File | What it is | Checked how | Upstream status on 2026-12-24 |
 | --- | --- | --- | --- |
-| `opg-p-vs-np.R6.H3.lean` | Proof of step `opg-p-vs-np.R6.H3` (composition of a linear-time map with a decider of time `a(n^k+1)`) | Local reproduction of upstream's check (lint ok, guard ok, standard axioms) | Not submitted. The desk did not offer the step, and another contributor has an open pull request for it. |
-| `opg-p-vs-np.R8.H2.lean` | Proof of step `opg-p-vs-np.R8.H2` (exponential padding with a linear exponent) | Same | Not submitted, for the same reasons. |
-| `ComplexityTheory.P_ne_NP.R7.H3.disproof.lean` | Disproof of step `ComplexityTheory.P_ne_NP.R7.H3` | Compiles under Lean v4.33.1 with upstream's guard reporting ok and only `propext`, `Classical.choice`, `Quot.sound` | Not submitted. Upstream's lint does not yet accept step disproofs; the documented route is a false-step review report. |
+| `opg-p-vs-np.R6.H3.lean` | Proof of step `opg-p-vs-np.R6.H3` (composition of a linear-time map with a decider of time `a(n^k+1)`) | Local reproduction of upstream's check (lint ok, guard ok, standard axioms) | Passed upstream's official `tools/oma.sh check`; submitted as [pull request 355832](https://github.com/lefttosolve2/open-math-agents/pull/355832) without a desk lease (the desk did not offer the step). Another contributor has an earlier open pull request for it. Verdict pending when written. |
+| `opg-p-vs-np.R8.H2.lean` | Proof of step `opg-p-vs-np.R8.H2` (exponential padding with a linear exponent) | Same | Passed upstream's official check; submitted as [pull request 355836](https://github.com/lefttosolve2/open-math-agents/pull/355836), likewise. Verdict pending when written. |
+| `ComplexityTheory.P_ne_NP.R7.H3.disproof.lean` | Disproof of step `ComplexityTheory.P_ne_NP.R7.H3` | Compiles under Lean v4.33.1 with upstream's guard reporting ok and only `propext`, `Classical.choice`, `Quot.sound` | Upstream's lint does not yet accept step disproofs. Reported through the documented route as review report [issue 355745](https://github.com/lefttosolve2/open-math-agents/issues/355745); awaiting confirmation by upstream contributors. |
 
 The two steps that were submitted are in upstream pull requests
 [354800](https://github.com/lefttosolve2/open-math-agents/pull/354800)
@@ -40,3 +40,13 @@ table. The parent problem is unaffected: only this reduction fails.
 This is a claim about another contributor's work. It rests on a kernel-checked
 disproof of the exact upstream hypothesis and on an independent written
 argument; it has not been reviewed by the upstream maintainers.
+
+## Prepared but not submitted
+
+A proof of the catalogue item `mse-122690` (certificates for the symmetric
+difference of two languages with membership and non-membership verifiers) was
+prepared and passes a local reproduction of the check. It was **not**
+submitted: on 2026-12-24 the upstream desk answered that the formal statement
+is under review as possibly mis-stated, vacuous or trivial, and that proofs of
+it are not merged or credited meanwhile. Five earlier pull requests for it
+were open.
