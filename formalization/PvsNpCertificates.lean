@@ -17,3 +17,4 @@ public import PvsNpCertificates.StackToSingleTape
 public import PvsNpCertificates.Equivalence
 public import PvsNpCertificates.Circuits
 public import PvsNpCertificates.Closure
+public import PvsNpCertificates.CircuitsComplete

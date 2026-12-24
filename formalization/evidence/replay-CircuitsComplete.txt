@@ -1,0 +1,4 @@
+'PvsNpCertificates.xorCircuit_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_computedBySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_computedBySizeLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_function_with_large_min_size' depends on axioms: [propext, Classical.choice, Quot.sound]

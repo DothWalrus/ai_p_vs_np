@@ -2532,6 +2532,9 @@ theorem inNP_inf {A B : Language Bool} (hA : InNP A) (hB : InNP B) : InNP (A ⊓
 #print axioms npComplete_reducible
 #print axioms inCoNP_of_reducible
 #print axioms inNP_sup
+#print axioms mem_inf_iff
+#print axioms mem_sup_iff
+#print axioms reduction_length
 #print axioms inNP_inf
 
 end PvsNpCertificates

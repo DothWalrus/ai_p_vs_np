@@ -74,6 +74,8 @@ and `Quot.sound`:
   `card_circuit`, `shannon_lower_bound`, `exists_function_requiring_size`.
   Shannon's nonconstructive circuit lower bound; independent of the statement
   above.
+- [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean):
+  `exists_computedBySize`, `exists_function_with_large_min_size`.
 
 No `sorry` or `admit` holes or additional mathematical axioms occur; this was
 checked by text search, warning-free compilation, and the axiom report of each

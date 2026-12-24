@@ -116,7 +116,10 @@ hard language.
 
 ### Closure properties and coNP (Lean)
 
-Status: **kernel-checked; not yet independently reviewed.**
+Status: **kernel-checked; `npComplete_of_reducible` and `npComplete_reducible`
+conditional kernel-checked.** Statements independently audited
+([report](../research/reports/2026-12-24-closure-circuits-independent-audit.md));
+the machine simulation proofs rest on the kernel check.
 
 [`Closure.lean`](../formalization/PvsNpCertificates/Closure.lean) (2537 lines)
 proves the standard closure properties:
@@ -128,13 +131,17 @@ proves the standard closure properties:
   NP-complete languages reduce to each other). These remain conditional in
   the sense that no language is proved NP-complete.
 - `InCoNP L` is defined as `InNP (complement L)`. `inCoNP_of_inP` gives
-  P ⊆ NP ∩ coNP; `inNP_iff_inCoNP_of_pEqNP` says P = NP implies NP = coNP;
+  P ⊆ coNP and `inNP_and_inCoNP_of_inP` gives P ⊆ NP ∩ coNP; `inNP_iff_inCoNP_of_pEqNP` says P = NP implies NP = coNP;
   `pNeNP_of_inNP_ne_inCoNP` is the contrapositive, NP ≠ coNP implies P ≠ NP.
 - `inNP_strict`: every NP language has a verifier that rejects certificates
-  longer than its bound. This was needed for `inNP_of_reducible`: the naive
-  argument "run the reduction, then the verifier" is wrong, because a
-  verifier may accept over-long certificates on instances outside the
-  language. The agent that wrote the file found this gap in the task brief.
+  longer than its bound. This is needed for `inNP_of_reducible`, `inNP_sup`
+  and `inNP_inf`. The definition of `InNP` bounds the certificate in the
+  quantifier, so a verifier is unconstrained on certificates longer than
+  `p(|x|)`. In "run the reduction, then the verifier" the new bound is in
+  terms of `|x|` and can exceed `p(|r x|)`, where the old verifier may accept
+  for a non-member. `inNP_strict` shows the bound can always be enforced by
+  the verifier, so the definition is robust. The agent that wrote the file
+  found this gap in the task brief.
   It rests on `lenLe_computable`, a polynomial-time test of
   "certificate length ≤ p(instance length)" for an arbitrary polynomial.
 
@@ -207,13 +214,24 @@ the argument:
 - `card_circuit` counts circuits exactly;
   `shannon_lower_bound`: if `(n + 2 + s + 2s²)^s < 2^(2^n)` then some function
   of `n` inputs has no circuit of size at most `s`.
-- `exists_function_requiring_size`: for every `n ≥ 1` some function of `n`
-  inputs needs more than `2^n / (4n)` gates (natural-number division). The
-  constant 4 is convenient, not optimal.
-- Explicit instances: some 6-input function needs at least 9 gates and some
-  10-input function at least 76.
+- `exists_function_requiring_size`: for every `n ≥ 1` there is a function of
+  `n` inputs such that every circuit computing it has more than `2^n / (4n)`
+  gates (natural-number division). The constant 4 is convenient, not optimal.
+- [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean)
+  proves `exists_computedBySize` (every Boolean function has a circuit, by a
+  disjunctive normal form with no useful size bound), so the bound is not
+  vacuous: `exists_function_with_large_min_size` gives a function whose
+  minimum circuit size exists and exceeds `2^n / (4n)`.
+- Explicit instances: some 6-input function has no circuit with at most 8
+  gates and some 10-input function none with at most 75. Since input gates
+  are counted, a function depending on all `n` inputs trivially needs `2n − 1`
+  gates (11 and 19 here; a written argument, not formalized), so only the
+  10-input instance is informative.
 
-The argument is nonconstructive: it exhibits no hard function. It concerns
+The argument is nonconstructive: it exhibits no hard function. It proves
+existence of one hard function per `n`, not Shannon's "almost all functions",
+and the size measure counts input, constant and NOT gates; in the usual
+measure (non-input gates only) the bound reads `2^n/(4n) − n − 2`. It concerns
 circuits only and is not connected to Turing machines, P, or NP anywhere in
 this repository. There is no matching upper bound. This was the first target
 recommended in [the research direction](RESEARCH_DIRECTION.md).
@@ -256,7 +274,9 @@ about growth rates.
   `Composition.lean`, `NotAllInP.lean`, `FunctionUnique.lean` and the
   definitions of reducibility and NP-completeness were audited likewise
   ([report](../research/reports/2026-12-23-composition-counting-independent-audit.md)).
-  `SingleTape.lean` and `SingleTapeToStack.lean` were audited too. `Counting.lean`,
-  `ReductionSanity.lean` and the Python formula-size check have had no
-  independent review.
+  `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
+  `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
+  audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
+  from audits) and the Python formula-size check have had no independent
+  review.
 - No language is proved NP-complete.
