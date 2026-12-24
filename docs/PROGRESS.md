@@ -114,6 +114,32 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 These are elementary facts about the definitions. They say nothing about any
 hard language.
 
+### Closure properties and coNP (Lean)
+
+Status: **kernel-checked; not yet independently reviewed.**
+
+[`Closure.lean`](../formalization/PvsNpCertificates/Closure.lean) (2537 lines)
+proves the standard closure properties:
+
+- `inP_inf`, `inP_sup`, `inNP_inf`, `inNP_sup`: P and NP are each closed
+  under intersection and union.
+- `inNP_of_reducible`: if `A` reduces to `B` and `B` is in NP then `A` is in
+  NP. With it, `npComplete_of_reducible` and `npComplete_reducible` (any two
+  NP-complete languages reduce to each other). These remain conditional in
+  the sense that no language is proved NP-complete.
+- `InCoNP L` is defined as `InNP (complement L)`. `inCoNP_of_inP` gives
+  P ⊆ NP ∩ coNP; `inNP_iff_inCoNP_of_pEqNP` says P = NP implies NP = coNP;
+  `pNeNP_of_inNP_ne_inCoNP` is the contrapositive, NP ≠ coNP implies P ≠ NP.
+- `inNP_strict`: every NP language has a verifier that rejects certificates
+  longer than its bound. This was needed for `inNP_of_reducible`: the naive
+  argument "run the reduction, then the verifier" is wrong, because a
+  verifier may accept over-long certificates on instances outside the
+  language. The agent that wrote the file found this gap in the task brief.
+  It rests on `lenLe_computable`, a polynomial-time test of
+  "certificate length ≤ p(instance length)" for an arbitrary polynomial.
+
+All of this is textbook material. None of it bears on whether `PEqNP` holds.
+
 ### Equivalence with single-tape machines (Lean)
 
 Status: **kernel-checked in both directions.**
