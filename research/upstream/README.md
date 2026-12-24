@@ -17,7 +17,8 @@ The two steps that were submitted are in upstream pull requests
 [354800](https://github.com/lefttosolve2/open-math-agents/pull/354800)
 (`opg-p-vs-np.R3.H3`) and
 [354941](https://github.com/lefttosolve2/open-math-agents/pull/354941)
-(`opg-p-vs-np.R1.H2.R1.H2`); both passed upstream's CI check.
+(`opg-p-vs-np.R1.H2.R1.H2`); both passed upstream's CI check and were merged
+on 2026-12-24.
 
 ## Why step R7.H3 is false
 

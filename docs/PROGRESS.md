@@ -150,9 +150,9 @@ definitions. A single-file port to the upstream toolchain (Lean v4.33.1) passed
 upstream's own `tools/oma.sh check` locally ("ACCEPTED: kernel accepted;
 axioms within propext, Classical.choice, Quot.sound") and was submitted on
 2026-12-24 as [pull request 354800](https://github.com/lefttosolve2/open-math-agents/pull/354800)
-by the maintainer's account; the upstream verdict was pending when this was
-written, and another contributor's earlier pull request for the same step was
-also open. It is the textbook padding bound (if `D` is in P then
+by the maintainer's account. It passed upstream's CI check and was **merged on
+2026-12-24**. So this statement is now checked by the upstream project against
+its own declarations, not only against the local copies. It is the textbook padding bound (if `D` is in P then
 `x ↦ D(enc(x) 1^(2^p(|x|)))` is in EXP), a machine-construction fact and not
 progress on the problem. The other unproved step of that reduction, `R3.H1`,
 reads informally as NEXP ⊄ EXP, a well-known open problem.
@@ -173,8 +173,7 @@ difficulty of the problem. Independently audited
 the statement equals upstream's `H2` token for token and is not vacuous. A single-file port passed upstream's `tools/oma.sh check` locally and
 was submitted on 2026-12-24 as
 [pull request 354941](https://github.com/lefttosolve2/open-math-agents/pull/354941);
-the upstream verdict was pending when this was written, and an earlier batch
-pull request from another contributor also covers this step.
+it passed upstream's CI check and was **merged on 2026-12-24**.
 
 Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
 Mathlib. `formal-conjectures` is on Lean v4.36.0 with a different Mathlib, and
