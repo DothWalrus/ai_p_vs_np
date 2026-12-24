@@ -235,8 +235,7 @@ theorem exists_expTime_not_polyTime :
 ```
 
 So some language is decidable in time `C · 2^(3n)` but in no polynomial time.
-This file does not define a class EXP; with EXP read as "time `2^(p(n))` for
-a polynomial `p`", this gives P ≠ EXP. `exists_tm2Decidable_not_inP` records
+`ExpTime.lean` (below) defines the class EXP and states this as P ⊊ EXP. `exists_tm2Decidable_not_inP` records
 the weaker fact that some language decided by a machine of the model (no time
 bound) is not in P; so P, the machine-decidable languages and all languages
 are three different collections.
@@ -254,6 +253,24 @@ is a diagonalization-by-simulation argument of the kind that relativizes, and
 by Baker–Gill–Solovay no relativizing argument can settle P versus NP.
 Independently of that, the theorem makes no statement about NP, so it does
 not bear on `PEqNP` or `PNeNP`.
+
+### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical.
+
+[`ExpTime.lean`](../formalization/PvsNpCertificates/ExpTime.lean) (1347 lines)
+defines `InEXP L := ∃ p, DecidableInTime L (fun n => 2 ^ p.eval n)` and proves:
+
+- `inEXP_of_inP` and `inEXP_of_inNP` (also `inEXP_of_inCoNP`): P ⊆ NP ⊆ EXP.
+  The NP case builds one machine that enumerates every certificate up to the
+  length bound with a binary counter and runs the verifier on each, driven by
+  `2^(poly)` units of unary fuel.
+- `exists_inEXP_not_inP`: some language is in EXP and not in P (the diagonal
+  language of `Diagonal.lean`).
+- `pNeNP_or_np_ne_exp : PNeNP ∨ ∃ L, InEXP L ∧ ¬ InNP L`. In words: **P ≠ NP
+  or NP ≠ EXP.** Since P ⊆ NP ⊆ EXP and P ≠ EXP, at least one inclusion is
+  strict. This is a genuine theorem about the statement, and a classical one;
+  it does not say which inclusion is strict.
 
 ### Closure properties and coNP (Lean)
 
