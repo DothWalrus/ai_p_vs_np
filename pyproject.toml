@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-p-vs-np"
+version = "0.1.0"
+description = "Reproducible finite controls and research notes for a P versus NP investigation"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4,<5", "ipykernel>=6,<8"]
+
+[tool.setuptools]
+packages = ["research"]

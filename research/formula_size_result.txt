@@ -1,0 +1,15 @@
+variables: 3
+nonconstant functions: 254
+minimum De Morgan formula size: number of functions
+  1: 6
+  2: 24
+  3: 64
+  4: 30
+  5: 80
+  6: 32
+  8: 16
+  10: 2
+largest minimum size: 10
+parity of all 3 variables: size 10
+  witness: ((x0 & ((x1 & x2) | (~x1 & ~x2))) | (~x0 & ((x1 | x2) & (~x1 | ~x2))))
+PASS: every witness re-evaluates to its function with the stated size; sizes are invariant under negation; Khrapchenko's bound holds.

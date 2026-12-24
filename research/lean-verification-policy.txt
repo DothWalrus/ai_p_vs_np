@@ -1,0 +1,67 @@
+Lean verification requirement for the P versus NP investigation
+===============================================================
+Adopted on 2026-12-23 from the companion Riemann-hypothesis project.
+Applies to subsequent reported results.
+
+Every substantive mathematical result should have a Lean formalization
+attempt accompanying its written argument. Preserve exact statements and
+hypotheses. Keep each result's status explicit:
+
+  KERNEL-CHECKED: built successfully with a pinned Lean/mathlib version,
+  with no unfinished proofs or additional unproved mathematical assumptions.
+
+  CONDITIONAL KERNEL-CHECKED: built successfully but depends on explicitly
+  stated mathematical hypotheses not yet formalized/proved. Report this
+  as an implication from those hypotheses, not a certified unconditional
+  theorem about P, NP, or circuits.
+
+  DRAFT/NOT CHECKED: source exists but was not successfully compiled.
+
+  NOT YET FORMALIZED: no Lean source currently certifies this result.
+
+For each certificate preserve:
+- the source theorem, its exact hypotheses and intended mathematical meaning;
+- lean-toolchain, pinned mathlib revision, and dependency/build metadata;
+- the exact build/replay command and success log;
+- #print axioms output and a review of all nonstandard dependencies;
+- a short plain-language explanation of what was and was not verified.
+
+Do not use sorry/admit or introduce an axiom asserting the desired result.
+Do not silently assume P != NP, the existence of one-way functions, a
+circuit lower bound, a source theorem, or correctness of external
+calculations. Standard Lean/mathlib logical foundations must also be
+disclosed by the axiom listing; their presence is distinct from adding
+unproved mathematical claims.
+
+Definitions are part of every claim. A theorem about a locally defined
+machine or circuit model needs a reviewed account of how that definition
+matches the standard one.
+
+Exhaustive computations need a proved bridge from the computed data to the
+mathematical claim. Merely loading Python PASS output does not certify a
+minimality or lower-bound statement. Prefer certificates that a small
+verified checker can validate. Disclose any additional computation/trust path.
+
+First target
+------------
+Not yet selected by the maintainer. docs/RESEARCH_DIRECTION.md recommends
+completing Shannon's counting bound: define circuits over a fixed basis,
+bound the number of circuits of a given size, and combine that with
+PvsNpCertificates.exists_undescribed_function.
+
+Current status
+--------------
+As of 2026-12-23, formalization/PvsNpCertificates/Counting.lean is
+kernel-checked against the pinned Lean and Mathlib revisions, compiled in
+an existing local installation. This repository's own bootstrap has not
+been run. See docs/LEAN_VERIFICATION.md for versions, commands, and scope.
+The formula-size Python computation has no Lean formalization.
+
+Installation
+------------
+No installation has been authorized for this repository. Ask the maintainer
+before running ./formalization/bootstrap.sh or installing any tool. Check for
+reusable installations first. Prefer project-local configuration and caches;
+preserve existing projects and toolchains, and avoid system-wide or
+shell-profile changes. No paid services, purchased credits, API billing,
+quota resets, or paid external compute are authorized.

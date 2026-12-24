@@ -1,0 +1,119 @@
+# AI-assisted P versus NP research
+
+A collaborative research log, collection of reproducible finite checks, and
+growing Lean formalization project centered on the P versus NP problem.
+
+**This repository does not contain a proof that P ≠ NP or that P = NP. No new
+lower bound, algorithm, or novel theorem is claimed.**
+
+## The idea, without the technical background
+
+Some problems are easy to *check* and seem hard to *solve*. Given a filled-in
+Sudoku grid, confirming that it is correct takes moments; finding the solution
+from a blank grid can take far longer. NP is the class of problems whose
+solutions can be checked quickly. P is the class of problems that can be
+solved quickly. The P versus NP question asks whether these are the same.
+
+Most researchers expect that they differ, but nobody has proved it. Proving it
+means showing that *no* fast method exists, including methods nobody has
+thought of. Picture searching an endless library for a book that might not
+exist: looking along one shelf tells you about that shelf only.
+
+One concrete way to approach the question replaces programs by Boolean
+circuits, networks of AND, OR and NOT gates. If some NP problem needs circuits
+that grow faster than any polynomial, then P ≠ NP. This repository starts from
+the smallest exactly checkable objects of that kind. Checking tiny cases is
+useful for testing our tools, but it cannot establish a statement about all
+input sizes.
+
+Background reading: Cook's
+[Clay problem description](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+and Aaronson's survey [P =? NP](https://www.scottaaronson.com/papers/pnp.pdf).
+
+## What is currently here?
+
+| Work | Status | What it does **not** establish |
+| --- | --- | --- |
+| Counting step of Shannon's argument (`PvsNpCertificates.Counting`) | Lean proof that there are `2^(2^n)` Boolean functions of `n` inputs, and that fewer descriptions than that miss some function | Any bound on the number of circuits of a given size; anything about an explicit function, NP, or P |
+| De Morgan formula sizes for at most 3 variables | Reproducible exhaustive computation with witness formulas and a Khrapchenko cross-check | Any asymptotic bound; anything about circuits or larger input sizes; a new value |
+| Research direction | Survey of known barriers and candidate first targets; **no route has been selected by the maintainer** | A proof strategy |
+
+Read [the progress report](docs/PROGRESS.md) for the evidence and limitations,
+or [the research direction](docs/RESEARCH_DIRECTION.md) for the known barriers
+and the open choice of a first target.
+
+## Run the Python checks
+
+The core verification scripts use Python's standard library. Use Python 3.11
+or newer.
+
+From the repository root:
+
+```bash
+python3 research/formula_size.py
+python3 -m unittest discover -s research -p 'test_*.py' -v
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
+```
+
+The scripts assert the properties they check. A successful run ends without an
+assertion failure.
+
+**Do not run the verification scripts with `python -O` or `PYTHONOPTIMIZE`.**
+Their safety checks require assertions to remain enabled.
+
+These are exhaustive finite computations, not Lean formalizations.
+
+Optional notebook tools can be installed into a virtual environment with
+`python3 -m pip install -e '.[notebook]'`. These tools do not add an interactive
+Lean kernel, and no such kernel is required for the checks above.
+
+## Check the Lean result
+
+The project pins Lean and Mathlib rather than requiring the latest release.
+The explicit bootstrap command installs the missing tools and dependencies;
+it reuses an existing `elan` installation when possible. Lake, Lean's project
+manager, is included with the selected Lean toolchain.
+
+From the repository root:
+
+```bash
+./formalization/bootstrap.sh
+./formalization/lakew build
+./formalization/lakew env lean PvsNpCertificates/Counting.lean
+```
+
+See [the Lean verification guide](docs/LEAN_VERIFICATION.md) for the exact setup,
+version pins, certificate scope, and axiom reports.
+
+The first setup downloads the matching toolchain, dependencies, and precompiled
+Mathlib files. It can require several gigabytes of storage. Do not copy someone
+else's downloaded toolchain into the repository.
+
+Replay all registered source and axiom checks with:
+
+```bash
+python3 scripts/verify_lean_certificates.py
+```
+
+The repository also includes a [manual verification workflow](.github/workflows/verify.yml).
+After publication, a maintainer can start it from GitHub's **Actions** tab. It
+does not run automatically on pushes. No hosted run has been performed as part
+of preparing these files.
+
+## Collaborate
+
+Contributions can improve explanations, independently audit an argument,
+reproduce a check, formalize a lemma in Lean, or investigate one precise open
+step. Proposed changes should be reviewed before being merged. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+Keep large toolchains, caches, credentials, personal session logs, and publisher
+PDFs out of commits. Link to third-party papers and preserve the provenance and
+licenses of external inputs.
+
+## License and attribution
+
+The project's original code and documentation are provided under the
+[Apache License 2.0](LICENSE), unless a file states otherwise. This license does
+not relicense third-party papers, datasets, or dependencies. Cite the original
+mathematical sources and retain required notices when adapting their material.
