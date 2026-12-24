@@ -318,8 +318,44 @@ the binary-reference variant is not formalized.
 Hardness is by a tableau of a single-tape verifier. The reduction's gate list
 is obtained from an existence statement, but its polynomial-time computability
 is proved for every choice of its constants, so nothing depends on the input
-except through the reduction itself. Formula satisfiability (CNF-SAT, 3-SAT)
-is not formalized. The result says nothing about whether `CircuitSat` is in P.
+except through the reduction itself. Formula satisfiability is treated in `CnfSat.lean` (next section). The result
+says nothing about whether `CircuitSat` is in P.
+
+### SAT and 3-SAT are NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Cook 1971, Levin 1973,
+Tseitin 1968; 3-SAT in Karp 1972).
+
+[`CnfSat.lean`](../formalization/PvsNpCertificates/CnfSat.lean) (about 2100
+lines) defines CNF formulas in the standard way (a literal is a sign and a
+variable index, a clause a list of literals, a formula a list of clauses,
+assignments `ℕ → Bool`) and the languages
+
+```lean
+def CnfSat : Language Bool := {w | CnfS.Satisfiable (CnfS.decodeCnf w)}
+def ThreeSat : Language Bool :=
+  {w | (∀ c ∈ CnfS.decodeCnf w, c.length ≤ 3) ∧ CnfS.Satisfiable (CnfS.decodeCnf w)}
+```
+
+and proves `cnfSat_npComplete`, `threeSat_npComplete`,
+`pEqNP_iff_inP_cnfSat` and `pEqNP_iff_inP_threeSat`.
+
+Soundness of the encoding: `decodeCnf (encodeCnf f) = f`, so
+`encodeCnf f ∈ CnfSat ↔ Satisfiable f` for every formula `f`, and likewise for
+`ThreeSat` with the width condition. Conventions to know: variable indices
+are absolute but written in unary; the decoder is total, ignoring everything
+after the last clause terminator, so every bitstring is a code (the empty
+string decodes to the empty, satisfiable formula); `ThreeSat` means at most
+three literals per clause, not exactly three.
+
+Hardness is the Tseitin transformation from `CircuitSat`, computed by a
+finite-state transducer feeding one new generic two-counter machine; all its
+clauses have at most three literals, so the same reduction lands in 3-CNF.
+Membership in NP is obtained by reducing `CnfSat` back to `CircuitSat`, not by
+a direct formula evaluator.
+
+This says nothing about whether SAT is in P.
 
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
@@ -594,5 +630,5 @@ about growth rates.
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
   from audits) and the Python formula-size check have had no independent
   review.
-- Formula satisfiability (CNF-SAT, 3-SAT) is not proved NP-complete; circuit
-  satisfiability is, in one encoding (`CircuitSat.lean`).
+- The NP-completeness results use unary indices and total decoders; binary
+  encodings and exactly-3-literal 3-SAT are not formalized.

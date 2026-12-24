@@ -58,10 +58,9 @@ obligations on the statement itself, from the independent audit:
 
 - the general time-hierarchy theorem; `DiagonalUpper.lean` proves only that
   one language is decidable in exponential but not polynomial time;
-- formula satisfiability (CNF-SAT, 3-SAT). Circuit satisfiability is proved
-  NP-complete in `CircuitSat.lean`, in one unary-reference encoding; a
-  reduction to CNF (Tseitin) and a binary-reference variant are natural next
-  steps, as is a size-bounded translation from codes back to `Circuit`.
+- binary-index encodings of circuits and formulas, exactly-3-literal 3-SAT,
+  and further Karp reductions from `ThreeSat` (`CnfSat.lean`), now that SAT
+  and 3-SAT are proved NP-complete.
 
 ## Candidate first targets
 
