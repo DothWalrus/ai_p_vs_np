@@ -61,7 +61,8 @@ obligations on the statement itself, from the independent audit:
 - the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
   (`Universal.lean`), but it is an artificial universal language; reducing it
   to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural
-  next step and would connect the circuit model to the machine classes.
+  next step. (The circuit model is already connected to the machine classes
+  by `PPoly.lean`.)
 
 ## Candidate first targets
 
@@ -74,9 +75,8 @@ Each is a small, checkable step. None is expected to resolve P versus NP.
    checkable lower-bound certificates rather than trust in search
    completeness. This reproduces known tables and tests whether certificates
    can be made Lean-checkable.
-3. **Formalize a classical restricted lower bound.** For example Khrapchenko's
-   quadratic formula bound for parity, which the Python check already uses as
-   a cross-check.
+3. **Formalize a classical restricted lower bound.** Done on 2026-12-24 for
+   Khrapchenko's quadratic formula bound for parity (`Khrapchenko.lean`).
 4. **Formalize one barrier.** A Lean statement of the Baker–Gill–Solovay
    theorem would require machine and oracle definitions and is substantially
    larger than the items above.
@@ -84,13 +84,19 @@ Each is a small, checkable step. None is expected to resolve P versus NP.
    questions, where recent published work connects lower bounds, learning and
    cryptography. This needs a literature review before any target is named.
 
-Item 1 is complete, and circuits are now connected to the machine classes:
-`pNeNP_of_not_inPPoly` in `PPoly.lean` says an NP language without
-polynomial-size circuits would give `PNeNP`. The formal scaffolding for the
-circuit route is therefore in place; what is missing is any lower-bound idea
-that gets past the barriers above. Recommendation for the maintainer's
-decision: item 3 (Khrapchenko's bound) as a first formalized lower bound for
-an explicit function, or reducing `Universal.U` to circuit satisfiability.
+Items 1 and 3 are complete (`Circuits.lean`, `Khrapchenko.lean`), and circuits
+are connected to the machine classes: `pNeNP_of_not_inPPoly` in `PPoly.lean`
+says an NP language without polynomial-size circuits would give `PNeNP`. The
+basic formal link for the circuit route (general circuits, P ⊆ P/poly, and the
+implication to `PNeNP`) is therefore in place. Restricted circuit classes,
+depth, circuit satisfiability and any explicit NP language presented as a
+family of Boolean functions are not formalized; and what is missing above all
+is any lower-bound idea that gets past the barriers above.
+
+Options for the maintainer's decision: reduce `Universal.U` to circuit
+satisfiability (the tableau in `PPoly.lean` is the core of such a reduction);
+formalize a restricted-model lower bound stronger than Khrapchenko's (for
+example parity not in AC0); or formalize one of the barriers.
 
 ## What would not count as progress
 

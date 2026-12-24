@@ -275,14 +275,17 @@ The argument is nonconstructive: it exhibits no hard function. It proves
 existence of one hard function per `n`, not Shannon's "almost all functions",
 and the size measure counts input, constant and NOT gates; in the usual
 measure (non-input gates only) the bound reads `2^n/(4n) − n − 2`. It concerns
-circuits only and is not connected to Turing machines, P, or NP anywhere in
-this repository. There is no matching upper bound. This was the first target
+circuits only. Its only connection to the machine classes is
+`exists_not_inPPoly` (some language has no polynomial-size circuits); it says
+nothing about any language in NP. There is no matching upper bound. This was the first target
 recommended in [the research direction](RESEARCH_DIRECTION.md).
 
 ### Circuits meet machines: P ⊆ P/poly (Lean)
 
-Status: **kernel-checked; statements confirmed by the synthesizing agent;
-not yet independently audited.** Classical material.
+Status: **kernel-checked; definition and statements independently audited**
+([report](../research/reports/2026-12-24-ppoly-independent-audit.md)); that
+`InPPoly` is textbook P/poly is a reviewed written judgement. Classical
+material.
 
 [`PPoly.lean`](../formalization/PvsNpCertificates/PPoly.lean) (881 lines)
 connects the circuit model of `Circuits.lean` to the machine classes:
@@ -294,18 +297,56 @@ connects the circuit model of `Circuits.lean` to the machine classes:
 - `inPPoly_of_inP : InP L → InPPoly L`. The proof takes a single-tape decider
   (via `Equivalence.lean`) and builds the tableau circuit: one layer of wires
   per time step, encoding the state, head position and cell contents in a
-  window of width `2T + 1`, each next-layer wire a small function of the
-  previous layer.
+  window of width `2T + 1`, each next-layer wire computed from the previous
+  layer with a number of gates linear in `T` (the scanned symbol is recomputed
+  for each wire), about `T³` gates in total; the textbook construction
+  achieves `T²`, which is not needed here.
 - `pNeNP_of_not_inPPoly : InNP L → ¬ InPPoly L → PNeNP`. **This is the
-  statement that makes circuit lower bounds relevant to the question:** a
-  language in NP without polynomial-size circuits would give P ≠ NP.
+  formal link from circuit lower bounds to the question:** a language in NP
+  that, for every polynomial `q`, has some input length with no circuit of at
+  most `q(n)` gates would give P ≠ NP. It is the contrapositive of the
+  previous item; bounds for restricted circuit classes or for functions not
+  tied to an NP language do not enter.
 - `inPPoly_zero`, `inPPoly_top`, `inPPoly_complement`.
+- [`PPolySanity.lean`](../formalization/PvsNpCertificates/PPolySanity.lean),
+  from the audit: `exists_not_inPPoly` (some language has no polynomial-size
+  circuits, so the class is not everything), `not_countable_inPPoly` and
+  `exists_inPPoly_not_inP` (the inclusion P ⊆ P/poly is strict: every language
+  determined by input length alone is in P/poly, and there are uncountably
+  many).
 
-No lower bound is proved. Shannon's hard functions from `Circuits.lean` are
-not known to come from a language in NP, so the two results do not combine
-into anything about `PNeNP`. The natural-proofs barrier in
+No lower bound for a language in NP is proved. Shannon's bound in
+`Circuits.lean` shows only that a hard function exists for each input length,
+without describing one. Gluing such functions gives the language of
+`exists_not_inPPoly`, but nothing places such a language in NP, so the two
+results say nothing about `PNeNP`. The natural-proofs barrier in
 [the research direction](RESEARCH_DIRECTION.md) concerns exactly the kind of
 argument that would be needed.
+
+### Khrapchenko's formula lower bound (Lean)
+
+Status: **kernel-checked; prior art (Khrapchenko 1971); not yet independently
+audited.** This is the repository's first lower bound for an explicit
+function.
+
+[`Khrapchenko.lean`](../formalization/PvsNpCertificates/Khrapchenko.lean)
+defines De Morgan formulas (binary AND and OR over literals, size = number of
+leaves) and proves:
+
+- `khrapchenko`: if a formula `φ` is false on a set `A` of inputs and true on
+  a set `B`, and `E` is the set of pairs in `A × B` differing in exactly one
+  coordinate, then `|E|² ≤ size(φ) · |A| · |B|`.
+- `parity_formula_size`: every formula computing the parity of `n` variables
+  has at least `n²` leaves.
+- `exists_formula` (every function of `n ≥ 1` variables has a formula, so the
+  bound is not vacuous) and `parity_two_formula` (the bound is attained at
+  `n = 2`).
+
+This is the formal counterpart of the inequality that the Python check below
+verifies numerically. The bound is not tight in general: the Python search
+finds minimum size 10 for three-variable parity against the bound 9. The
+method cannot give more than a quadratic bound, concerns formulas rather than
+circuits, and says nothing about P versus NP.
 
 ### De Morgan formula sizes for at most three variables (Python)
 
@@ -332,7 +373,8 @@ about growth rates.
 ## What has not been done?
 
 - No superpolynomial circuit lower bound for any language in NP.
-- No lower bound for any explicit function.
+- No circuit lower bound for any explicit function (the only explicit lower
+  bound is Khrapchenko's, for formulas).
 - No explicit language has been proved to lie outside `InP`; the existence
   proof is by counting.
 - No lower bound for any explicit function family has been proved or
@@ -348,7 +390,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits), `PPoly.lean` and the Python formula-size check have had no independent
+  from audits), `PPolySanity.lean` (likewise), `Khrapchenko.lean` and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.

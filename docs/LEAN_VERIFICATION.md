@@ -79,6 +79,10 @@ and `Quot.sound`:
   above.
 - [`PPoly.lean`](../formalization/PvsNpCertificates/PPoly.lean): `InPPoly`,
   `inPPoly_of_inP`, `pNeNP_of_not_inPPoly`, `inPPoly_complement`.
+- [`PPolySanity.lean`](../formalization/PvsNpCertificates/PPolySanity.lean):
+  `exists_not_inPPoly`, `not_countable_inPPoly`, `exists_inPPoly_not_inP`.
+- [`Khrapchenko.lean`](../formalization/PvsNpCertificates/Khrapchenko.lean):
+  `khrapchenko`, `parity_formula_size`, `exists_formula`.
 - [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean):
   `exists_computedBySize`, `exists_function_with_large_min_size`.
 
