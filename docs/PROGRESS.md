@@ -157,8 +157,15 @@ proves `LTS.R1_H2_R1_H2`, the statement of step `opg-p-vs-np.R1.H2.R1.H2` of
 another upstream reduction (also listed as unproved upstream on 2026-12-24):
 a specific parse-and-compare verifier built from a polynomial-time function
 is itself polynomial-time. Like `R3_H3` it is a machine-construction fact for
-the local copies of the definitions, not progress on the problem; the same
-reduction has a genuinely open hypothesis. Not independently audited.
+the local copies of the definitions, not progress on the problem. That
+reduction derives an exhibited NP language outside P (a normal form of
+P ≠ NP) from three hypotheses. `H3` has a proof file upstream; `H2` is the
+step proved here; `H1` asserts a polynomial-time, length-preserving function
+that no polynomial-time algorithm inverts on its image. `H1` has no proof
+upstream and, given the other steps, implies P ≠ NP, so it carries the whole
+difficulty of the problem. Independently audited
+([report](../research/reports/2026-12-24-sat-and-step-r1-independent-audit.md)):
+the statement equals upstream's `H2` token for token and is not vacuous.
 
 Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
 Mathlib. `formal-conjectures` is on Lean v4.36.0 with a different Mathlib, and
@@ -321,10 +328,12 @@ is proved for every choice of its constants, so nothing depends on the input
 except through the reduction itself. Formula satisfiability is treated in `CnfSat.lean` (next section). The result
 says nothing about whether `CircuitSat` is in P.
 
-### SAT and 3-SAT are NP-complete (Lean)
+### CNF-SAT and 3-SAT are NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Cook 1971, Levin 1973,
+Status: **kernel-checked; independently audited
+([report](../research/reports/2026-12-24-sat-and-step-r1-independent-audit.md)),
+no defect affecting the theorems.** The tactic proofs rest on the kernel
+check alone. Classical (Cook 1971, Levin 1973,
 Tseitin 1968; 3-SAT in Karp 1972).
 
 [`CnfSat.lean`](../formalization/PvsNpCertificates/CnfSat.lean) (about 2100
@@ -344,10 +353,16 @@ and proves `cnfSat_npComplete`, `threeSat_npComplete`,
 Soundness of the encoding: `decodeCnf (encodeCnf f) = f`, so
 `encodeCnf f ∈ CnfSat ↔ Satisfiable f` for every formula `f`, and likewise for
 `ThreeSat` with the width condition. Conventions to know: variable indices
-are absolute but written in unary; the decoder is total, ignoring everything
-after the last clause terminator, so every bitstring is a code (the empty
-string decodes to the empty, satisfiable formula); `ThreeSat` means at most
-three literals per clause, not exactly three.
+are absolute but written in unary. The decoder is total: every bitstring
+decodes to a formula, and a string has the same membership as the canonical
+code of that formula. A literal cut short by the end of the string and the
+literals of a final clause that is never closed are dropped. A `false` at a
+token boundary always closes a clause, so a stray `false` after a well-formed
+code adds an empty clause and makes the formula unsatisfiable. The empty
+string decodes to the empty, satisfiable formula. `ThreeSat` means at most
+three literals per clause, not exactly three; clauses of width 0 to 2 and
+repeated literals are allowed, and the exactly-three variant is not
+formalized.
 
 Hardness is the Tseitin transformation from `CircuitSat`, computed by a
 finite-state transducer feeding one new generic two-counter machine; all its

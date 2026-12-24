@@ -74,6 +74,9 @@ and `Quot.sound`:
   `inEXP_of_inP`, `inEXP_of_inNP`, `inEXP_of_inCoNP`, `inEXP_complement`,
   `exists_inEXP_not_inP`, `pNeNP_or_np_ne_exp`, `pNeNP_or_np_ssubset_exp`,
   `DecidableInTime.mono`.
+- [`LeftToSolveR1.lean`](../formalization/PvsNpCertificates/LeftToSolveR1.lean):
+  `LTS.R1_H2_R1_H2`, for the local copy (`LTS`) of the Left to Solve
+  definitions.
 - [`LeftToSolve.lean`](../formalization/PvsNpCertificates/LeftToSolve.lean):
   `LTS.R3_H3`, `lts_PClass_iff`, `lts_NPClass_iff`, `lts_main_iff` for a local
   copy (`LTS`) of the Left to Solve `opg-p-vs-np` definitions.
