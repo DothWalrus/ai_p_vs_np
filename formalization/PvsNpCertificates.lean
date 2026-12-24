@@ -27,3 +27,4 @@ public import PvsNpCertificates.LowerBoundSanity
 public import PvsNpCertificates.DiagonalUpper
 public import PvsNpCertificates.FormalConjecturesBridge
 public import PvsNpCertificates.ExpTime
+public import PvsNpCertificates.LeftToSolve

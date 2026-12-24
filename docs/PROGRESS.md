@@ -134,6 +134,18 @@ finite-state transducers. Consequences for the copied classes include
 `fc_P_subset_NP`, `fc_coP_eq_P`, `fc_P_ne_NP_of_NP_ne_coNP`,
 `fc_exists_npComplete` and `fc_P_ne_NP_of_not_inPPoly`.
 
+[`LeftToSolve.lean`](../formalization/PvsNpCertificates/LeftToSolve.lean) does
+the same for the statement of the Left to Solve problem `opg-p-vs-np`
+(definitions copied verbatim into the namespace `LTS`; statement credited
+upstream to @Ciphore): `lts_PClass_iff`, `lts_NPClass_iff` and
+`lts_main_iff : LTS.PClass ≠ LTS.NPClass ↔ PNeNP`. It also proves `LTS.R3_H3`,
+an open step of an upstream reduction of that problem: padding the input of a
+polynomial-time decider with exactly `2^p(n)` bits gives a function decidable
+in time `2^q(n)`. That step is a machine-construction fact, not progress on
+the problem; the reduction's remaining hypothesis is NEXP ⊄ EXP, which is
+open. Whether and how this is contributed upstream is the maintainer's
+decision; nothing has been submitted as of this writing.
+
 Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
 Mathlib, while upstream is on v4.36.0. That the copies mean the same as the
 upstream declarations rests on reading the texts side by side, not on a
