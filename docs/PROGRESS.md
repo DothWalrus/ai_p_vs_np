@@ -189,9 +189,12 @@ a padded copy of its own table contradicts itself, by `simF_correct` and
 uniqueness of the halting configuration.
 
 [`DiagonalUpper.lean`](../formalization/PvsNpCertificates/DiagonalUpper.lean)
-(995 lines; kernel-checked, **not yet independently audited**) supplies the
-upper bound. It defines `DecidableInTime L T` (some machine of the model
-decides `L` with time function exactly `T`), proves
+(995 lines; kernel-checked; independently audited,
+[report](../research/reports/2026-12-24-diagonal-upper-independent-audit.md))
+supplies the upper bound. It defines `DecidableInTime L T` (some machine of
+the model decides `L` and halts within `T(n)` steps on every input of length
+`n`; the bound is an upper bound, so the property is monotone in `T`, as the
+audit checked), proves
 `inP_iff_decidableInTime : InP L ↔ ∃ p, DecidableInTime L (fun n => p.eval n)`,
 and then
 
@@ -203,8 +206,12 @@ theorem exists_expTime_not_polyTime :
       ∀ p : Polynomial ℕ, ¬ DecidableInTime L (fun n => p.eval n)
 ```
 
-So some language is decidable in time `C · 2^(3n)` but in no polynomial time:
-exponential time strictly contains polynomial time for this machine model.
+So some language is decidable in time `C · 2^(3n)` but in no polynomial time.
+This file does not define a class EXP; with EXP read as "time `2^(p(n))` for
+a polynomial `p`", this gives P ≠ EXP. `exists_tm2Decidable_not_inP` records
+the weaker fact that some language decided by a machine of the model (no time
+bound) is not in P; so P, the machine-decidable languages and all languages
+are three different collections.
 The constant `C` is existential and not computed; the exponent 3 is not
 claimed optimal. The decider pads the input with `2^n` clock marks using a
 hand-written doubling machine and then runs the universal interpreter's
@@ -465,7 +472,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits), `DiagonalUpper.lean` and the Python formula-size check have had no independent
+  from audits) and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.

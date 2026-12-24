@@ -58,7 +58,6 @@ obligations on the statement itself, from the independent audit:
 
 - the general time-hierarchy theorem; `DiagonalUpper.lean` proves only that
   one language is decidable in exponential but not polynomial time;
-- independent review of `DiagonalUpper.lean`;
 - the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
   (`Universal.lean`), but it is an artificial universal language; reducing it
   to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural

@@ -42,8 +42,9 @@ Details, exact statements and limitations are in
   unregistered sources.
 - **Independently audited (statements against prose, definitions against
   textbook notions, hole searches):** ten audit reports in this directory
-  cover every source except `ReductionSanity`, `CircuitsComplete` (both
-  ported from audit appendices) and `DiagonalUpper` (written last).
+  (eleven with the later `DiagonalUpper` audit) cover every source except `ReductionSanity`, `CircuitsComplete` (both
+  ported from audit appendices). `DiagonalUpper` was audited the following
+  session ([report](2026-12-24-diagonal-upper-independent-audit.md)).
 - **Reviewed written judgement only:** that `SingleTape.lean`'s definitions
   are the textbook P and NP, that `Circuit` is an acceptable circuit model,
   and that `InPPoly` is textbook P/poly.
@@ -88,5 +89,4 @@ correction is in the relevant audit report; the main ones:
 - The Cook–Levin theorem for SAT or circuit satisfiability.
 - Any circuit lower bound for a language in NP; any formalized barrier.
 - The general time-hierarchy theorem.
-- Independent review of `DiagonalUpper.lean`.
 - A fresh-clone bootstrap.
