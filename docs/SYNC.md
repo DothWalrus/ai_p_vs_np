@@ -1,15 +1,14 @@
-# Repository sync
+# Automatic repository sync
 
-**No remote is configured for this repository yet, and no automatic sync has
-been authorized for it.** Agents commit completed work locally after the
-relevant checks. Nothing is pushed until the maintainer creates the remote,
-adds it as `origin`, and confirms that the procedure below applies here.
+The maintainer has authorized publishing completed project changes to `main`
+on `origin` (`DothWalrus/ai_p_vs_np`), confirmed 2026-12-23. Agents pull before
+editing, commit completed work after the relevant checks, and push.
 
 Sync does Git maintenance only. It does not authorize additional research
 outside the separately configured research window, consume paid credits, or
 change the mathematical verification requirements.
 
-## Procedure once a remote is confirmed
+## Procedure
 
 1. Confirm the expected repository, `origin`, and `main` branch. If another
    worker is editing, the index already contains staged work, a Git lock exists,

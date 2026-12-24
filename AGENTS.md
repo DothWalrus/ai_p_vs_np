@@ -22,14 +22,15 @@ research reports.
 
 ## Git and verification
 
-No remote is configured yet. Commit completed, checked work locally on `main`.
-Do not create a remote, push, or publish until the maintainer configures
-`origin` and confirms [the sync procedure](docs/SYNC.md) for this repository.
+The maintainer authorizes automatic Git pull, commits, and push for completed
+project work (confirmed 2026-12-23). Use the existing `origin` remote and `main`
+branch. Follow [the sync procedure](docs/SYNC.md); stop and report conflicts
+rather than overwriting collaborators' work.
 
-Before editing, inspect Git status. Coordinate workers so only one agent
-performs Git mutations, and do not commit another worker's unfinished changes.
-After completing and checking a change, review the diff and commit the intended
-files explicitly.
+Before editing, inspect Git status and pull. Coordinate workers so only one
+agent performs Git mutations, and do not commit another worker's unfinished
+changes. After completing and checking a change, review the diff, commit the
+intended files explicitly, and push.
 
 Keep credentials, personal logs, publisher PDFs, toolchains, and caches out of
 Git. Do not force-push or automatically resolve merge conflicts. Repository
