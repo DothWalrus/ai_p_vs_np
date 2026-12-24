@@ -53,15 +53,16 @@ Current status
 --------------
 As of 2026-12-23, formalization/PvsNpCertificates/Statement.lean states
 InP, InNP, PEqNP and PNeNP on Mathlib's TM2 polynomial-time machines. This
-is a statement only. Its faithfulness to the textbook definitions is an
-independently reviewed written argument (see research/reports/), NOT YET
-FORMALIZED. ConstantMachine.lean, Determinism.lean, Complement.lean,
-PSubsetNP.lean (P is a subset of NP), FirstBit.lean, FunctionUnique.lean,
-Composition.lean (composition, reductions, NP-completeness defined; no
-language proved NP-complete), NotAllInP.lean (some language is in neither
-class, by counting) and Counting.lean are KERNEL-CHECKED. See docs/LEAN_VERIFICATION.md for
-versions, commands, and scope. The formula-size Python computation has no
-Lean formalization. The local packages directory links to an existing
+is a statement only; neither PEqNP nor PNeNP is proved. Equivalence.lean
+proves, KERNEL-CHECKED, that these classes and statements coincide with the
+single-tape (TM0) definitions of SingleTape.lean. That the single-tape
+definitions are the textbook ones is an independently reviewed written
+judgement (research/reports/), which cannot be formalized further.
+All other registered sources are KERNEL-CHECKED; the two NP-completeness
+theorems in Composition.lean are CONDITIONAL KERNEL-CHECKED, since no
+language is proved NP-complete. See docs/LEAN_VERIFICATION.md for versions,
+commands, and scope. The formula-size Python computation has no Lean
+formalization. The local packages directory links to an existing
 installation of the pinned revisions; bootstrap has not been run.
 
 Installation

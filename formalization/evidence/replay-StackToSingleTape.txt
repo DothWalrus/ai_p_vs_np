@@ -1,0 +1,8 @@
+'PvsNpCertificates.StackToSingleTape.steps_sim' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.StackToSingleTape.tm1to0_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.StackToSingleTape.tm2to1_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.StackToSingleTape.package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.StackToSingleTape.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.singleTape_of_tm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.singleTapeInP_of_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.singleTapeInNP_of_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]

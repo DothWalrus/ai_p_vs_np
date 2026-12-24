@@ -14,10 +14,16 @@ defines `InP`, `InNP`, `PEqNP` ("every language in NP is in P") and `PNeNP`
 Mathlib's `Turing.TM2ComputableInPolyTime`, and proves `PNeNP ↔ ¬ PEqNP`.
 
 **Status: a statement, not a theorem.** Neither `PEqNP` nor `PNeNP` is proved.
-The definitions typecheck; that they capture textbook P and NP is supported by
-[an independent written audit](../research/reports/2026-12-23-statement-independent-audit.md),
-not by a Lean proof. The model is a multi-stack machine with these features,
-all judged harmless by the audit:
+
+The definitions use a multi-stack machine. [`Equivalence.lean`](../formalization/PvsNpCertificates/Equivalence.lean)
+proves that they agree with single-tape definitions
+([`SingleTape.lean`](../formalization/PvsNpCertificates/SingleTape.lean), on
+Mathlib's `TM0`): `inP_iff_singleTapeInP`, `inNP_iff_singleTapeInNP`,
+`pEqNP_iff_singleTapePEqNP`, `pNeNP_iff_singleTapePNeNP`. That the single-tape
+definitions are the textbook ones is an independently reviewed written
+judgement; see the audits in [`research/reports/`](../research/reports/).
+
+Features of the multi-stack model worth knowing when building machines:
 
 - only the input stack's alphabet is required to be finite, but finitely many
   internal states and a finite program mean only finitely many symbols can
@@ -52,8 +58,9 @@ and `Quot.sound`:
   definitions `SingleTapePolyTime`, `SingleTapeInP`, `SingleTapeInNP` on
   Mathlib's one-tape `TM0`; no equivalence with `InP`/`InNP` is claimed there.
 - [`SingleTapeToStack.lean`](../formalization/PvsNpCertificates/SingleTapeToStack.lean):
-  `tm2_of_singleTape`, `inP_of_singleTapeInP`, `inNP_of_singleTapeInNP`. One
-  inclusion only.
+  `tm2_of_singleTape`, `inP_of_singleTapeInP`, `inNP_of_singleTapeInNP`.
+- [`StackToSingleTape.lean`](../formalization/PvsNpCertificates/StackToSingleTape.lean):
+  `singleTape_of_tm2`, `singleTapeInP_of_inP`, `singleTapeInNP_of_inNP`.
 - [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
   `compComputableInPolyTime`, `polyTimeReducible_refl`,
   `polyTimeReducible_trans`, `inP_of_reducible`, `pEqNP_of_npComplete_inP`,

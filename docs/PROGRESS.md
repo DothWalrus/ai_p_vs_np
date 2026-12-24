@@ -19,8 +19,9 @@ objects; a proof must cover every input size and every possible algorithm.
 
 ### Statement of P versus NP (Lean)
 
-Status: **definitions kernel-checked as Lean terms; faithfulness to the
-textbook definitions independently reviewed in writing, not formalized.**
+Status: **definitions kernel-checked as Lean terms and proved equivalent to
+single-tape definitions; that those are the textbook definitions is an
+independently reviewed written judgement.**
 
 [`Statement.lean`](../formalization/PvsNpCertificates/Statement.lean) defines,
 for languages of bitstrings (`Language Bool`):
@@ -43,7 +44,9 @@ what one step is, the halting convention, encodings, quantifier structure) and
 found no defect. Its conclusion that these classes equal textbook P and NP is
 a reviewed written argument. Until a simulation is formalized, describe
 `PEqNP` as "P = NP for Mathlib's multi-stack model, believed equivalent to the
-textbook statement by a reviewed but unformalized argument".
+textbook statement by a reviewed but unformalized argument". **Update, later
+the same day:** the simulation is now formalized in both directions; see
+"Equivalence with single-tape machines" below.
 
 ### Sanity checks on the statement (Lean)
 
@@ -111,40 +114,49 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 These are elementary facts about the definitions. They say nothing about any
 hard language.
 
-### Comparison with single-tape machines (Lean)
+### Equivalence with single-tape machines (Lean)
 
-Status: **one direction kernel-checked; the converse is open.**
+Status: **kernel-checked in both directions.**
 
 [`SingleTape.lean`](../formalization/PvsNpCertificates/SingleTape.lean) defines
 `SingleTapePolyTime`, `SingleTapeInP` and `SingleTapeInNP` on Mathlib's `TM0`:
 one two-way infinite tape, finite alphabet with a blank, finitely many states,
 one move or one write per step, answer given by the halting state.
 
-[`SingleTapeToStack.lean`](../formalization/PvsNpCertificates/SingleTapeToStack.lean)
-proves `tm2_of_singleTape`, and hence `inP_of_singleTapeInP : SingleTapeInP L →
-InP L` and `inNP_of_singleTapeInNP : SingleTapeInNP L → InNP L`. The tape is
-held on two stacks and each single-tape step costs one multi-stack step; the
-time bound is `3n + 3p(n) + 5`.
+- [`SingleTapeToStack.lean`](../formalization/PvsNpCertificates/SingleTapeToStack.lean)
+  proves `tm2_of_singleTape`: a single-tape machine is simulated by a
+  multi-stack machine holding the tape on two stacks, in time `3n + 3p(n) + 5`.
+- [`StackToSingleTape.lean`](../formalization/PvsNpCertificates/StackToSingleTape.lean)
+  proves the converse `singleTape_of_tm2`. It reuses Mathlib's untimed
+  `TM2to1` and `TM1to0` translations and adds what they lack: step counts
+  (one multi-stack step costs a number of tape steps linear in the stack
+  heights, giving a quadratic bound overall), reduction to finite stack
+  alphabets via the normalisation in `NotAllInP.lean`, restriction to a finite
+  set of states, conversion of the raw input tape, and reading the answer into
+  a halting state.
+- [`Equivalence.lean`](../formalization/PvsNpCertificates/Equivalence.lean)
+  concludes `inP_iff_singleTapeInP`, `inNP_iff_singleTapeInNP`,
+  `pEqNP_iff_singleTapePEqNP` and `pNeNP_iff_singleTapePNeNP`.
 
-So each class of `Statement.lean` contains the corresponding single-tape
-class: `SingleTapeInP L → InP L` and `SingleTapeInNP L → InNP L`. **This alone
-gives no implication in either direction between `PEqNP` and the single-tape
-statement of P = NP.** That needs the converse inclusions, that a multi-stack
-machine can be simulated on one tape with polynomial overhead, which are not
-proved here. Until they are, the equality of the classes rests on written
-argument.
+So `PEqNP` holds exactly when every language with a polynomial-time
+single-tape verifier has a polynomial-time single-tape decider. The statement
+no longer depends on the choice of Mathlib's multi-stack model.
 
-The single-tape definitions were independently reviewed
+What still rests on a written argument rather than Lean: that the single-tape
+definitions in `SingleTape.lean` are the textbook ones. They were
+independently reviewed
 ([report](../research/reports/2026-12-23-single-tape-independent-audit.md)) and
-judged to be the textbook definitions up to conventions that change running
-time by at most a polynomial; that judgement is a written argument, not a Lean
-proof. The review found no feature of the definitions that would make the
-converse false.
+judged to be so up to conventions that change running time by at most a
+polynomial (one move or one write per step; two-way tape; tagged pair
+encoding for the verifier). There is no further formal object to compare
+against: at this point the definitions simply have to be read.
+
+`StackToSingleTape.lean` (1004 lines) and `Equivalence.lean` have been checked
+by the Lean kernel and searched for holes, but their statements have not been
+reviewed by an independent agent.
 
 ## What has not been done?
 
-- No Lean proof that every language in the multi-stack `InP` or `InNP` is in
-  the single-tape class (the other inclusion is proved).
 - No circuit model has been formalized.
 - No explicit language has been proved to lie outside `InP`; the existence
   proof is by counting.

@@ -24,8 +24,9 @@ independent written audit judged each harmless for the classes defined here:
   on the output stack.
 
 This file only *states* the question. It proves neither `PEqNP` nor `PNeNP`.
-The definitions are the claim: they have not been proved equivalent to the
-textbook single-tape definitions, and Mathlib does not contain such a proof.
+`Equivalence.lean` proves that these classes equal the classes defined with
+single-tape Turing machines in `SingleTape.lean`, and that `PEqNP` and `PNeNP`
+are equivalent to their single-tape forms.
 -/
 
 @[expose] public section
