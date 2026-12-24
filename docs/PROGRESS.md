@@ -113,14 +113,17 @@ hard language.
 
 ### Agreement with other formal statements (Lean)
 
-Status: **kernel-checked; not yet independently audited.**
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-exptime-bridges-independent-audit.md)),
+including a `diff` of the copied definitions against upstream.
 
 [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean)
 compares this repository's definitions with those of Google DeepMind's
-`formal-conjectures` project (the statement behind the Millennium-prize entry
-on Left to Solve). It contains a local copy of the upstream definitions
+`formal-conjectures` project (its `ComplexityTheory.P_ne_NP`, the
+Millennium-problem statement of that project). It contains a local copy of the upstream definitions
 (Apache-2.0, in the namespace `FC`; every copied line occurs verbatim upstream,
-with only the namespace changed and unneeded instances omitted) and proves:
+with only the namespace changed and declarations not needed for P, NP and
+coNP omitted; the list is in the file header) and proves:
 
 ```lean
 theorem fc_P_iff (L : FC.DecisionProblem) : L ∈ FC.P ↔ InP {x | L x = true}
@@ -138,18 +141,26 @@ finite-state transducers. Consequences for the copied classes include
 the same for the statement of the Left to Solve problem `opg-p-vs-np`
 (definitions copied verbatim into the namespace `LTS`; statement credited
 upstream to @Ciphore): `lts_PClass_iff`, `lts_NPClass_iff` and
-`lts_main_iff : LTS.PClass ≠ LTS.NPClass ↔ PNeNP`. It also proves `LTS.R3_H3`,
-an open step of an upstream reduction of that problem: padding the input of a
-polynomial-time decider with exactly `2^p(n)` bits gives a function decidable
-in time `2^q(n)`. That step is a machine-construction fact, not progress on
-the problem; the reduction's remaining hypothesis is NEXP ⊄ EXP, which is
-open. Whether and how this is contributed upstream is the maintainer's
-decision; nothing has been submitted as of this writing.
+`lts_main_iff : LTS.PClass ≠ LTS.NPClass ↔ PNeNP`.
+
+It also proves `LTS.R3_H3`: the statement of step `opg-p-vs-np.R3.H3` of a
+reduction posted upstream, which the upstream site listed as not yet proved on
+2026-12-24. The statement is proved here for the local copies of the
+definitions; it has not been submitted to or checked by upstream as of this
+writing. It is the textbook padding bound (if `D` is in P then
+`x ↦ D(enc(x) 1^(2^p(|x|)))` is in EXP), a machine-construction fact and not
+progress on the problem. The other unproved step of that reduction, `R3.H1`,
+reads informally as NEXP ⊄ EXP, a well-known open problem.
 
 Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
-Mathlib, while upstream is on v4.36.0. That the copies mean the same as the
-upstream declarations rests on reading the texts side by side, not on a
-machine check. Nothing here proves or refutes P ≠ NP.
+Mathlib. `formal-conjectures` is on Lean v4.36.0 with a different Mathlib, and
+the Left to Solve repository checks proofs with Lean v4.33.1. The copied text
+was compared with upstream by `diff` in the audit. That Mathlib's machine
+definitions (`TM2ComputableInPolyTime`, `FinTM2`, `Encoding`) are the same in
+the upstream pins has not been checked. So the theorems are about the local
+copies; their transfer to the upstream declarations is not machine-checked
+until a proof is accepted by the upstream checker. Nothing here proves or
+refutes P ≠ NP.
 
 ### An NP-complete language exists (Lean)
 
@@ -304,7 +315,9 @@ is not formalized. The result says nothing about whether `CircuitSat` is in P.
 
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical.
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-exptime-bridges-independent-audit.md)).
+Classical.
 
 [`ExpTime.lean`](../formalization/PvsNpCertificates/ExpTime.lean) (1347 lines)
 defines `InEXP L := ∃ p, DecidableInTime L (fun n => 2 ^ p.eval n)` and proves:
@@ -315,10 +328,16 @@ defines `InEXP L := ∃ p, DecidableInTime L (fun n => 2 ^ p.eval n)` and proves
   `2^(poly)` units of unary fuel.
 - `exists_inEXP_not_inP`: some language is in EXP and not in P (the diagonal
   language of `Diagonal.lean`).
-- `pNeNP_or_np_ne_exp : PNeNP ∨ ∃ L, InEXP L ∧ ¬ InNP L`. In words: **P ≠ NP
-  or NP ≠ EXP.** Since P ⊆ NP ⊆ EXP and P ≠ EXP, at least one inclusion is
-  strict. This is a genuine theorem about the statement, and a classical one;
-  it does not say which inclusion is strict.
+- `pNeNP_or_np_ne_exp : PNeNP ∨ ∃ L, InEXP L ∧ ¬ InNP L`: P ≠ NP, or some EXP
+  language is not in NP. Its proof uses only P ≠ EXP. `pNeNP_or_np_ssubset_exp`
+  adds the inclusion NP ⊆ EXP, and with `inP_imp_inNP` this is the usual
+  statement: in P ⊆ NP ⊆ EXP at least one inclusion is strict.
+
+  This is an unconditional theorem whose statement mentions `PNeNP`, but it is
+  **not information about `PNeNP`**: it is a short corollary of P ≠ EXP (case
+  split on `PEqNP`), equivalent to "if every EXP language is in NP then
+  P ≠ NP", and it holds whichever way P versus NP is resolved. It is classical
+  and does not say which alternative holds.
 
 ### Closure properties and coNP (Lean)
 

@@ -68,8 +68,9 @@ and `Quot.sound`:
   `CircuitSat`, `circuitSat_npComplete`, `pEqNP_iff_inP_circuitSat`,
   `CSat.encCircuit_mem`.
 - [`ExpTime.lean`](../formalization/PvsNpCertificates/ExpTime.lean): `InEXP`,
-  `inEXP_of_inP`, `inEXP_of_inNP`, `exists_inEXP_not_inP`,
-  `pNeNP_or_np_ne_exp`.
+  `inEXP_of_inP`, `inEXP_of_inNP`, `inEXP_of_inCoNP`, `inEXP_complement`,
+  `exists_inEXP_not_inP`, `pNeNP_or_np_ne_exp`, `pNeNP_or_np_ssubset_exp`,
+  `DecidableInTime.mono`.
 - [`LeftToSolve.lean`](../formalization/PvsNpCertificates/LeftToSolve.lean):
   `LTS.R3_H3`, `lts_PClass_iff`, `lts_NPClass_iff`, `lts_main_iff` for a local
   copy (`LTS`) of the Left to Solve `opg-p-vs-np` definitions.
