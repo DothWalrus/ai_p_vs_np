@@ -1,0 +1,20 @@
+'PvsNpCertificates.card_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.card_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.card_circuit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.computedBySize_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.computedBySize_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.computedBySize_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.ComputedBySize.succ' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.ComputedBySize.mono' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.computedBySizeLE_iff' depends on axioms: [propext, Quot.sound]
+'PvsNpCertificates.exists_not_computedBySize_of_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.shannon_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.circuitCountBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.shannon_lower_bound_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_function_requiring_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_six_input_function_requiring_nine_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PvsNpCertificates.exists_ten_input_function_requiring_76_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
