@@ -61,6 +61,9 @@ and `Quot.sound`:
   `tm2_of_singleTape`, `inP_of_singleTapeInP`, `inNP_of_singleTapeInNP`.
 - [`StackToSingleTape.lean`](../formalization/PvsNpCertificates/StackToSingleTape.lean):
   `singleTape_of_tm2`, `singleTapeInP_of_inP`, `singleTapeInNP_of_inNP`.
+- [`Universal.lean`](../formalization/PvsNpCertificates/Universal.lean):
+  `exists_npComplete`, `exists_npComplete_pEqNP_iff`, `Universal.inNP_U`,
+  `Universal.npHard_U`, `Universal.simF_correct`.
 - [`Closure.lean`](../formalization/PvsNpCertificates/Closure.lean):
   `inP_inf`, `inP_sup`, `inNP_inf`, `inNP_sup`, `inNP_of_reducible`,
   `inNP_strict`, `inNP_iff_inCoNP_of_pEqNP`, `pNeNP_of_inNP_ne_inCoNP`.

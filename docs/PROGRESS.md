@@ -98,13 +98,9 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
   of steps. The file then defines `PolyTimeReducible`, `NPHard` and
   `NPComplete` and proves reducibility is reflexive and transitive,
   `inP_of_reducible`, and `pEqNP_iff_npComplete_inP`: for an NP-complete `B`,
-  `PEqNP ↔ InP B`. **No language is proved NP-complete**; the Cook–Levin
-  theorem is not formalized, so `NPComplete` is not yet known to be
-  satisfiable in this development. `pEqNP_of_npComplete_inP` and
-  `pEqNP_iff_npComplete_inP` are therefore **conditional kernel-checked**:
-  their hypothesis is established for no language. The only reductions
-  exhibited so far are the identity and its compositions, so
-  `PolyTimeReducible A B` has no checked instance with `A ≠ B`.
+  `PEqNP ↔ InP B`. When this file was written no language was proved
+  NP-complete and these two theorems were conditional; `Universal.lean` now
+  supplies one (see below), together with genuine non-identity reductions.
 - [`ReductionSanity.lean`](../formalization/PvsNpCertificates/ReductionSanity.lean):
   only the empty language reduces to the empty language and only the full
   language to the full language, so neither is NP-hard (as with textbook
@@ -114,10 +110,46 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 These are elementary facts about the definitions. They say nothing about any
 hard language.
 
+### An NP-complete language exists (Lean)
+
+Status: **kernel-checked; statement independently confirmed by the
+synthesizing agent; file not yet independently audited.**
+
+[`Universal.lean`](../formalization/PvsNpCertificates/Universal.lean) (3471
+lines) proves
+
+```lean
+theorem exists_npComplete : ∃ B : Language Bool, NPComplete B
+theorem exists_npComplete_pEqNP_iff : ∃ B : Language Bool, NPComplete B ∧ (PEqNP ↔ InP B)
+```
+
+with `NPComplete`, `PEqNP` and `InP` the definitions of `Composition.lean` and
+`Statement.lean`. So the theorems about NP-complete languages elsewhere in
+this report are no longer conditional on an unestablished hypothesis:
+there is a language `B` such that P = NP holds exactly when `B` is in P.
+
+The witness `U` is a bounded-halting language for single-tape machines: an
+instance holds a step budget, a tape-cell budget and a transition table, all
+in unary, followed by an input; it is in `U` when some certificate makes the
+encoded machine halt and accept within the budgets. Membership in NP comes
+from one explicit eight-stack machine that interprets transition tables
+(`simComputable`, cubic time) with a correctness theorem against Mathlib's
+`TM0` semantics (`simF_correct`). Hardness reduces any NP language, through
+its single-tape verifier (`Equivalence.lean`), by writing that verifier's
+table and padding with unary budgets (`padPoly`, by Horner's rule).
+
+What this is not: `U` is an artificial universal language, not SAT. The
+Cook–Levin theorem for Boolean satisfiability is not formalized. Existence of
+an NP-complete language is classical and says nothing about whether it is in
+P.
+
+On ill-formed strings, membership in `U` is whatever the interpreter returns.
+That does not weaken `exists_npComplete`, whose statement only mentions the
+repository's `NPComplete`.
+
 ### Closure properties and coNP (Lean)
 
-Status: **kernel-checked; `npComplete_of_reducible` and `npComplete_reducible`
-conditional kernel-checked.** Statements independently audited
+Status: **kernel-checked.** Statements independently audited
 ([report](../research/reports/2026-12-24-closure-circuits-independent-audit.md));
 the machine simulation proofs rest on the kernel check.
 
@@ -128,8 +160,7 @@ proves the standard closure properties:
   under intersection and union.
 - `inNP_of_reducible`: if `A` reduces to `B` and `B` is in NP then `A` is in
   NP. With it, `npComplete_of_reducible` and `npComplete_reducible` (any two
-  NP-complete languages reduce to each other). These remain conditional in
-  the sense that no language is proved NP-complete.
+  NP-complete languages reduce to each other).
 - `InCoNP L` is defined as `InNP (complement L)`. `inCoNP_of_inP` gives
   P ⊆ coNP and `inNP_and_inCoNP_of_inP` gives P ⊆ NP ∩ coNP; `inNP_iff_inCoNP_of_pEqNP` says P = NP implies NP = coNP;
   `pNeNP_of_inNP_ne_inCoNP` is the contrapositive, NP ≠ coNP implies P ≠ NP.
@@ -277,6 +308,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits) and the Python formula-size check have had no independent
+  from audits), `Universal.lean` and the Python formula-size check have had no independent
   review.
-- No language is proved NP-complete.
+- SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
+  language exhibited is an artificial universal one.

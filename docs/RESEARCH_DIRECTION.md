@@ -58,10 +58,10 @@ obligations on the statement itself, from the independent audit:
 
 - an explicit language outside `InP` (the existing proof in `NotAllInP.lean`
   is by counting), for example via a time-hierarchy argument;
-- the Cook–Levin theorem, or any proof that some language satisfies
-  `NPComplete`. Composition of machines and reductions are now available in
-  `Composition.lean`; until some language is proved NP-complete,
-  `pEqNP_iff_npComplete_inP` has no instance.
+- the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
+  (`Universal.lean`), but it is an artificial universal language; reducing it
+  to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural
+  next step and would connect the circuit model to the machine classes.
 
 ## Candidate first targets
 

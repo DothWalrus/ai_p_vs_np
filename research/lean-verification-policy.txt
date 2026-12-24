@@ -58,9 +58,9 @@ proves, KERNEL-CHECKED, that these classes and statements coincide with the
 single-tape (TM0) definitions of SingleTape.lean. That the single-tape
 definitions are the textbook ones is an independently reviewed written
 judgement (research/reports/); no further formal comparison has been made.
-All other registered sources are KERNEL-CHECKED; the two NP-completeness
-theorems in Composition.lean are CONDITIONAL KERNEL-CHECKED, since no
-language is proved NP-complete. See docs/LEAN_VERIFICATION.md for versions,
+All other registered sources are KERNEL-CHECKED, including Universal.lean,
+which proves that an NP-complete language exists (a universal
+bounded-halting language; SAT is not treated). See docs/LEAN_VERIFICATION.md for versions,
 commands, and scope. The formula-size Python computation has no Lean
 formalization. The local packages directory links to an existing
 installation of the pinned revisions; bootstrap has not been run.
