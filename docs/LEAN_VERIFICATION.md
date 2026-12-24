@@ -77,6 +77,8 @@ and `Quot.sound`:
   `card_circuit`, `shannon_lower_bound`, `exists_function_requiring_size`.
   Shannon's nonconstructive circuit lower bound; independent of the statement
   above.
+- [`PPoly.lean`](../formalization/PvsNpCertificates/PPoly.lean): `InPPoly`,
+  `inPPoly_of_inP`, `pNeNP_of_not_inPPoly`, `inPPoly_complement`.
 - [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean):
   `exists_computedBySize`, `exists_function_with_large_min_size`.
 

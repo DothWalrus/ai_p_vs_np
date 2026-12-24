@@ -84,9 +84,13 @@ Each is a small, checkable step. None is expected to resolve P versus NP.
    questions, where recent published work connects lower bounds, learning and
    cryptography. This needs a literature review before any target is named.
 
-Item 1 is complete. Recommendation for the maintainer's decision: item 3
-(Khrapchenko's bound), or connecting circuits to the machine classes
-(P ⊆ P/poly), which is what would let a circuit lower bound bear on `PNeNP`.
+Item 1 is complete, and circuits are now connected to the machine classes:
+`pNeNP_of_not_inPPoly` in `PPoly.lean` says an NP language without
+polynomial-size circuits would give `PNeNP`. The formal scaffolding for the
+circuit route is therefore in place; what is missing is any lower-bound idea
+that gets past the barriers above. Recommendation for the maintainer's
+decision: item 3 (Khrapchenko's bound) as a first formalized lower bound for
+an explicit function, or reducing `Universal.U` to circuit satisfiability.
 
 ## What would not count as progress
 

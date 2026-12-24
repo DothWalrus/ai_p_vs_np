@@ -279,6 +279,34 @@ circuits only and is not connected to Turing machines, P, or NP anywhere in
 this repository. There is no matching upper bound. This was the first target
 recommended in [the research direction](RESEARCH_DIRECTION.md).
 
+### Circuits meet machines: P ⊆ P/poly (Lean)
+
+Status: **kernel-checked; statements confirmed by the synthesizing agent;
+not yet independently audited.** Classical material.
+
+[`PPoly.lean`](../formalization/PvsNpCertificates/PPoly.lean) (881 lines)
+connects the circuit model of `Circuits.lean` to the machine classes:
+
+- `InPPoly L`: there is a polynomial `q` such that for every input length `n`
+  some circuit with `n` inputs and at most `q(n)` gates accepts exactly the
+  length-`n` strings in `L`. One circuit per length, with no uniformity
+  requirement.
+- `inPPoly_of_inP : InP L → InPPoly L`. The proof takes a single-tape decider
+  (via `Equivalence.lean`) and builds the tableau circuit: one layer of wires
+  per time step, encoding the state, head position and cell contents in a
+  window of width `2T + 1`, each next-layer wire a small function of the
+  previous layer.
+- `pNeNP_of_not_inPPoly : InNP L → ¬ InPPoly L → PNeNP`. **This is the
+  statement that makes circuit lower bounds relevant to the question:** a
+  language in NP without polynomial-size circuits would give P ≠ NP.
+- `inPPoly_zero`, `inPPoly_top`, `inPPoly_complement`.
+
+No lower bound is proved. Shannon's hard functions from `Circuits.lean` are
+not known to come from a language in NP, so the two results do not combine
+into anything about `PNeNP`. The natural-proofs barrier in
+[the research direction](RESEARCH_DIRECTION.md) concerns exactly the kind of
+argument that would be needed.
+
 ### De Morgan formula sizes for at most three variables (Python)
 
 Status: **computer-assisted finite verification; reproduction of known
@@ -303,7 +331,7 @@ about growth rates.
 
 ## What has not been done?
 
-- The circuit model is not connected to Turing machines (no P ⊆ P/poly).
+- No superpolynomial circuit lower bound for any language in NP.
 - No lower bound for any explicit function.
 - No explicit language has been proved to lie outside `InP`; the existence
   proof is by counting.
@@ -320,7 +348,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits) and the Python formula-size check have had no independent
+  from audits), `PPoly.lean` and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.

@@ -81,6 +81,21 @@ The proof was assembled from seven separately compiled pieces written by
 parallel agents. The coordinating agent did not read the sub-proofs line by
 line; the kernel check of the merged file is what is relied on.
 
+## Added later the same day: P ⊆ P/poly
+
+[`PPoly.lean`](../../formalization/PvsNpCertificates/PPoly.lean) proves
+
+```lean
+theorem inPPoly_of_inP {L : Language Bool} : InP L → InPPoly L
+theorem pNeNP_of_not_inPPoly {L : Language Bool} : InNP L → ¬ InPPoly L → PNeNP
+```
+
+by a tableau circuit built from a single-tape decider. Kernel-checked; the
+replay then passed 140 explicit axiom checks across 20 sources. The
+synthesizing agent confirmed the elaborated statements and the definition of
+`InPPoly` in a separate file. Not yet independently audited when written.
+This connects the circuit model to the statement but proves no lower bound.
+
 ## Corrections made along the way
 
 - `docs/PROGRESS.md` lost its formula-size section in an edit on 2026-12-23
@@ -93,5 +108,5 @@ line; the kernel check of the merged file is what is relied on.
 
 - No proof of `PEqNP` or `PNeNP`.
 - SAT is not proved NP-complete; `U` is artificial.
-- Circuits are not connected to the machine classes.
+- No circuit lower bound for any language in NP.
 - No explicit language outside `InP`; no lower bound for an explicit function.

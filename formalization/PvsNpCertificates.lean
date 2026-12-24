@@ -19,3 +19,4 @@ public import PvsNpCertificates.Circuits
 public import PvsNpCertificates.Closure
 public import PvsNpCertificates.CircuitsComplete
 public import PvsNpCertificates.Universal
+public import PvsNpCertificates.PPoly
