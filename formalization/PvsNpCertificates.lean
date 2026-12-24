@@ -29,3 +29,4 @@ public import PvsNpCertificates.FormalConjecturesBridge
 public import PvsNpCertificates.ExpTime
 public import PvsNpCertificates.LeftToSolve
 public import PvsNpCertificates.CircuitSat
+public import PvsNpCertificates.LeftToSolveR1

@@ -152,6 +152,14 @@ writing. It is the textbook padding bound (if `D` is in P then
 progress on the problem. The other unproved step of that reduction, `R3.H1`,
 reads informally as NEXP ⊄ EXP, a well-known open problem.
 
+[`LeftToSolveR1.lean`](../formalization/PvsNpCertificates/LeftToSolveR1.lean)
+proves `LTS.R1_H2_R1_H2`, the statement of step `opg-p-vs-np.R1.H2.R1.H2` of
+another upstream reduction (also listed as unproved upstream on 2026-12-24):
+a specific parse-and-compare verifier built from a polynomial-time function
+is itself polynomial-time. Like `R3_H3` it is a machine-construction fact for
+the local copies of the definitions, not progress on the problem; the same
+reduction has a genuinely open hypothesis. Not independently audited.
+
 Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
 Mathlib. `formal-conjectures` is on Lean v4.36.0 with a different Mathlib, and
 the Left to Solve repository checks proofs with Lean v4.33.1. The copied text
