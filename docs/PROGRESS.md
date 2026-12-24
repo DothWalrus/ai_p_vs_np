@@ -393,8 +393,9 @@ This says nothing about whether SAT is in P.
 
 ### Independent Set is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-independent-set-independent-audit.md)).
+Classical (Karp 1972).
 
 [`IndependentSet.lean`](../formalization/PvsNpCertificates/IndependentSet.lean)
 (about 1700 lines) defines `ISet.HasIndepSet n E k` (among vertices `0..n-1`
@@ -409,14 +410,21 @@ lists the semantics agrees with Mathlib's `SimpleGraph.IsIndepSet`
 (`isIndep_iff_simpleGraph`). Conventions to know: all numbers, including `k`,
 are in unary; the code lists the edges first, then `n`, then `k`; a loop
 forbids its vertex; edges with an endpoint outside `0..n-1` are allowed and
-impose no condition; the decoder is total, and a string cut off inside the
-edge list decodes to `n = k = 0` and is therefore a member (the empty string
-included).
+impose no condition; the decoder is total: a string that ends inside the
+edge list decodes to `n = k = 0`, and a string that ends before the run for
+`k` decodes to `k = 0`, so all such strings (the empty string included) are
+members; text after a `false` that follows the run for `k` is ignored,
+whereas a `true` appended to a code raises `k` by one.
 
-Hardness uses the variable-gadget form of the classical reduction from 3-SAT
-(an edge per variable, a clique per clause, each literal occurrence joined to
-the gadget vertex that contradicts it), computed by a transducer and the
-counter machine of `CnfSat.lean`. Membership in NP combines existing
+Hardness uses the variable-gadget form of the classical reduction from 3-SAT:
+an edge for each index below `|w|` (an upper bound on the variable indices, so
+most gadgets are unused), a clique on the first three literals of each clause,
+and each such literal joined to the gadget vertex that contradicts it. The
+target is `|w|` plus the number of clauses plus the number of clauses with
+more than three literals, which makes every formula with a wide or an empty
+clause a no-instance (`ISet.graph_correct`). The map is computed, for every
+bitstring `w`, by a transducer and the counter machine of `CnfSat.lean`
+(`ISet.isRed_mem`). Membership in NP combines existing
 machines; no new Turing machine was written. Clique and Vertex Cover are not
 formalized as languages; only the complement lemma
 `hasIndepSet_iff_vertexCover` is proved.
