@@ -56,8 +56,9 @@ As of 2026-12-23 the question is stated in Lean (`PEqNP`, `PNeNP`) with P ⊆ NP
 and basic sanity checks proved; see [the progress report](PROGRESS.md). Open
 obligations on the statement itself, from the independent audit:
 
-- a kernel-checked polynomial-time simulation between Mathlib's multi-stack
-  machines and a single-tape model, in both directions;
+- a kernel-checked polynomial-time simulation of Mathlib's multi-stack
+  machines by a single-tape machine. The other direction is proved in
+  `SingleTapeToStack.lean`;
 - an explicit language outside `InP` (the existing proof in `NotAllInP.lean`
   is by counting), for example via a time-hierarchy argument;
 - the Cook–Levin theorem, or any proof that some language satisfies

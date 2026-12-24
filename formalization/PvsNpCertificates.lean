@@ -12,3 +12,4 @@ public import PvsNpCertificates.Composition
 public import PvsNpCertificates.NotAllInP
 public import PvsNpCertificates.SingleTape
 public import PvsNpCertificates.ReductionSanity
+public import PvsNpCertificates.SingleTapeToStack

@@ -51,6 +51,9 @@ and `Quot.sound`:
 - [`SingleTape.lean`](../formalization/PvsNpCertificates/SingleTape.lean):
   definitions `SingleTapePolyTime`, `SingleTapeInP`, `SingleTapeInNP` on
   Mathlib's one-tape `TM0`; no equivalence with `InP`/`InNP` is claimed there.
+- [`SingleTapeToStack.lean`](../formalization/PvsNpCertificates/SingleTapeToStack.lean):
+  `tm2_of_singleTape`, `inP_of_singleTapeInP`, `inNP_of_singleTapeInNP`. One
+  inclusion only.
 - [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
   `compComputableInPolyTime`, `polyTimeReducible_refl`,
   `polyTimeReducible_trans`, `inP_of_reducible`, `pEqNP_of_npComplete_inP`,

@@ -111,6 +111,27 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 These are elementary facts about the definitions. They say nothing about any
 hard language.
 
+### Comparison with single-tape machines (Lean)
+
+Status: **one direction kernel-checked; the converse is open.**
+
+[`SingleTape.lean`](../formalization/PvsNpCertificates/SingleTape.lean) defines
+`SingleTapePolyTime`, `SingleTapeInP` and `SingleTapeInNP` on Mathlib's `TM0`:
+one two-way infinite tape, finite alphabet with a blank, finitely many states,
+one move or one write per step, answer given by the halting state.
+
+[`SingleTapeToStack.lean`](../formalization/PvsNpCertificates/SingleTapeToStack.lean)
+proves `tm2_of_singleTape`, and hence `inP_of_singleTapeInP : SingleTapeInP L →
+InP L` and `inNP_of_singleTapeInNP : SingleTapeInNP L → InNP L`. The tape is
+held on two stacks and each single-tape step costs one multi-stack step; the
+time bound is `3n + 3p(n) + 5`.
+
+So the classes of `Statement.lean` are **at least as large** as the
+single-tape ones. The converse, that a multi-stack machine can be simulated
+on one tape with polynomial overhead, is not proved here. Until it is, the
+equality of the classes still rests on the written audit. The single-tape
+definitions themselves have not been independently reviewed.
+
 ### Counting Boolean functions (Lean)
 
 Status: **kernel-checked.**
@@ -160,8 +181,8 @@ about growth rates.
 
 ## What has not been done?
 
-- No Lean proof that the multi-stack definitions of P and NP agree with the
-  textbook single-tape ones.
+- No Lean proof that every language in the multi-stack `InP` or `InNP` is in
+  the single-tape class (the other inclusion is proved).
 - No circuit model has been formalized.
 - No explicit language has been proved to lie outside `InP`; the existence
   proof is by counting.

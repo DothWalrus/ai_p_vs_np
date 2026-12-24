@@ -1,0 +1,3 @@
+'PvsNpCertificates.tm2_of_singleTape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.inP_of_singleTapeInP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.inNP_of_singleTapeInNP' depends on axioms: [propext, Classical.choice, Quot.sound]
