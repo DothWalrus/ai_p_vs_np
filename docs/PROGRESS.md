@@ -140,7 +140,11 @@ one move or one write per step, answer given by the halting state.
 
 So `PEqNP` holds exactly when every language with a polynomial-time
 single-tape verifier has a polynomial-time single-tape decider. The statement
-no longer depends on the choice of Mathlib's multi-stack model.
+no longer depends on which of Mathlib's two machine models (multi-stack `TM2`
+or single-tape `TM0`) is used. It still depends on what the two forms share:
+the encodings `encodeBits` and `encodePair`, the certificate-length
+convention, the time measure, and Mathlib's definitions of `TM0` and `Tape`.
+An error in any of those would be mirrored on both sides.
 
 What still rests on a written argument rather than Lean: that the single-tape
 definitions in `SingleTape.lean` are the textbook ones. They were
@@ -148,12 +152,15 @@ independently reviewed
 ([report](../research/reports/2026-12-23-single-tape-independent-audit.md)) and
 judged to be so up to conventions that change running time by at most a
 polynomial (one move or one write per step; two-way tape; tagged pair
-encoding for the verifier). There is no further formal object to compare
-against: at this point the definitions simply have to be read.
+encoding for the verifier). No further formal comparison has been made.
+Others are possible (NP by nondeterministic machines, a separator encoding of
+the verifier's input, a one-way tape), but in the end some definition has to
+be accepted by reading it; `SingleTape.lean` is the one offered for that.
 
-`StackToSingleTape.lean` (1004 lines) and `Equivalence.lean` have been checked
-by the Lean kernel and searched for holes, but their statements have not been
-reviewed by an independent agent.
+`StackToSingleTape.lean` and `Equivalence.lean` were independently audited
+for statement-versus-prose agreement
+([report](../research/reports/2026-12-23-equivalence-independent-audit.md)).
+The proofs themselves rest on the kernel check.
 
 ## What has not been done?
 

@@ -8,10 +8,13 @@ The repository's statement of P versus NP was written using Mathlib's
 multi-stack machines, which are not the machines textbooks use. It is now
 proved in Lean that this makes no difference: the same languages are in P,
 the same languages are in NP, and the question has the same answer, whether
-one uses multi-stack machines or ordinary single-tape Turing machines.
+one uses multi-stack machines or the single-tape Turing machines of
+`SingleTape.lean` (Mathlib's `TM0`).
 
-**This is not progress on P versus NP itself.** It is a proof that the
-question has been written down correctly. Simulating one machine model by
+**This is not progress on P versus NP itself.** It is a proof that the way the
+question is written down does not depend on which of two machine models is
+used. That the single-tape form is the textbook question is a reviewed
+written judgement. Simulating one machine model by
 another with polynomial overhead is classical; the contribution here is that
 it is machine-checked for these definitions.
 
@@ -51,8 +54,8 @@ Mathlib's `Turing.TM0`.
   those tokens.
 - That `SingleTape.lean` gives the textbook definitions: **independently
   reviewed written judgement**
-  ([audit](2026-12-23-single-tape-independent-audit.md)), not formalizable
-  further. Residual conventions: a step is one move or one write; the tape is
+  ([audit](2026-12-23-single-tape-independent-audit.md)). Other formal
+  comparisons are possible but none has been made. Residual conventions: a step is one move or one write; the tape is
   two-way infinite; the machine answers by halting state; the verifier's input
   uses tagged symbols rather than a separator.
 
@@ -77,8 +80,9 @@ Mathlib's `Turing.TM0`.
 - `SingleTape.lean` and `SingleTapeToStack.lean`: audited; no defect. The
   audit also found no feature of the definitions that would make the converse
   false.
-- `StackToSingleTape.lean` and `Equivalence.lean`: **not independently
-  reviewed.** The synthesizing agent checked the main statements, searched
+- `StackToSingleTape.lean` and `Equivalence.lean`: audited afterwards
+  ([report](2026-12-23-equivalence-independent-audit.md)); statements match
+  the prose, one visibility defect fixed. At the time of writing: The synthesizing agent checked the main statements, searched
   for holes, rebuilt and replayed. The kernel guarantees the proofs; an
   independent check that the stated theorems are the documented ones is still
   owed, though `Equivalence.lean` is short and its four statements are quoted
