@@ -67,10 +67,8 @@ obligations on the statement itself, from the independent audit:
 
 Each is a small, checkable step. None is expected to resolve P versus NP.
 
-1. **Finish Shannon's counting bound in Lean.** Define circuits over a fixed
-   basis, bound the number of circuits of size `s`, and combine with
-   `exists_undescribed_function`. This exercises the formalization tooling on
-   a classical theorem and produces reusable circuit definitions.
+1. **Finish Shannon's counting bound in Lean.** Done on 2026-12-24 in
+   `Circuits.lean`, which also supplies reusable circuit definitions.
 2. **Exact small-case complexity with certificates.** Extend the formula-size
    computation to circuit size, or to four variables, with independently
    checkable lower-bound certificates rather than trust in search
@@ -86,8 +84,9 @@ Each is a small, checkable step. None is expected to resolve P versus NP.
    questions, where recent published work connects lower bounds, learning and
    cryptography. This needs a literature review before any target is named.
 
-Recommendation for the maintainer's decision: begin with item 1, because its
-definitions are prerequisites for items 2 to 4.
+Item 1 is complete. Recommendation for the maintainer's decision: item 3
+(Khrapchenko's bound), or connecting circuits to the machine classes
+(P ⊆ P/poly), which is what would let a circuit lower bound bear on `PNeNP`.
 
 ## What would not count as progress
 

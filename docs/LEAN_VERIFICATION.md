@@ -66,8 +66,11 @@ and `Quot.sound`:
   `polyTimeReducible_trans`, `inP_of_reducible`, `pEqNP_of_npComplete_inP`,
   `pEqNP_iff_npComplete_inP`.
 - [`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean):
-  `card_boolean_functions`, `exists_undescribed_function`. These are counting
-  facts for Shannon's argument and are independent of the statement above.
+  `card_boolean_functions`, `exists_undescribed_function`.
+- [`Circuits.lean`](../formalization/PvsNpCertificates/Circuits.lean):
+  `card_circuit`, `shannon_lower_bound`, `exists_function_requiring_size`.
+  Shannon's nonconstructive circuit lower bound; independent of the statement
+  above.
 
 No `sorry` or `admit` holes or additional mathematical axioms occur; this was
 checked by text search, warning-free compilation, and the axiom report of each

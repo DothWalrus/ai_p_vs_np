@@ -1,6 +1,6 @@
 # Progress and verification status
 
-Status as of 2026-12-23: **no proof that P ≠ NP or that P = NP; no new lower
+Status as of 2026-12-24: **no proof that P ≠ NP or that P = NP; no new lower
 bound or algorithm; no claim of a novel theorem.** The repository was started
 on this date. It contains a Lean statement of the question with sanity
 checks, and two starter checks.
@@ -162,9 +162,62 @@ for statement-versus-prose agreement
 ([report](../research/reports/2026-12-23-equivalence-independent-audit.md)).
 The proofs themselves rest on the kernel check.
 
+### Shannon's circuit lower bound (Lean)
+
+Status: **kernel-checked; classical prior art (Shannon 1949).**
+
+[`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean) proves
+there are exactly `2 ^ 2 ^ n` Boolean functions of `n` inputs
+(`card_boolean_functions`) and that fewer descriptions than that miss some
+function (`exists_undescribed_function`).
+[`Circuits.lean`](../formalization/PvsNpCertificates/Circuits.lean) completes
+the argument:
+
+- `Circuit n s` is a straight-line program of exactly `s` gates, each an
+  input, a constant, NOT of an earlier wire, or AND/OR of two earlier wires.
+  Input and constant gates count towards the size; fan-out is unbounded; the
+  output is the last gate. "Size at most `s`" is proved equivalent to "size
+  exactly `s`" by padding.
+- `card_circuit` counts circuits exactly;
+  `shannon_lower_bound`: if `(n + 2 + s + 2s²)^s < 2^(2^n)` then some function
+  of `n` inputs has no circuit of size at most `s`.
+- `exists_function_requiring_size`: for every `n ≥ 1` some function of `n`
+  inputs needs more than `2^n / (4n)` gates (natural-number division). The
+  constant 4 is convenient, not optimal.
+- Explicit instances: some 6-input function needs at least 9 gates and some
+  10-input function at least 76.
+
+The argument is nonconstructive: it exhibits no hard function. It concerns
+circuits only and is not connected to Turing machines, P, or NP anywhere in
+this repository. There is no matching upper bound. This was the first target
+recommended in [the research direction](RESEARCH_DIRECTION.md).
+
+### De Morgan formula sizes for at most three variables (Python)
+
+Status: **computer-assisted finite verification; reproduction of known
+values.**
+
+`research/formula_size.py` computes, for every nonconstant Boolean function of
+three variables, the least number of leaves in a formula over AND, OR and
+literals. The search builds all functions of each size from all splits into
+two smaller sizes, so a function first appears at its minimum size.
+
+The recorded run ([result](../research/formula_size_result.txt)) covers 254
+functions. The largest minimum size is 10, attained only by three-variable
+parity and its negation. Each function's witness formula is re-evaluated
+independently; sizes are checked to be invariant under negation; and
+Khrapchenko's bound is checked exactly over all pairs of subsets. The tests
+compare against a separate unpruned enumeration for small sizes.
+
+The minimality claim rests on the completeness of the search, which is
+reviewed by the tests but not formalized. These values are prior art. Formula
+size is a weaker model than circuit size, and three variables say nothing
+about growth rates.
+
 ## What has not been done?
 
-- No circuit model has been formalized.
+- The circuit model is not connected to Turing machines (no P ⊆ P/poly).
+- No lower bound for any explicit function.
 - No explicit language has been proved to lie outside `InP`; the existence
   proof is by counting.
 - No lower bound for any explicit function family has been proved or
