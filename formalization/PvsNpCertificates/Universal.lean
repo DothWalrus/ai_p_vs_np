@@ -3463,6 +3463,16 @@ is in P. Neither side is proved. -/
 theorem exists_npComplete_pEqNP_iff : ∃ B : Language Bool, NPComplete B ∧ (PEqNP ↔ InP B) :=
   ⟨Universal.U, Universal.npComplete_U, pEqNP_iff_npComplete_inP Universal.npComplete_U⟩
 
+/-- For the explicit universal language `U`, "P = NP" holds exactly when `U`
+is in P. Unlike a bare existential, this names the language. Neither side is
+proved. -/
+theorem Universal.pEqNP_iff_inP_U : PEqNP ↔ InP Universal.U :=
+  pEqNP_iff_npComplete_inP Universal.npComplete_U
+
+#print axioms Universal.pEqNP_iff_inP_U
+#print axioms Universal.npComplete_U
+#print axioms Universal.redFun_computable
+#print axioms Universal.verifyU_red
 #print axioms Universal.inNP_U
 #print axioms Universal.npHard_U
 #print axioms exists_npComplete

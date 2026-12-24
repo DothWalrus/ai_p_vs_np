@@ -99,7 +99,8 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
   `NPComplete` and proves reducibility is reflexive and transitive,
   `inP_of_reducible`, and `pEqNP_iff_npComplete_inP`: for an NP-complete `B`,
   `PEqNP ↔ InP B`. When this file was written no language was proved
-  NP-complete and these two theorems were conditional; `Universal.lean` now
+  NP-complete and these two theorems had a hypothesis not known to be
+  satisfiable; `Universal.lean` now
   supplies one (see below), together with genuine non-identity reductions.
 - [`ReductionSanity.lean`](../formalization/PvsNpCertificates/ReductionSanity.lean):
   only the empty language reduces to the empty language and only the full
@@ -112,8 +113,10 @@ hard language.
 
 ### An NP-complete language exists (Lean)
 
-Status: **kernel-checked; statement independently confirmed by the
-synthesizing agent; file not yet independently audited.**
+Status: **kernel-checked; independently audited
+([report](../research/reports/2026-12-24-np-complete-independent-audit.md)),
+no defect affecting the theorems.** About 3000 lines of tactic proofs rest on
+the kernel check alone.
 
 [`Universal.lean`](../formalization/PvsNpCertificates/Universal.lean) (3471
 lines) proves
@@ -124,16 +127,25 @@ theorem exists_npComplete_pEqNP_iff : ∃ B : Language Bool, NPComplete B ∧ (P
 ```
 
 with `NPComplete`, `PEqNP` and `InP` the definitions of `Composition.lean` and
-`Statement.lean`. So the theorems about NP-complete languages elsewhere in
-this report are no longer conditional on an unestablished hypothesis:
-there is a language `B` such that P = NP holds exactly when `B` is in P.
+`Statement.lean`. So the hypothesis "`B` is NP-complete" of the theorems
+about NP-complete languages elsewhere in this report is now known to be
+satisfied by a language, namely the explicit language `Universal.U` defined
+below. For it, `Universal.pEqNP_iff_inP_U` gives `PEqNP ↔ InP Universal.U`.
+(The mere existence of some `B` with `PEqNP ↔ InP B` would be trivial, by a
+case split; the content is that `B` is NP-complete and explicitly defined.)
 
-The witness `U` is a bounded-halting language for single-tape machines: an
-instance holds a step budget, a tape-cell budget and a transition table, all
-in unary, followed by an input; it is in `U` when some certificate makes the
-encoded machine halt and accept within the budgets. Membership in NP comes
-from one explicit eight-stack machine that interprets transition tables
-(`simComputable`, cubic time) with a correctness theorem against Mathlib's
+The witness `U` is a bounded-halting language for single-tape machines. A
+well-formed instance holds a step budget `t`, a bound `m` on the number of
+initial tape cells (input plus certificate; not a space bound) and a
+transition table with states and symbols numbered in unary, followed by an
+input. It is in `U` when some certificate, no longer than the instance in
+bits and fitting the bound `m`, makes the encoded machine halt in an accepting
+state after fewer than `t` steps. This description of membership is not a
+named theorem of the file; it follows from `pre_enc` and `simF_correct`, as
+checked in the audit. Membership in NP comes
+from an explicit eight-stack machine that interprets transition tables
+(`simComputable`, cubic in the length of its input), composed with a
+linear-time decoder, with a correctness theorem against Mathlib's
 `TM0` semantics (`simF_correct`). Hardness reduces any NP language, through
 its single-tape verifier (`Equivalence.lean`), by writing that verifier's
 table and padding with unary budgets (`padPoly`, by Horner's rule).
@@ -308,7 +320,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits), `Universal.lean` and the Python formula-size check have had no independent
+  from audits) and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.

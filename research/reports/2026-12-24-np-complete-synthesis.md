@@ -8,8 +8,9 @@ Three further pieces were added to the Lean development around the statement
 of P versus NP. None of them is progress on the question itself; all are
 classical results, now machine-checked for this repository's definitions.
 
-1. Some language is NP-complete, so there is a single concrete language `B`
-   for which "P = NP" is the same as "`B` is in P".
+1. Some explicitly defined language `U` is NP-complete, and for it "P = NP" is
+   the same as "`U` is in P". (That *some* language has the latter property
+   would be trivial; the content is that `U` is NP-complete and explicit.)
 2. P and NP have the usual closure properties, and P = NP would imply
    NP = coNP.
 3. Shannon's counting argument: for every number of inputs, some Boolean
@@ -53,7 +54,8 @@ Sources: [`Universal.lean`](../../formalization/PvsNpCertificates/Universal.lean
 - **Independent audits.** `Closure.lean`, `Circuits.lean` and `Counting.lean`:
   audited ([report](2026-12-24-closure-circuits-independent-audit.md)); one
   gap found and closed (completeness of the circuit model). `Universal.lean`:
-  **not yet independently audited.** `CircuitsComplete.lean`: ported from that
+  audited afterwards ([report](2026-12-24-np-complete-independent-audit.md)),
+  no defect affecting the theorems. `CircuitsComplete.lean`: ported from that
   audit, not separately reviewed.
 
 ## How the NP-completeness proof goes
@@ -70,7 +72,8 @@ within the budgets.
 - *NP-hard:* a language in NP has a single-tape verifier by `Equivalence.lean`.
   The reduction writes that verifier's table and pads with unary budgets,
   using a generic linear-time transducer construction and `padPoly`.
-- The cell budget is needed for the same reason as `inNP_strict` in
+- The cell budget is used (an alternative would be to normalise the verifier
+  with `inNP_strict`) for the same reason as `inNP_strict` in
   `Closure.lean`: the definition of NP does not constrain a verifier on
   over-long certificates, so the universal language must cap them itself.
 
@@ -92,4 +95,3 @@ line; the kernel check of the merged file is what is relied on.
 - SAT is not proved NP-complete; `U` is artificial.
 - Circuits are not connected to the machine classes.
 - No explicit language outside `InP`; no lower bound for an explicit function.
-- `Universal.lean` awaits independent audit.
