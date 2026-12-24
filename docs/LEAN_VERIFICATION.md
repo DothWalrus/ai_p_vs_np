@@ -64,6 +64,9 @@ and `Quot.sound`:
 - [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
   `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
   `formal-conjectures` definitions.
+- [`IndependentSet.lean`](../formalization/PvsNpCertificates/IndependentSet.lean):
+  `IndependentSet`, `independentSet_npComplete`,
+  `threeSat_reducible_independentSet`, `ISet.encodeIS_mem`.
 - [`CnfSat.lean`](../formalization/PvsNpCertificates/CnfSat.lean): `CnfSat`,
   `ThreeSat`, `cnfSat_npComplete`, `threeSat_npComplete`,
   `pEqNP_iff_inP_threeSat`, `CnfS.encodeCnf_mem_cnfSat`.

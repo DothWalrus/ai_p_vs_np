@@ -32,3 +32,4 @@ public import PvsNpCertificates.CircuitSat
 public import PvsNpCertificates.LeftToSolveR1
 public import PvsNpCertificates.CnfSat
 public import PvsNpCertificates.PSpace
+public import PvsNpCertificates.IndependentSet

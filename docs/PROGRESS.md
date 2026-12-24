@@ -391,6 +391,38 @@ a direct formula evaluator.
 
 This says nothing about whether SAT is in P.
 
+### Independent Set is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972).
+
+[`IndependentSet.lean`](../formalization/PvsNpCertificates/IndependentSet.lean)
+(about 1700 lines) defines `ISet.HasIndepSet n E k` (among vertices `0..n-1`
+with edge list `E`, some set of at least `k` vertices contains no edge) and
+the language `IndependentSet` through a total decoder, and proves
+`independentSet_npComplete`, `threeSat_reducible_independentSet` and
+`pEqNP_iff_inP_independentSet`.
+
+Soundness of the encoding: `decodeIS (encodeIS E n k) = (E, n, k)`, so
+`encodeIS E n k ∈ IndependentSet ↔ HasIndepSet n E k`. For loop-free edge
+lists the semantics agrees with Mathlib's `SimpleGraph.IsIndepSet`
+(`isIndep_iff_simpleGraph`). Conventions to know: all numbers, including `k`,
+are in unary; the code lists the edges first, then `n`, then `k`; a loop
+forbids its vertex; edges with an endpoint outside `0..n-1` are allowed and
+impose no condition; the decoder is total, and a string cut off inside the
+edge list decodes to `n = k = 0` and is therefore a member (the empty string
+included).
+
+Hardness uses the variable-gadget form of the classical reduction from 3-SAT
+(an edge per variable, a clique per clause, each literal occurrence joined to
+the gadget vertex that contradicts it), computed by a transducer and the
+counter machine of `CnfSat.lean`. Membership in NP combines existing
+machines; no new Turing machine was written. Clique and Vertex Cover are not
+formalized as languages; only the complement lemma
+`hasIndepSet_iff_vertexCover` is proved.
+
+This says nothing about whether Independent Set is in P.
+
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
 Status: **kernel-checked; independently audited**
