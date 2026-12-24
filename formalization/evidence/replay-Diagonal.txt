@@ -3,6 +3,8 @@
 'PvsNpCertificates.Diagonal.cells_eq' depends on axioms: [propext, Quot.sound]
 'PvsNpCertificates.Diagonal.diagFun_pad' depends on axioms: [propext, Quot.sound]
 'PvsNpCertificates.Diagonal.exists_eval_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.Diagonal.diagFun' depends on axioms: [propext]
+'PvsNpCertificates.diagLanguage' depends on axioms: [propext]
 'PvsNpCertificates.mem_diagLanguage_iff' depends on axioms: [propext]
 'PvsNpCertificates.diagLanguage_not_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.exists_explicit_not_inP' depends on axioms: [propext, Classical.choice, Quot.sound]

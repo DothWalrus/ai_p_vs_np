@@ -56,9 +56,9 @@ As of 2026-12-23 the question is stated in Lean (`PEqNP`, `PNeNP`) with P ⊆ NP
 and basic sanity checks proved; see [the progress report](PROGRESS.md). Open
 obligations on the statement itself, from the independent audit:
 
-- an upper bound for the explicit language `diagLanguage` (`Diagonal.lean`),
-  which with a definition of exponential time would turn
-  `diagLanguage_not_inP` into P ≠ EXP;
+- the general time-hierarchy theorem; `DiagonalUpper.lean` proves only that
+  one language is decidable in exponential but not polynomial time;
+- independent review of `DiagonalUpper.lean`;
 - the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
   (`Universal.lean`), but it is an artificial universal language; reducing it
   to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural

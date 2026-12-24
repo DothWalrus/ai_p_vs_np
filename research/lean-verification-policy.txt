@@ -60,7 +60,10 @@ definitions are the textbook ones is an independently reviewed written
 judgement (research/reports/); no further formal comparison has been made.
 All other registered sources are KERNEL-CHECKED, including Universal.lean,
 which proves that an NP-complete language exists (a universal
-bounded-halting language; SAT is not treated). See docs/LEAN_VERIFICATION.md for versions,
+bounded-halting language; SAT is not treated). As of 2026-12-24 the
+development also contains closure properties, coNP, Shannon's circuit bound,
+P contained in P/poly, Khrapchenko's formula bound and an explicit language
+decidable in exponential but not polynomial time; see docs/PROGRESS.md. See docs/LEAN_VERIFICATION.md for versions,
 commands, and scope. The formula-size Python computation has no Lean
 formalization. The local packages directory links to an existing
 installation of the pinned revisions; bootstrap has not been run.

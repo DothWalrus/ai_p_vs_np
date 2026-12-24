@@ -41,7 +41,7 @@ Suppose `InP diagLanguage`. By `inP_iff_singleTapeInP` some single-tape machine
 tape symbols injectively with blank `0`, `embed false` `1`, `embed true` `2`
 (`Universal.exists_code3`), and the states with the start state `0`. Let `w`
 be the code of `M`'s table and `tend`, followed by `k` letters `true`, with
-`k` so large that `p(|w|) < 2^|w|` (`Universal.exists_poly_le_shannon` applied
+`k` so large that `p(|w|) < 2^|w|` (`exists_poly_le_shannon` of `PPolySanity.lean`, applied
 to a shifted polynomial). Then `dec w` is the table with `tend`, and `cells w`
 is the encoding of the tape `w.map embed`, so by `Universal.simF_correct`
 `diagFun w = true` iff `M` on `w` halts accepting in fewer than `2^|w|` steps,
@@ -146,7 +146,9 @@ end Diagonal
 open Diagonal Universal
 
 /-- The diagonal language: the bitstrings `w` such that the machine described
-by `w` does not accept `w` within `2 ^ w.length` steps. -/
+by `w` does not accept `w` in fewer than `2 ^ w.length` steps, when `w`
+decodes to a well-formed table; on other `w`, membership is whatever the
+interpreter returns. -/
 def diagLanguage : Language Bool := {w | diagFun w = false}
 
 /-- Membership in the diagonal language is the value of a total function. -/
@@ -197,7 +199,8 @@ theorem diagLanguage_not_inP : ¬ InP diagLanguage := by
     rw [hd] at this
     cases this
 
-/-- Restatement: an explicitly defined language is outside P. -/
+/-- Existential form (weaker: the statement no longer records that the witness
+is the explicit `diagFun`). -/
 theorem exists_explicit_not_inP :
     ∃ f : List Bool → Bool, ¬ InP {w | f w = false} :=
   ⟨diagFun, diagLanguage_not_inP⟩
@@ -207,6 +210,8 @@ theorem exists_explicit_not_inP :
 #print axioms Diagonal.cells_eq
 #print axioms Diagonal.diagFun_pad
 #print axioms Diagonal.exists_eval_lt_two_pow
+#print axioms Diagonal.diagFun
+#print axioms diagLanguage
 #print axioms mem_diagLanguage_iff
 #print axioms diagLanguage_not_inP
 #print axioms exists_explicit_not_inP

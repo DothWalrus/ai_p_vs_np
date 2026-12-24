@@ -188,10 +188,31 @@ for `Classical.*`, `InP` and `Turing.*` and found none, and its only axiom is
 a padded copy of its own table contradicts itself, by `simF_correct` and
 uniqueness of the halting configuration.
 
-Limits: no upper bound on `diagLanguage` is proved. It is decidable in Lean's
-sense, but no machine deciding it in exponential time is constructed and no
-exponential-time class is defined, so this is not yet P ≠ EXP, let alone a
-time-hierarchy theorem. Nothing is claimed about NP or P/poly.
+[`DiagonalUpper.lean`](../formalization/PvsNpCertificates/DiagonalUpper.lean)
+(995 lines; kernel-checked, **not yet independently audited**) supplies the
+upper bound. It defines `DecidableInTime L T` (some machine of the model
+decides `L` with time function exactly `T`), proves
+`inP_iff_decidableInTime : InP L ↔ ∃ p, DecidableInTime L (fun n => p.eval n)`,
+and then
+
+```lean
+theorem diagLanguage_decidableInTime :
+    ∃ C : ℕ, DecidableInTime diagLanguage (fun n => C * 2 ^ (3 * n))
+theorem exists_expTime_not_polyTime :
+    ∃ (L : Language Bool) (C : ℕ), DecidableInTime L (fun n => C * 2 ^ (3 * n)) ∧
+      ∀ p : Polynomial ℕ, ¬ DecidableInTime L (fun n => p.eval n)
+```
+
+So some language is decidable in time `C · 2^(3n)` but in no polynomial time:
+exponential time strictly contains polynomial time for this machine model.
+The constant `C` is existential and not computed; the exponent 3 is not
+claimed optimal. The decider pads the input with `2^n` clock marks using a
+hand-written doubling machine and then runs the universal interpreter's
+machine from `Universal.lean`; `compComputable` and `ComputesWithin.comp` are
+general-time composition lemmas added for this.
+
+Limits: this is one separation, not the full time-hierarchy theorem (which
+compares arbitrary time bounds). Nothing is claimed about NP or P/poly.
 
 Informal remark, not formalized (the repository has no oracle machines): this
 is a diagonalization-by-simulation argument of the kind that relativizes, and
@@ -428,8 +449,8 @@ about growth rates.
 - No superpolynomial circuit lower bound for any language in NP.
 - No circuit lower bound for any explicit function (the only explicit lower
   bound is Khrapchenko's, for formulas).
-- No machine-checked upper bound for the explicit language outside `InP`
-  (`diagLanguage`), hence no proof of P ≠ EXP and no time-hierarchy theorem.
+- No general time-hierarchy theorem; only the single separation of
+  exponential from polynomial time in `DiagonalUpper.lean`.
 - No lower bound for an explicit function family has been proved other than
   Khrapchenko's `n²` formula bound for parity; exact minimum formula sizes are
   computed only up to three variables.
@@ -444,7 +465,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits) and the Python formula-size check have had no independent
+  from audits), `DiagonalUpper.lean` and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.

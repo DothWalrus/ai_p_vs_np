@@ -24,3 +24,4 @@ public import PvsNpCertificates.Khrapchenko
 public import PvsNpCertificates.PPolySanity
 public import PvsNpCertificates.Diagonal
 public import PvsNpCertificates.LowerBoundSanity
+public import PvsNpCertificates.DiagonalUpper

@@ -88,6 +88,10 @@ and `Quot.sound`:
   `inP_ssubset_inPPoly`.
 - [`Diagonal.lean`](../formalization/PvsNpCertificates/Diagonal.lean):
   `diagLanguage`, `diagLanguage_not_inP`.
+- [`DiagonalUpper.lean`](../formalization/PvsNpCertificates/DiagonalUpper.lean):
+  `DecidableInTime`, `inP_iff_decidableInTime`,
+  `diagLanguage_decidableInTime`, `exists_expTime_not_polyTime`,
+  `compComputable`.
 - [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean):
   `exists_computedBySize`, `exists_function_with_large_min_size`.
 
