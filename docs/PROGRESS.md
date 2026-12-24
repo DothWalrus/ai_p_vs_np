@@ -111,6 +111,34 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 These are elementary facts about the definitions. They say nothing about any
 hard language.
 
+### Agreement with other formal statements (Lean)
+
+Status: **kernel-checked; not yet independently audited.**
+
+[`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean)
+compares this repository's definitions with those of Google DeepMind's
+`formal-conjectures` project (the statement behind the Millennium-prize entry
+on Left to Solve). It contains a local copy of the upstream definitions
+(Apache-2.0, in the namespace `FC`; every copied line occurs verbatim upstream,
+with only the namespace changed and unneeded instances omitted) and proves:
+
+```lean
+theorem fc_P_iff (L : FC.DecisionProblem) : L ∈ FC.P ↔ InP {x | L x = true}
+theorem fc_NP_iff (L : FC.DecisionProblem) : L ∈ FC.NP ↔ InNP {x | L x = true}
+theorem fc_P_ne_NP_iff : FC.P ≠ FC.NP ↔ PNeNP
+```
+
+The two developments use the same machine notion and differ only in how
+inputs are encoded on the stacks; the proof translates encodings with
+finite-state transducers. Consequences for the copied classes include
+`fc_P_subset_NP`, `fc_coP_eq_P`, `fc_P_ne_NP_of_NP_ne_coNP`,
+`fc_exists_npComplete` and `fc_P_ne_NP_of_not_inPPoly`.
+
+Caveat: the copies are elaborated under this repository's Lean v4.35.0 and
+Mathlib, while upstream is on v4.36.0. That the copies mean the same as the
+upstream declarations rests on reading the texts side by side, not on a
+machine check. Nothing here proves or refutes P ≠ NP.
+
 ### An NP-complete language exists (Lean)
 
 Status: **kernel-checked; independently audited

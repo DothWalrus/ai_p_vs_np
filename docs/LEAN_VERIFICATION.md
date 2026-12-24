@@ -61,6 +61,9 @@ and `Quot.sound`:
   `tm2_of_singleTape`, `inP_of_singleTapeInP`, `inNP_of_singleTapeInNP`.
 - [`StackToSingleTape.lean`](../formalization/PvsNpCertificates/StackToSingleTape.lean):
   `singleTape_of_tm2`, `singleTapeInP_of_inP`, `singleTapeInNP_of_inNP`.
+- [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
+  `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
+  `formal-conjectures` definitions.
 - [`Universal.lean`](../formalization/PvsNpCertificates/Universal.lean):
   `exists_npComplete`, `exists_npComplete_pEqNP_iff`, `Universal.inNP_U`,
   `Universal.npHard_U`, `Universal.simF_correct`.
