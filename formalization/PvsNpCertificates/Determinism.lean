@@ -6,11 +6,13 @@ import Mathlib.Tactic
 /-!
 Determinism of the machine model used in `Statement.lean`.
 
-A machine has at most one output on each input and a unique halting time, and
-the initial configuration never counts as halted. Consequently the Boolean
-functions `decide` and `verify` quantified in `InP` and `InNP` are determined
-by the machine, and a non-halting or wrong-output machine cannot satisfy
-`TM2OutputsInTime`.
+On each input a machine has at most one output and at most one halting time,
+and a run that produces an output takes at least one step. So a non-halting
+or wrong-output machine cannot satisfy `TM2OutputsInTime`.
+
+The bare machine does not determine the Boolean function it is said to
+compute; the machine together with its alphabet identifications does. See
+`FunctionUnique.lean`.
 
 These lemmas originate from the independent audit of 2026-12-23.
 -/

@@ -86,14 +86,16 @@ determines the function it computes"), now corrected and replaced by
 listed blind spots in the replay tool; the tool now fails on warnings and on
 unregistered sources. `Composition.lean` adds composition of polynomial-time
 machines, reductions and the definition of NP-completeness; see
-[the progress report](../../docs/PROGRESS.md). The replay now passes 31
-explicit axiom checks.
+[the progress report](../../docs/PROGRESS.md). `NotAllInP.lean` proves that only countably
+many languages are in P or NP, so some language is in neither. The replay now
+passes 37 explicit axiom checks.
 
 ## Unresolved
 
 - Equivalence of the multi-stack classes with the single-tape textbook ones.
-- No language is proved to lie outside `InP`.
+- No explicit language is proved to lie outside `InP` (existence only).
 - No language is proved NP-complete.
-- `Composition.lean` and `FunctionUnique.lean` have no independent review.
+- `Composition.lean`, `NotAllInP.lean` and `FunctionUnique.lean` have no
+  independent review.
 - `./formalization/bootstrap.sh` has not been run on a fresh clone; the local
   packages directory links to an existing installation of the pinned revisions.

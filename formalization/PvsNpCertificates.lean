@@ -9,3 +9,4 @@ public import PvsNpCertificates.PSubsetNP
 public import PvsNpCertificates.FirstBit
 public import PvsNpCertificates.FunctionUnique
 public import PvsNpCertificates.Composition
+public import PvsNpCertificates.NotAllInP

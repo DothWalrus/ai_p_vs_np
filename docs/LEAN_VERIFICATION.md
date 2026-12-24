@@ -42,6 +42,9 @@ and `Quot.sound`:
   `inP_firstBit`, `inNP_firstBit`, `firstBit_ne_empty`, `firstBit_ne_univ`.
 - [`FunctionUnique.lean`](../formalization/PvsNpCertificates/FunctionUnique.lean):
   `fun_unique`, `same_tm_two_functions`.
+- [`NotAllInP.lean`](../formalization/PvsNpCertificates/NotAllInP.lean):
+  `countable_inP`, `countable_inNP`, `exists_not_inP`, `exists_not_inNP`,
+  `exists_not_tm2Decidable`.
 - [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
   `compComputableInPolyTime`, `polyTimeReducible_refl`,
   `polyTimeReducible_trans`, `inP_of_reducible`, `pEqNP_of_npComplete_inP`,

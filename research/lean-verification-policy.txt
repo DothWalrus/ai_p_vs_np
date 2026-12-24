@@ -58,7 +58,8 @@ independently reviewed written argument (see research/reports/), NOT YET
 FORMALIZED. ConstantMachine.lean, Determinism.lean, Complement.lean,
 PSubsetNP.lean (P is a subset of NP), FirstBit.lean, FunctionUnique.lean,
 Composition.lean (composition, reductions, NP-completeness defined; no
-language proved NP-complete) and Counting.lean are KERNEL-CHECKED. See docs/LEAN_VERIFICATION.md for
+language proved NP-complete), NotAllInP.lean (some language is in neither
+class, by counting) and Counting.lean are KERNEL-CHECKED. See docs/LEAN_VERIFICATION.md for
 versions, commands, and scope. The formula-size Python computation has no
 Lean formalization. The local packages directory links to an existing
 installation of the pinned revisions; bootstrap has not been run.

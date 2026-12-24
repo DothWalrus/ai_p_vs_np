@@ -1,0 +1,6 @@
+'PvsNpCertificates.NotAllInP.exists_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_not_tm2Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.countable_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.countable_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_not_inP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.exists_not_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]

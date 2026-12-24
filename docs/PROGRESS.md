@@ -78,6 +78,15 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 - [`FirstBit.lean`](../formalization/PvsNpCertificates/FirstBit.lean): the
   language of bitstrings whose first bit is 1 is in `InP` and `InNP`, and is
   neither empty nor everything.
+- [`NotAllInP.lean`](../formalization/PvsNpCertificates/NotAllInP.lean):
+  `countable_inP`, `countable_inNP`, `exists_not_inP`, `exists_not_inNP`.
+  Only countably many languages are in each class, so some language is in
+  neither; the definitions are not trivially everything. The proof shows every
+  machine, including one with infinite work-stack alphabets, is simulated by a
+  machine drawn from a countable family of codes, then applies Cantor's
+  argument. The language is not explicit, and the result says nothing about a
+  language in NP that is not in P. `exists_not_tm2Decidable` gives a language
+  not decided by any machine of the model in any time.
 - [`Composition.lean`](../formalization/PvsNpCertificates/Composition.lean):
   `compComputableInPolyTime`, sequential composition of polynomial-time
   machines with no extra hypotheses. It rests on `output_length`: a machine's
@@ -144,8 +153,8 @@ about growth rates.
 - No Lean proof that the multi-stack definitions of P and NP agree with the
   textbook single-tape ones.
 - No circuit model has been formalized.
-- No language has been proved to lie outside `InP`, even by a counting
-  argument.
+- No explicit language has been proved to lie outside `InP`; the existence
+  proof is by counting.
 - No lower bound for any explicit function family has been proved or
   reproduced beyond three variables.
 - No research route has been selected. See
@@ -153,7 +162,7 @@ about growth rates.
 - `ConstantMachine`, `Determinism`, `Complement`, `PSubsetNP` and `FirstBit`
   were independently audited for statement-versus-prose agreement
   ([report](../research/reports/2026-12-23-sanity-checks-independent-audit.md)).
-  `Composition.lean`, `FunctionUnique.lean`, the definitions of reducibility
+  `Composition.lean`, `NotAllInP.lean`, `FunctionUnique.lean`, the definitions of reducibility
   and NP-completeness, and the two starter checks have had no independent
   review beyond the Lean kernel.
 - No language is proved NP-complete.
