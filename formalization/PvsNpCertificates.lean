@@ -3,3 +3,4 @@ module
 public import PvsNpCertificates.Counting
 public import PvsNpCertificates.Statement
 public import PvsNpCertificates.ConstantMachine
+public import PvsNpCertificates.Determinism
