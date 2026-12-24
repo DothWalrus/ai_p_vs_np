@@ -185,6 +185,17 @@ copies; their transfer to the upstream declarations is not machine-checked
 until a proof is accepted by the upstream checker. Nothing here proves or
 refutes P ≠ NP.
 
+Two further step proofs prepared for the same upstream problem,
+`opg-p-vs-np.R6.H3` and `opg-p-vs-np.R8.H2`, are not part of this repository's
+Lean project; they are kept in [`research/upstream/`](../research/upstream/),
+passed upstream's check, and were merged upstream on 2026-12-24 (pull requests
+355832 and 355836). The same directory holds a disproof of the upstream step
+`ComplexityTheory.P_ne_NP.R7.H3`, reported upstream as issue 355745 and not
+yet confirmed there, and a prepared proof of `mse-122690` that was not
+submitted because upstream has that statement under review. On that site a
+step's points are held until its whole reduction closes, so none of these
+steps of P versus NP earns points; they are machine-construction facts.
+
 ### An NP-complete language exists (Lean)
 
 Status: **kernel-checked; independently audited

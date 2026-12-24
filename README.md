@@ -47,6 +47,8 @@ Read [the progress report](docs/PROGRESS.md) for the evidence and limitations,
 or [the research direction](docs/RESEARCH_DIRECTION.md) for the known barriers
 and the open choice of a first target.
 
+New here? Start with [the reader's guide](docs/GUIDE.md).
+
 ## Run the Python checks
 
 The core verification scripts use Python's standard library. Use Python 3.11
