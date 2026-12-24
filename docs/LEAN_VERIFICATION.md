@@ -70,6 +70,9 @@ and `Quot.sound`:
 - [`CircuitSat.lean`](../formalization/PvsNpCertificates/CircuitSat.lean):
   `CircuitSat`, `circuitSat_npComplete`, `pEqNP_iff_inP_circuitSat`,
   `CSat.encCircuit_mem`.
+- [`PSpace.lean`](../formalization/PvsNpCertificates/PSpace.lean):
+  `InPSPACE`, `inPSPACE_of_inP`, `inPSPACE_of_inNP`, `inEXP_of_inPSPACE`,
+  `p_np_pspace_exp_chain`, `inPSPACE_complement`.
 - [`ExpTime.lean`](../formalization/PvsNpCertificates/ExpTime.lean): `InEXP`,
   `inEXP_of_inP`, `inEXP_of_inNP`, `inEXP_of_inCoNP`, `inEXP_complement`,
   `exists_inEXP_not_inP`, `pNeNP_or_np_ne_exp`, `pNeNP_or_np_ssubset_exp`,

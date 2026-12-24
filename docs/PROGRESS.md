@@ -406,6 +406,39 @@ defines `InEXP L := ∃ p, DecidableInTime L (fun n => 2 ^ p.eval n)` and proves
   P ≠ NP", and it holds whichever way P versus NP is resolved. It is classical
   and does not say which alternative holds.
 
+### Polynomial space: P ⊆ NP ⊆ PSPACE ⊆ EXP (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical.
+
+[`PSpace.lean`](../formalization/PvsNpCertificates/PSpace.lean) (about 1250
+lines) defines `SpaceBounded M inp S` (every configuration reachable from the
+initial one has all stacks of length at most `S`) and `InPSPACE L` (some
+machine decides `L`, halting on every input, with its runs space-bounded by
+`p(|x|)` for a polynomial `p`), and proves:
+
+- `inPSPACE_of_inP`, `inPSPACE_of_inNP` (also coNP), `inEXP_of_inPSPACE`,
+  collected as `p_np_pspace_exp_chain`: P ⊆ NP ⊆ PSPACE ⊆ EXP.
+- `inPSPACE_complement`, `inPSPACE_empty`, `inPSPACE_univ`.
+- `pNeNP_or_np_ne_pspace_or_pspace_ne_exp`: P ≠ NP, or some PSPACE language is
+  not in NP, or some EXP language is not in PSPACE. Like `pNeNP_or_np_ne_exp`,
+  this is pure logic on P ≠ EXP and carries **no information** about which
+  alternative holds or about `PNeNP`.
+
+Conventions to know. The space measure is the maximum stack length between
+steps (the sum over stacks is at most a constant factor larger, by
+`SpaceBounded.total_le`); growth inside a single step is not measured, which
+adds at most a machine constant. The input sits on a stack and counts, so
+there is no sublinear space in this model. Halting is required and there is
+no time bound in the definition.
+
+PSPACE ⊆ EXP is by counting: a halting deterministic run never repeats a
+configuration, and with stacks bounded by `S` over the finitely many symbols a
+machine can ever push there are at most `2^(d(S+1))` configurations. NP ⊆
+PSPACE reuses the enumeration machine of `ExpTime.lean` without its
+exponential fuel: the search stops when the binary certificate counter
+overflows, and space is tracked through the composed pipeline.
+
 ### Closure properties and coNP (Lean)
 
 Status: **kernel-checked.** Statements independently audited
