@@ -161,8 +161,9 @@ repository's `NPComplete`.
 
 ### An explicit language outside P (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical
-diagonalization.
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-diagonal-independent-audit.md)).
+Classical diagonalization.
 
 `NotAllInP.lean` shows by counting that some language is not in P, without
 naming one. [`Diagonal.lean`](../formalization/PvsNpCertificates/Diagonal.lean)
@@ -173,18 +174,30 @@ def diagLanguage : Language Bool := {w | diagFun w = false}
 theorem diagLanguage_not_inP : ¬ InP diagLanguage
 ```
 
-`diagFun w` reads `w` as the code of a single-tape transition table (padding
-ignored) and runs the universal interpreter `simF` of `Universal.lean` on that
-table with input `w` itself, step budget `2^|w|` and cell budget `|w|`. It is
-a plain total function with no choice and no quantifier over machines. If a
-polynomial-time machine decided `diagLanguage`, running it on a padded copy of
-its own table would contradict `simF_correct`.
+`diagFun w` decodes `w` in a unary letter code (trailing `true`s ignored) and
+gives the total interpreter `simF` of `Universal.lean` the clock `2^|w|`, the
+initial-tape budget `|w|`, the decoded letters, and the bits of `w` as tape
+cells. When the decoded letters are a well-formed table closed by `tend`,
+this simulates the described single-tape machine on input `w` for fewer than
+`2^|w|` steps. On other `w` the value is whatever the interpreter returns (for
+example `true^7 false` decodes to a lone letter and is accepted); the theorem
+does not depend on those values. `diagFun` is a plain total function with no
+choice and no quantifier over machines: the audit scanned its dependencies
+for `Classical.*`, `InP` and `Turing.*` and found none, and its only axiom is
+`propext`. If a polynomial-time machine decided `diagLanguage`, running it on
+a padded copy of its own table contradicts itself, by `simF_correct` and
+uniqueness of the halting configuration.
 
-Limits: no upper bound on `diagLanguage` is proved (it is decidable in Lean's
-sense, but no machine deciding it in exponential time is constructed, so this
-is not yet a time-hierarchy theorem); nothing is claimed about NP or P/poly.
-The argument relativizes, so by Baker–Gill–Solovay it cannot by itself bear
-on `PEqNP` or `PNeNP`.
+Limits: no upper bound on `diagLanguage` is proved. It is decidable in Lean's
+sense, but no machine deciding it in exponential time is constructed and no
+exponential-time class is defined, so this is not yet P ≠ EXP, let alone a
+time-hierarchy theorem. Nothing is claimed about NP or P/poly.
+
+Informal remark, not formalized (the repository has no oracle machines): this
+is a diagonalization-by-simulation argument of the kind that relativizes, and
+by Baker–Gill–Solovay no relativizing argument can settle P versus NP.
+Independently of that, the theorem makes no statement about NP, so it does
+not bear on `PEqNP` or `PNeNP`.
 
 ### Closure properties and coNP (Lean)
 
@@ -416,7 +429,7 @@ about growth rates.
 - No circuit lower bound for any explicit function (the only explicit lower
   bound is Khrapchenko's, for formulas).
 - No machine-checked upper bound for the explicit language outside `InP`
-  (`diagLanguage`), hence no time-hierarchy theorem.
+  (`diagLanguage`), hence no proof of P ≠ EXP and no time-hierarchy theorem.
 - No lower bound for an explicit function family has been proved other than
   Khrapchenko's `n²` formula bound for parity; exact minimum formula sizes are
   computed only up to three variables.
@@ -431,7 +444,7 @@ about growth rates.
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits), `LowerBoundSanity.lean` (likewise), `Diagonal.lean` and the Python formula-size check have had no independent
+  from audits) and the Python formula-size check have had no independent
   review.
 - SAT is not proved NP-complete (no Cook–Levin theorem); the NP-complete
   language exhibited is an artificial universal one.

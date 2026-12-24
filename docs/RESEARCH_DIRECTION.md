@@ -57,7 +57,8 @@ and basic sanity checks proved; see [the progress report](PROGRESS.md). Open
 obligations on the statement itself, from the independent audit:
 
 - an upper bound for the explicit language `diagLanguage` (`Diagonal.lean`),
-  which would turn `diagLanguage_not_inP` into a time-hierarchy theorem;
+  which with a definition of exponential time would turn
+  `diagLanguage_not_inP` into P ≠ EXP;
 - the Cook–Levin theorem for SAT. An NP-complete language is now exhibited
   (`Universal.lean`), but it is an artificial universal language; reducing it
   to SAT, or to circuit satisfiability using `Circuits.lean`, is the natural
