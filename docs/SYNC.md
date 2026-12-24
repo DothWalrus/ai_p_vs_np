@@ -4,6 +4,14 @@ The maintainer has authorized publishing completed project changes to `main`
 on `origin` (`DothWalrus/ai_p_vs_np`), confirmed 2026-12-23. Agents pull before
 editing, commit completed work after the relevant checks, and push.
 
+A daily scheduled task in the maintainer's Claude desktop app (set up
+2026-12-24, evening local time) also runs this procedure. It does Git
+maintenance only. It requires the computer to be on and the app running, and
+it is configured in the maintainer's app, not installed by cloning this repo.
+It commits only registered, checked work: a Lean source not imported from
+`formalization/PvsNpCertificates.lean` is treated as an unfinished draft and
+left alone.
+
 Sync does Git maintenance only. It does not authorize additional research
 outside the separately configured research window, consume paid credits, or
 change the mathematical verification requirements.
