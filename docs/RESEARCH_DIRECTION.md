@@ -50,6 +50,20 @@ sources before relying on any constant.
 
 The gap between a linear bound and a superpolynomial one is the problem.
 
+## State of the formal statement
+
+As of 2026-12-23 the question is stated in Lean (`PEqNP`, `PNeNP`) with P ⊆ NP
+and basic sanity checks proved; see [the progress report](PROGRESS.md). Open
+obligations on the statement itself, from the independent audit:
+
+- a kernel-checked polynomial-time simulation between Mathlib's multi-stack
+  machines and a single-tape model, in both directions;
+- a proof that some language is not in `InP` (for example by countability),
+  ruling out accidental triviality from the other side;
+- composition of polynomial-time machines, needed before reductions and
+  NP-completeness can be stated usefully. The embedding lemmas in
+  `PSubsetNP.lean` are a starting point.
+
 ## Candidate first targets
 
 Each is a small, checkable step. None is expected to resolve P versus NP.

@@ -50,8 +50,11 @@ def main():
     count = 0
     for source, content in registered_sources():
         namespaces = NAMESPACE.findall(content)
-        if len(namespaces) != 1:
-            raise RuntimeError(f"Expected one explicit namespace in {source.name}")
+        # Nested helper namespaces are allowed below the first one; printed
+        # declarations are qualified by the first and must be reported by Lean.
+        if not namespaces or any(not (name == namespaces[0]
+                                      or '.' not in name) for name in namespaces):
+            raise RuntimeError(f"Unexpected namespace layout in {source.name}")
         declarations = PRINT.findall(content)
         if not declarations:
             raise RuntimeError(f"No explicit axiom checks in {source.name}")

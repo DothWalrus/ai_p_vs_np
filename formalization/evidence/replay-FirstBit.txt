@@ -1,0 +1,6 @@
+'PvsNpCertificates.fsComputableInPolyTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.inP_firstBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.firstBit_nontrivial' depends on axioms: [propext]
+'PvsNpCertificates.firstBit_ne_empty' depends on axioms: [propext]
+'PvsNpCertificates.firstBit_ne_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.inNP_firstBit' depends on axioms: [propext, Classical.choice, Quot.sound]

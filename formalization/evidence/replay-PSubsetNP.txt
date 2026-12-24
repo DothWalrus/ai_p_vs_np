@@ -1,0 +1,3 @@
+'PvsNpCertificates.verifierOfDecider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.pEqNP_iff_classes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.inP_imp_inNP' depends on axioms: [propext, Classical.choice, Quot.sound]

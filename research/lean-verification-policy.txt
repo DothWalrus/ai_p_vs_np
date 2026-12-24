@@ -51,11 +51,16 @@ PvsNpCertificates.exists_undescribed_function.
 
 Current status
 --------------
-As of 2026-12-23, formalization/PvsNpCertificates/Counting.lean is
-kernel-checked against the pinned Lean and Mathlib revisions, compiled in
-an existing local installation. This repository's own bootstrap has not
-been run. See docs/LEAN_VERIFICATION.md for versions, commands, and scope.
-The formula-size Python computation has no Lean formalization.
+As of 2026-12-23, formalization/PvsNpCertificates/Statement.lean states
+InP, InNP, PEqNP and PNeNP on Mathlib's TM2 polynomial-time machines. This
+is a statement only. Its faithfulness to the textbook definitions is an
+independently reviewed written argument (see research/reports/), NOT YET
+FORMALIZED. ConstantMachine.lean, Determinism.lean, Complement.lean,
+PSubsetNP.lean (P is a subset of NP), FirstBit.lean and Counting.lean are
+KERNEL-CHECKED. See docs/LEAN_VERIFICATION.md for
+versions, commands, and scope. The formula-size Python computation has no
+Lean formalization. The local packages directory links to an existing
+installation of the pinned revisions; bootstrap has not been run.
 
 Installation
 ------------

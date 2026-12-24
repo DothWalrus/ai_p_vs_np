@@ -34,6 +34,8 @@ and Aaronson's survey [P =? NP](https://www.scottaaronson.com/papers/pnp.pdf).
 
 | Work | Status | What it does **not** establish |
 | --- | --- | --- |
+| Statement of P versus NP (`PvsNpCertificates.Statement`) | Lean definitions of P, NP, "P = NP" and "P ≠ NP" on Mathlib's multi-stack Turing machines; independently reviewed, no defect found | A proof of either statement; a Lean proof that the definitions match the textbook single-tape ones |
+| Sanity checks on those definitions | Lean proofs: P ⊆ NP; P is closed under complement; the empty language, the full language and one explicit non-trivial language are in P and NP; each machine has a unique output and halting time | Anything about hard languages; that any language lies outside P |
 | Counting step of Shannon's argument (`PvsNpCertificates.Counting`) | Lean proof that there are `2^(2^n)` Boolean functions of `n` inputs, and that fewer descriptions than that miss some function | Any bound on the number of circuits of a given size; anything about an explicit function, NP, or P |
 | De Morgan formula sizes for at most 3 variables | Reproducible exhaustive computation with witness formulas and a Khrapchenko cross-check | Any asymptotic bound; anything about circuits or larger input sizes; a new value |
 | Research direction | Survey of known barriers and candidate first targets; **no route has been selected by the maintainer** | A proof strategy |
@@ -79,7 +81,7 @@ From the repository root:
 ```bash
 ./formalization/bootstrap.sh
 ./formalization/lakew build
-./formalization/lakew env lean PvsNpCertificates/Counting.lean
+./formalization/lakew env lean PvsNpCertificates/Statement.lean
 ```
 
 See [the Lean verification guide](docs/LEAN_VERIFICATION.md) for the exact setup,

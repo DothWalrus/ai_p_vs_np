@@ -5,3 +5,5 @@ public import PvsNpCertificates.Statement
 public import PvsNpCertificates.ConstantMachine
 public import PvsNpCertificates.Determinism
 public import PvsNpCertificates.Complement
+public import PvsNpCertificates.PSubsetNP
+public import PvsNpCertificates.FirstBit

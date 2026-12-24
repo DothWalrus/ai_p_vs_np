@@ -7,25 +7,48 @@ circuits, or complexity classes.
 
 ## Current status
 
-The only checked source is
-[`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean). It proves
-`PvsNpCertificates.card_boolean_functions` and
-`PvsNpCertificates.exists_undescribed_function`: the number of Boolean
-functions of `n` inputs is `2 ^ 2 ^ n`, and fewer descriptions than that cannot
-cover all of them.
+The main source is
+[`Statement.lean`](../formalization/PvsNpCertificates/Statement.lean). It
+defines `InP`, `InNP`, `PEqNP` ("every language in NP is in P") and `PNeNP`
+("some language in NP is not in P") for languages of bitstrings, using
+Mathlib's `Turing.TM2ComputableInPolyTime`, and proves `PNeNP ↔ ¬ PEqNP`.
 
-**Status: kernel-checked, elementary, prior art.** These are counting facts.
-No circuit model is defined, so Shannon's lower bound is not yet proved here,
-and nothing about P or NP is formalized.
+**Status: a statement, not a theorem.** Neither `PEqNP` nor `PNeNP` is proved.
+The definitions typecheck; that they capture textbook P and NP is supported by
+[an independent written audit](../research/reports/2026-12-23-statement-independent-audit.md),
+not by a Lean proof. The model is a multi-stack machine with these features,
+all judged harmless by the audit:
 
-The reported axioms are `propext`, `Classical.choice`, and `Quot.sound`, standard
-logical foundations used by Mathlib. No `sorry` or `admit` holes or additional
-mathematical axioms occur. The recorded report is in
-[`formalization/evidence/counting-axioms.txt`](../formalization/evidence/counting-axioms.txt).
-It was produced by compiling this source against the same pinned Lean and
-Mathlib revisions in an existing local installation; this repository's own
-bootstrap and replay commands have not yet been run. Re-run the check rather
-than treating a saved log as a certificate by itself.
+- only the input stack's alphabet is required to be finite, but finitely many
+  internal states and a finite program mean only finitely many symbols can
+  ever be pushed;
+- one step executes a whole statement tree, a constant factor per machine;
+- a machine must halt with every stack except the output stack empty, its
+  internal state reset to the initial state, and exactly `[b]` on the output
+  stack.
+
+Supporting checked sources, each reporting only `propext`, `Classical.choice`
+and `Quot.sound`:
+
+- [`ConstantMachine.lean`](../formalization/PvsNpCertificates/ConstantMachine.lean):
+  `inP_empty`, `inP_univ`, `inNP_empty`, `inNP_univ`.
+- [`Determinism.lean`](../formalization/PvsNpCertificates/Determinism.lean):
+  `halting_unique`, `output_unique`, `steps_pos`.
+- [`Complement.lean`](../formalization/PvsNpCertificates/Complement.lean):
+  `inP_complement`.
+- [`PSubsetNP.lean`](../formalization/PvsNpCertificates/PSubsetNP.lean):
+  `inP_imp_inNP`, `pEqNP_iff_classes_eq`, `verifierOfDecider`.
+- [`FirstBit.lean`](../formalization/PvsNpCertificates/FirstBit.lean):
+  `inP_firstBit`, `inNP_firstBit`, `firstBit_ne_empty`, `firstBit_ne_univ`.
+- [`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean):
+  `card_boolean_functions`, `exists_undescribed_function`. These are counting
+  facts for Shannon's argument and are independent of the statement above.
+
+No `sorry` or `admit` holes or additional mathematical axioms occur. Recorded
+reports are in [`formalization/evidence/`](../formalization/evidence/). Re-run
+the checks rather than treating a saved log as a certificate by itself. The
+local packages directory is a link to an existing installation of the pinned
+revisions; the bootstrap has not been exercised on a fresh clone.
 
 ## Install and build
 
@@ -48,7 +71,7 @@ fetch missing dependency sources/build caches:
 
 ```sh
 ./formalization/lakew build
-./formalization/lakew env lean PvsNpCertificates/Counting.lean
+./formalization/lakew env lean PvsNpCertificates/Statement.lean
 python3 scripts/verify_lean_certificates.py
 ```
 

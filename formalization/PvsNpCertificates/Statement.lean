@@ -13,6 +13,16 @@ Languages are sets of bitstrings. Polynomial time is Mathlib's
 stacks, labels and internal states, halting within `p(input length)` steps for
 a fixed polynomial `p`.
 
+Three features of that model differ from textbook presentations. An
+independent written audit judged each harmless for the classes defined here:
+
+* only the input stack's alphabet must be finite; since the internal states
+  and the program are finite, only finitely many symbols can ever be pushed;
+* one step executes a whole statement tree, a constant factor per machine;
+* a machine must halt with every stack except the output stack empty, its
+  internal state equal to the initial state, and exactly the encoded answer
+  on the output stack.
+
 This file only *states* the question. It proves neither `PEqNP` nor `PNeNP`.
 The definitions are the claim: they have not been proved equivalent to the
 textbook single-tape definitions, and Mathlib does not contain such a proof.
@@ -49,8 +59,8 @@ def InNP (L : Language Bool) : Prop :=
     ∀ x, x ∈ L ↔ ∃ c : List Bool, c.length ≤ p.eval x.length ∧ verify (x, c) = true
 
 /-- The statement "P = NP", in the form "every language in NP is in P".
-The converse inclusion is a separate proof obligation, not part of this
-definition. -/
+The converse inclusion is `inP_imp_inNP` in `PSubsetNP.lean`, which also
+proves `PEqNP ↔ ∀ L, InP L ↔ InNP L`. -/
 def PEqNP : Prop := ∀ L : Language Bool, InNP L → InP L
 
 /-- The statement "P ≠ NP": some language in NP is not in P. -/
