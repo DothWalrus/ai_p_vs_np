@@ -381,8 +381,10 @@ token boundary always closes a clause, so a stray `false` after a well-formed
 code adds an empty clause and makes the formula unsatisfiable. The empty
 string decodes to the empty, satisfiable formula. `ThreeSat` means at most
 three literals per clause, not exactly three; clauses of width 0 to 2 and
-repeated literals are allowed, and the exactly-three variant is not
-formalized.
+repeated literals are allowed. Exactly three literals per clause, with
+repeated literals allowed and counted, is treated in `ExactThreeSat.lean`
+(see the section on it below); the variants with three pairwise different
+literals or three different variables per clause are not formalized.
 
 Hardness is the Tseitin transformation from `CircuitSat`, computed by a
 finite-state transducer feeding one new generic two-counter machine; all its
@@ -1052,8 +1054,10 @@ explicit map); a reduction from the unary code that writes the index `x` as
 the numeral of `x`, and NP-hardness of the sub-language of formulas whose
 variables are numbered consecutively (every index written by `CBin.u2b` has
 the form `2 ^ x - 1`); the variant with exactly three literals in every
-clause; binary encodings of circuit satisfiability and of the graph and set
-problems, whose indices and numbers remain unary.
+clause for this binary code (with unary indices, and repeated literals
+allowed, it is in `ExactThreeSat.lean`); binary encodings of circuit
+satisfiability and of the graph and set problems, whose indices and numbers
+remain unary.
 
 This says nothing about whether satisfiability is in P.
 
@@ -1299,11 +1303,12 @@ This says nothing about whether Partition is in P.
 
 ### 3-SAT with exactly three literals per clause is NP-complete (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical: padding
-short clauses is a standard exercise (3-SAT with at most three literals per
-clause is in Karp 1972; exactly three literals per clause is the convention
-of Garey and Johnson 1979, whose clauses are sets of literals, a stricter
-variant than the one proved here).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-25-exact-three-sat-independent-audit.md)).
+Classical: padding short clauses is a standard exercise (3-SAT with at most
+three literals per clause is in Karp 1972; exactly three literals per clause
+is the convention of Garey and Johnson 1979, whose clauses are sets of
+literals, a stricter variant than the one proved here).
 
 [`ExactThreeSat.lean`](../formalization/PvsNpCertificates/ExactThreeSat.lean)
 (about 790 lines) defines the language
@@ -1331,9 +1336,13 @@ The reduction relies on this: its output contains the clause `¬z ∨ ¬z ∨ ¬
 and clauses such as `l ∨ z ∨ z`. The variants in which the three literals of
 a clause must be pairwise different (clauses as sets, as in Garey and
 Johnson), or must have three different variables, are not formalized and do
-not follow from this file; the textbook reduction to them uses fresh
-variables for every short clause and writes a literal several times, which
-the transducer of this file does not do.
+not follow from this file: the output of the reduction always contains the
+clause `¬z ∨ ¬z ∨ ¬z`, so it is never an instance of them, and `ThreeSat`
+itself allows repeated literals, which padding does not remove. The usual
+textbook reduction to them pads a short clause with one or two fresh
+variables in every sign pattern (two or four clauses in place of one), so it
+needs unused indices and several copies of the clause's literals; the
+transducer of this file produces neither.
 
 Other conventions to know: the empty string decodes to the empty formula and
 is a member (`E3S.nil_mem_exactThreeSat`). A literal cut short by the end of
@@ -1388,12 +1397,17 @@ Membership in NP: `ExactThreeSat = ExactWidth3 ⊓ CnfSat` holds by definition
 (`exactThreeSat_eq`), where `ExactWidth3` is the set of bitstrings whose
 decoded formula has exactly three literals in every clause; `ExactWidth3` is
 in P by a finite automaton (`inP_exactWidth3`), and `inNP_inf` with
-`inNP_cnfSat` gives `inNP_exactThreeSat`. NP-hardness is `npHard_threeSat`
-composed with the reduction (`npHard_exactThreeSat`).
+`inNP_cnfSat` gives `inNP_exactThreeSat`. No verifier is written for this
+language: membership in NP is closure under intersection, applied to the
+width test and to `inNP_cnfSat`, which comes from the reduction of `CnfSat`
+to `CircuitSat`. NP-hardness is `npHard_threeSat` composed with the reduction
+(`npHard_exactThreeSat`).
 
 Conventions chosen for the convenience of the proof: repeated literals are
-allowed (this is what makes the reduction a single finite-state
-transduction); the padding variable is variable `0` and all variables of the
+allowed (the reduction uses them: it pads with copies of one literal and so
+is a single finite-state transduction; that no finite-state transduction
+reaches the variants without repetitions is not proved); the padding
+variable is variable `0` and all variables of the
 input are renamed, so that no unused index has to be computed; the clause
 `¬z ∨ ¬z ∨ ¬z` comes first; the unary indices and the total decoder of
 `CnfSat.lean` are kept. Not proved: the variants with pairwise different
@@ -1750,5 +1764,8 @@ about growth rates.
 - Most NP-completeness results use unary indices and total decoders. Strict
   formats are formalized only for the five graph problems and for Subset
   Sum, and binary encodings only in `SubsetSum.lean` (numbers) and
-  `CnfSatBin.lean` (variable indices); other binary encodings and
-  exactly-3-literal 3-SAT are not formalized.
+  `CnfSatBin.lean` (variable indices); other binary encodings are not
+  formalized. 3-SAT with exactly three literals per clause is formalized
+  only with repeated literals allowed and counted (`ExactThreeSat.lean`,
+  unary indices); the variants with three pairwise different literals or
+  three different variables per clause are not.

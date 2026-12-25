@@ -33,7 +33,7 @@ conventions and limits are in [the progress report](../../docs/PROGRESS.md).
 | [`ExpTime.lean`](../../formalization/PvsNpCertificates/ExpTime.lean) | `InEXP L := ∃ p, DecidableInTime L (fun n => 2 ^ p.eval n)`; `inEXP_of_inP`, `inEXP_of_inNP`, `inEXP_of_inCoNP`; `exists_inEXP_not_inP`; `pNeNP_or_np_ne_exp : PNeNP ∨ ∃ L, InEXP L ∧ ¬ InNP L` | Which disjunct holds. The disjunction is a corollary of P ≠ EXP and carries no information about `PNeNP`. |
 | [`PSpace.lean`](../../formalization/PvsNpCertificates/PSpace.lean) | `InPSPACE`; `inPSPACE_of_inP`, `inPSPACE_of_inNP`, `inEXP_of_inPSPACE`, `p_np_pspace_exp_chain`; `pNeNP_or_np_ne_pspace_or_pspace_ne_exp` | That this class equals single-tape polynomial space (not formalized). The disjunction is again pure logic on P ≠ EXP. |
 | [`CircuitSat.lean`](../../formalization/PvsNpCertificates/CircuitSat.lean) | `circuitSat_npComplete : NPComplete CircuitSat`; `pEqNP_iff_inP_circuitSat : PEqNP ↔ InP CircuitSat`; `CSat.encCircuit_mem` | Whether `CircuitSat` is in P. Total encoding with unary references; the link to the `Circuit` type is one-directional; the binary variant is not formalized. |
-| [`CnfSat.lean`](../../formalization/PvsNpCertificates/CnfSat.lean) | `cnfSat_npComplete`, `threeSat_npComplete`, `pEqNP_iff_inP_cnfSat`, `pEqNP_iff_inP_threeSat`; `decodeCnf (encodeCnf f) = f` | Whether SAT is in P. Unary indices, total decoder; `ThreeSat` is at most three literals per clause; exactly-three is not formalized. |
+| [`CnfSat.lean`](../../formalization/PvsNpCertificates/CnfSat.lean) | `cnfSat_npComplete`, `threeSat_npComplete`, `pEqNP_iff_inP_cnfSat`, `pEqNP_iff_inP_threeSat`; `decodeCnf (encodeCnf f) = f` | Whether SAT is in P. Unary indices, total decoder; `ThreeSat` is at most three literals per clause; exactly-three is not formalized (update 2026-12-25: formalized in `ExactThreeSat.lean`, with repeated literals allowed and counted). |
 | [`FormalConjecturesBridge.lean`](../../formalization/PvsNpCertificates/FormalConjecturesBridge.lean) | `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff : FC.P ≠ FC.NP ↔ PNeNP` | Anything about the upstream declarations themselves: the theorems are about a local copy compiled with this repository's Lean and Mathlib. |
 | [`LeftToSolve.lean`](../../formalization/PvsNpCertificates/LeftToSolve.lean) | `lts_PClass_iff`, `lts_NPClass_iff`, `lts_main_iff : LTS.PClass ≠ LTS.NPClass ↔ PNeNP`; `LTS.R3_H3` | The same caveat for the equivalences. `R3_H3` is a padding bound, a machine-construction fact. |
 | [`LeftToSolveR1.lean`](../../formalization/PvsNpCertificates/LeftToSolveR1.lean) | `LTS.R1_H2_R1_H2` | Progress on that reduction's hard hypothesis `H1`, which given the other steps implies P ≠ NP. |
@@ -179,7 +179,10 @@ Python formula-size check (all as before), and the four files in
   scratch file.
 - Not formalized: binary-index encodings of circuits and formulas (update
   2026-12-25: one binary format for CNF formulas is now formalized, in
-  `CnfSatBin.lean`); exactly-three-literal 3-SAT; polynomial space on single-tape machines; the
+  `CnfSatBin.lean`); exactly-three-literal 3-SAT (update 2026-12-25: formalized in
+  `ExactThreeSat.lean` with repeated literals allowed and counted; the variants with three
+  pairwise different literals or three different variables per clause are not); polynomial
+  space on single-tape machines; the
   general time-hierarchy theorem; any circuit lower bound for a language in
   NP; any barrier result.
 - `docs/PROGRESS.md` does not yet mention pull requests 355832 and 355836,
