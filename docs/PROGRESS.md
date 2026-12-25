@@ -1148,6 +1148,139 @@ inclusion of the hierarchy in PSPACE; complete problems for the levels
 `Δ_k` and alternating machines. The collapse from `Σ_k = Π_k` is proved for
 `k ≥ 1` only. Nothing here bears on whether `PEqNP` or `PNeNP` holds.
 
+### Partition with binary numbers is NP-complete (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical (Karp
+1972).
+
+[`Partition.lean`](../formalization/PvsNpCertificates/Partition.lean) (about
+2700 lines) defines `Part.HasPart xs` (some sublist of the list `xs` of
+natural numbers has half the total: twice its sum is the sum of `xs`) and
+the language `Partition`, and proves `partition_npComplete`,
+`threeSat_reducible_partition`, `inNP_partition` and
+`pEqNP_iff_inP_partition`; for a strict format, in which only canonical
+codes are members, it proves `inP_partitionCanon`,
+`partition_reducible_partitionStrict`, `partitionStrict_npComplete` and
+`pEqNP_iff_inP_partitionStrict`. Equivalent forms of `Part.HasPart` are
+proved:
+an even total `2 h` with a sublist of sum `h` (`Part.hasPart_iff_hasSub`), a
+mask whose selected and unselected parts have equal sums
+(`Part.hasPart_iff_mask`), and a set of positions whose sum equals the sum
+over the complementary set (`Part.hasPart_iff_finset`); the predicate is
+invariant under permutation (`Part.hasPart_perm`), and a list with an odd
+total is a no-instance (`Part.not_hasPart_of_odd`).
+
+The code is the row code of `SubsetSum.lean` without a target: every row is
+a number of the list, written least significant bit first, bit 0 as `true`,
+bit 1 as `false, true`, end of number as `false, false`
+(`Part.decodeP_encodeP`, `Part.encodeP_injective`,
+`Part.encodeP_mem_partition`). Leading zeros are allowed and irrelevant
+(`Part.encRows_mem_partition`). Every bitstring decodes to an instance;
+whatever follows the last complete number is dropped
+(`Part.encRows_append_mem_partition`), and a string with no complete number,
+the empty string included, is the empty list of numbers, which is a member
+(`Part.mem_partition_of_rows_nil`, `Part.nil_mem_partition`). Either part
+may be empty: the single number `0` is a yes-instance, while the single
+number `2` is a no-instance (`Part.hasPart_zero`, `Part.not_hasPart_two`).
+The numbers are in binary; with numbers in unary Partition is solvable in
+polynomial time by dynamic programming, a remark that is not formalized.
+The format was chosen in `SubsetSum.lean` for the convenience of its proofs.
+Other binary formats, and translations between formats, are not formalized.
+
+Hardness is a reduction from 3-SAT, not from Subset Sum: the textbook map
+from Subset Sum adds the numbers `2 S - T` and `S + T` and so needs the
+total `S` of the numbers, that is, binary addition by a machine, which this
+repository does not have. Instead the instance of a formula consists of the
+numbers that `SubsetSum.lean` writes for it (base eight, one digit per
+clause and per variable), without the target, and of one balancing number
+with the digit `5 - |c|` in the column of a clause `c` with at most three
+literals and the digit `5` in the column of a longer clause
+(`Part.ndig`, `Part.ptDigs`, `Part.ptRows`). If all variables of the
+formula are below the bound `L` used for the variable columns, then in every
+column the digits of all numbers add up to twice the digit of the old target
+(`Part.pp_col`), so the balancing number plus the total of the other numbers
+is twice the old target (`Part.pp_total`; no condition on carries is
+needed), and
+`Part.hasPart_cons_iff_hasSub` (if `N + xs.sum = 2 * T`, then `N :: xs` is a
+yes-instance of Partition exactly when `xs` has a sublist of sum `T`)
+reduces the correctness to `SSum.red_correct`. `Part.ptRed_correct`: if all
+variables of `C` are below `L`, the instance is a yes-instance exactly when
+every clause of `C` has at most three literals and `C` is satisfiable; so an
+empty clause or a clause with more than three literals gives a no-instance.
+The machine `Part.ptRed` is the pipeline of `SSum.ssRed` with a modified
+writer table (`Part.pwδ`), which in the last copy of the word writes the
+balancing number instead of the target and counts the literals of each
+clause up to four in its finite state. `Part.ptRed_spec` states, for every
+bitstring `w`, `ptRed w = encRows (ptRows (|w| + 1) (decodeCnf w))`, and
+`Part.ptRed_mem` states `w ∈ ThreeSat ↔ ptRed w ∈ Partition`. The output
+lists the balancing number first, then two numbers for every variable index
+below `|w| + 1` and two slack numbers for every clause (`Part.ptDigs`; the
+number of rows is given by `Part.ptRows_length`); an unfinished last clause
+of `w` is dropped. Every number is written with fixed three-bit digits, so
+the rows in general have leading zeros, and the output is never a canonical
+code (`Part.ptRed_notMem_partitionCanon`).
+
+Membership in NP is a verifier in the style of `SubsetSum.lean`; binary
+addition is again checked, not computed. A certificate is a list of cells of
+six bits `(a, b, q, r, q', r')`, whose projections `(a, b, q, r)` and
+`(a, b, q', r')` are certificates in the cell format of `SubsetSum.lean`
+with two running sums. The first row of the certificate mirrors no row of
+the instance: it carries the half `h`, which is the target row of both
+projections. The tests (`Part.pOK`): the rows after the first row spell the
+instance; each projection passes the second and third test of
+`SubsetSum.lean` (each addition is checked bit by bit with a carry, and the
+partial sums are chained); and a row end that gives the same selection bit
+to both projections must be the last cell, so that the two selections are
+complementary. Hence the first projection shows that `h` is the sum of the
+selected rows and the second that `h` is the sum of the others.
+`Part.pOK_sound` holds for every certificate with no side hypothesis,
+`Part.pOK_complete` gives a certificate of quadratic length, `Part.ptV_iff`
+identifies the machine with the tests, and `Part.ptV_correct` bounds the
+certificate by `6 (|x| + 1) ^ 2` bits. No new Turing machine is defined: the
+verifier and the reduction are compositions of machines proved earlier, run
+on five new finite-state transition tables (`Part.pk6δ`, `Part.pjδ`,
+`Part.afδ`, `Part.cpδ`, `Part.pwδ`) and on tables of `SubsetSum.lean`.
+
+The strict format. `PartitionCanon` is the set of the strings
+`Part.encodeP xs`, and `PartitionStrict := PartitionCanon ⊓ Partition`; a
+string is in the strict language exactly when it is the canonical code of a
+yes-instance (`Part.mem_partitionStrict`). A canonical code is the code of a
+list of rows none of which ends with a zero bit
+(`Part.mem_partitionCanon_iff_rows`): every number is written by `Nat.bits`,
+without leading zeros, zero is the empty row, and nothing follows the last
+number. The list may be empty, so, unlike in `SubsetSumStrict.lean`, the
+empty string is canonical and is a member of the strict language
+(`Part.encodeP_nil`, `Part.nil_mem_partitionStrict`); the canonical codes
+are the empty string and the canonical codes of Subset Sum instances
+(`Part.mem_partitionCanon_iff`), and they are decidable in polynomial time
+(`inP_partitionCanon`, `Part.canonDecP_iff`). The reduction from the lenient
+language is the normaliser `SSt.normF` of `SubsetSumStrict.lean`, unchanged:
+for every bitstring `w`,
+`SSt.normF w = encodeP (if ssRows w = [] then [0] else decodeP w)`
+(`Part.normF_eq_encodeP`). A string with a complete number is sent to the
+canonical code of its decoded list; a string with no complete number, the
+empty string included, is sent to `false, false`, the canonical code of the
+list `[0]`, and not to the empty string (`Part.normF_of_rows_nil`). Both the
+empty list and `[0]` are yes-instances, so
+`w ∈ Partition ↔ SSt.normF w ∈ PartitionStrict` for every `w`
+(`Part.normF_mem_partitionStrict`). Hardness of the strict language follows
+(`partition_reducible_partitionStrict`, `npHard_partitionStrict`);
+`threeSat_reducible_partitionStrict` is the composite
+`w ↦ SSt.normF (Part.ptRed w)`, whose value is the canonical code of the
+list of the values of the rows written by `Part.ptRed`
+(`Part.normF_ptRed_spec`). Membership in NP is closure under intersection
+(`inNP_inf`) with `inP_imp_inNP`; `PartitionStrict` is defined as an
+intersection for that reason.
+
+Not proved: other binary formats and translations between formats; the
+textbook reduction from Subset Sum to Partition as an explicit map
+(`subsetSum_reducible_partition` and `partition_reducible_subsetSum` are
+only corollaries of NP-hardness and membership in NP, through the generic
+chain); an explicit reduction from the strict language to the lenient one;
+that Partition with unary numbers is in P.
+
+This says nothing about whether Partition is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**

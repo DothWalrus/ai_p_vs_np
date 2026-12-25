@@ -76,6 +76,13 @@ and `Quot.sound`:
   `SigmaP`, `PiP`, `InPH`, `sigmaP_one_iff`, `sigmaP_subset_inP_of_pEqNP`,
   `pEqNP_iff_inPH_subset_inP`, `pNeNP_of_sigmaP_not_inP`,
   `sigmaP_of_reducible`, `sigmaP_iff_alt`, `npEqCoNP_iff_inPH_subset_inNP`.
+- [`Partition.lean`](../formalization/PvsNpCertificates/Partition.lean):
+  `Partition`, `partition_npComplete`, `threeSat_reducible_partition`,
+  `inNP_partition`, `Part.ptRed_correct`, `Part.ptRed_spec`,
+  `Part.pOK_sound`, `Part.ptV_correct`, `Part.encodeP_mem_partition`,
+  `PartitionStrict`, `partitionStrict_npComplete`, `inP_partitionCanon`,
+  `partition_reducible_partitionStrict`, `Part.normF_eq_encodeP`,
+  `Part.mem_partitionStrict`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.
