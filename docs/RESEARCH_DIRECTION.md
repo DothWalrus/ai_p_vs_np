@@ -59,8 +59,9 @@ obligations on the statement itself, from the independent audit:
 - the general time-hierarchy theorem; `DiagonalUpper.lean` proves only that
   one language is decidable in exponential but not polynomial time;
 - binary-index encodings of circuits and formulas, exactly-3-literal 3-SAT,
-  and further Karp reductions from `ThreeSat` beyond Independent Set
-  (`IndependentSet.lean`), for example Clique and Vertex Cover as languages.
+  and further Karp reductions from `ThreeSat` beyond Independent Set and Vertex Cover
+  (`IndependentSet.lean`, `VertexCover.lean`), for example Clique as a
+  language, which needs a machine producing the complement edge list.
 
 ## Candidate first targets
 

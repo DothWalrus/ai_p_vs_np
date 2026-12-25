@@ -270,6 +270,7 @@ it is in NP and every language in NP reduces to it.
 | `CircuitSat` | Circuit satisfiability is NP-complete (the circuit form of the Cook–Levin theorem). | `circuitSat_npComplete` | One specific encoding in which every bitstring is read as a circuit and wire references are written in unary; the binary variant is not formalized. |
 | `CnfSat` | Satisfiability of CNF formulas, and of formulas with at most three literals per clause, is NP-complete. | `cnfSat_npComplete`, `threeSat_npComplete` | Unary variable indices; every bitstring decodes to a formula; "3-SAT" here means *at most* three literals per clause. |
 | `IndependentSet` | Independent Set (a graph has `k` pairwise non-adjacent vertices) is NP-complete. | `independentSet_npComplete` | All numbers, including `k`, in unary; every bitstring decodes to an instance; Clique and Vertex Cover are not formalized. |
+| `VertexCover` | Vertex Cover (at most `k` vertices touch every edge) is NP-complete, by reductions to and from Independent Set. | `vertexCover_npComplete` | Same unary code and total decoder as Independent Set; out-of-range edges ignored; Clique is not formalized. |
 
 Closure properties and coNP:
 

@@ -64,6 +64,9 @@ and `Quot.sound`:
 - [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
   `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
   `formal-conjectures` definitions.
+- [`VertexCover.lean`](../formalization/PvsNpCertificates/VertexCover.lean):
+  `VertexCover`, `vertexCover_npComplete`,
+  `independentSet_reducible_vertexCover`, `VCov.encodeIS_mem_vertexCover`.
 - [`IndependentSet.lean`](../formalization/PvsNpCertificates/IndependentSet.lean):
   `IndependentSet`, `independentSet_npComplete`,
   `threeSat_reducible_independentSet`, `ISet.encodeIS_mem`.

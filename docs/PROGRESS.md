@@ -431,6 +431,41 @@ formalized as languages; only the complement lemma
 
 This says nothing about whether Independent Set is in P.
 
+### Vertex Cover is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972).
+
+[`VertexCover.lean`](../formalization/PvsNpCertificates/VertexCover.lean)
+(about 700 lines) defines `VCov.HasCover n E k` (some set of at most `k`
+vertices among `0..n-1` contains an endpoint of every edge whose endpoints
+are both in range) and the language `VertexCover`, using the same code and
+total decoder as Independent Set, and proves `vertexCover_npComplete`,
+`independentSet_reducible_vertexCover`,
+`vertexCover_reducible_independentSet` and `pEqNP_iff_inP_vertexCover`.
+
+One instance transformation serves both directions:
+`(E, n, k) ↦ (gad E, n + 2, n + 1 - k)` with truncated subtraction, where
+`gad E` raises every endpoint by two and adds one edge on two new vertices.
+The extra edge makes the case `k > n` come out as a no-instance without any
+comparison (`VCov.hasIndepSet_iff_hasCover_gad`,
+`VCov.hasCover_iff_hasIndepSet_gad`). The map is a transducer followed by the
+counter machine of `CnfSat.lean`; no new Turing machine was written.
+
+Conventions to know: the same as for Independent Set (all numbers in unary;
+total decoder, under which the empty string is a member); edges with an
+endpoint outside `0..n-1` are ignored; a loop on an in-range vertex forces
+that vertex into every cover; every instance with `n ≤ k` is a yes-instance.
+For loop-free edge lists the semantics agrees with Mathlib's
+`SimpleGraph.IsVertexCover` on the graph restricted to in-range endpoints
+(`VCov.isCover_iff_simpleGraph`).
+
+Clique is not formalized as a language: the complement edge list needs a new
+machine. Only the set-level lemma `VCov.isIndep_iff_isClique_compl` is
+proved.
+
+This says nothing about whether Vertex Cover is in P.
+
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
 Status: **kernel-checked; independently audited**
