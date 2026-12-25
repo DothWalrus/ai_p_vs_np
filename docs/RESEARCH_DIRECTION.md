@@ -63,7 +63,8 @@ obligations on the statement itself, from the independent audit:
   Vertex Cover, Clique, 3-Colourability, Dominating Set, Hitting Set, Set
   Cover, and Subset Sum in binary), for example Hamiltonian cycle,
   3-dimensional matching or Partition; binary encodings of the graph and set
-  problems; a strict canonical format for Subset Sum.
+  problems; binary formats for Subset Sum other than the one formalized (its
+  strict canonical version is done, in `SubsetSumStrict.lean`).
 
 ## Candidate first targets
 

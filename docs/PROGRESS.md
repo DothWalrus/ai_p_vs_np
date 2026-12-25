@@ -774,8 +774,9 @@ loop on a vertex; it is used only where none occurs (`SGr.tcRed_noLoop`,
 What the strict format does not require: repeated edges, both orientations
 and any order of edges are allowed; `k` is unconstrained (also for
 3-Colourability, which ignores it); `n = 0` is allowed. Numbers remain
-unary. No general reduction from a lenient language to its strict version is
-formalized.
+unary. No general reduction from a lenient graph language to its strict
+version is formalized (for Subset Sum one is; see the section on its strict
+format below).
 
 ### Subset Sum with binary numbers is NP-complete (Lean)
 
@@ -815,8 +816,9 @@ form `SSum.noCarry_sum_eq_iff` is stated for reference; `SSum.red_correct`, `SSu
 `SSum.ssRed_mem`); an empty clause or a clause with more than three literals
 gives a no-instance. The reduction writes every number with fixed three-bit
 digits, so its output always has leading zeros and is never a canonical code
-`encodeSS xs t`. Hardness for a strict format that admits only canonical
-codes is not formalized. Membership in NP is a verifier whose certificate
+`encodeSS xs t`. Hardness for the strict format that admits only canonical
+codes is proved in `SubsetSumStrict.lean` (next section), which composes this
+reduction with a normaliser. Membership in NP is a verifier whose certificate
 carries the running sums row by row, so that every addition is checked
 locally by a finite-state test (`SSum.vOK_sound`, `SSum.vOK_complete`,
 `SSum.ssV_correct`). No new Turing machine is defined. The
@@ -832,8 +834,9 @@ This says nothing about whether Subset Sum is in P.
 
 ### Subset Sum is NP-complete for a strict format (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical (Karp
-1972, with a routine normalisation of the instance format).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-25-subset-sum-strict-independent-audit.md)).
+Classical (Karp 1972, with a routine normalisation of the instance format).
 
 The result on Subset Sum with binary numbers is about a lenient code: every
 bitstring decodes to an instance, leading zeros are allowed, and the
@@ -894,14 +897,20 @@ earlier: the generic finite-state transducer three times (a tokeniser, a
 stripping table with three states, a writer) and list reversal twice
 (`SSt.normF_computable`). The stripping table reads the tokens in reverse
 order, so that the zero bits that end a row are the first bits it meets after
-an end-of-number token. One pass from left to right does not suffice for
-this map: `SSt.normF_not_transducer` proves that no deterministic
-finite-state transducer of the kind run by the generic transducer machine
-(`Universal.trRun` with finitely many states) computes `SSt.normF` on the
-bits read from left to right. Canonical codes are decided by a seven-state
-automaton run by the same transducer, followed by the scan for a symbol
-(`SSt.canonDec_iff`, `SSt.canonDec_computable`). Membership in NP is closure
-under intersection (`inNP_inf`) with `inP_imp_inNP`.
+an end-of-number token. A finite-state transducer cannot compute this map in
+one pass from left to right: `SSt.normF_not_transducer` proves that no
+deterministic finite-state transducer of the kind run by the generic
+transducer machine (`Universal.trRun` with finitely many states) computes
+`SSt.normF` on the bits read from left to right. The theorem is about a
+single transducer with finitely many states that reads the bits; it says
+nothing about one-pass machines with unbounded memory. That no table reading
+the tokens from left to right can stand in for the stripping table and the
+two reversals follows from it only together with the closure of these
+transducers under composition, which is not formalized. Canonical codes are
+decided by a seven-state automaton run by the same transducer, followed by
+the scan for a symbol (`SSt.canonDec_iff`, `SSt.canonDec_computable`).
+Membership in NP is closure under intersection (`inNP_inf`) with
+`inP_imp_inNP`.
 
 Conventions chosen for the convenience of the proof: `SubsetSumStrict` is
 defined as an intersection, so that membership in NP is closure under
@@ -1482,5 +1491,8 @@ about growth rates.
   audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
   from audits) and the Python formula-size check have had no independent
   review.
-- The NP-completeness results use unary indices and total decoders; binary
-  encodings and exactly-3-literal 3-SAT are not formalized.
+- Most NP-completeness results use unary indices and total decoders. Strict
+  formats are formalized only for the five graph problems and for Subset
+  Sum, and binary encodings only in `SubsetSum.lean` (numbers) and
+  `CnfSatBin.lean` (variable indices); other binary encodings and
+  exactly-3-literal 3-SAT are not formalized.

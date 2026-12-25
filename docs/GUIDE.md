@@ -14,7 +14,7 @@ the report is right.
 **It is not a proof that P ≠ NP or that P = NP, and it is not progress towards
 one.** No new theorem is claimed.
 
-It is a collection of about 25,000 lines of proofs, in the proof language
+It is a collection of more than 48,000 lines of proofs, in the proof language
 Lean 4, of *known, classical* results of complexity theory: facts found in
 textbooks, some of them more than fifty years old. The results about P and NP
 are all stated for one fixed, formal definition of those classes.
@@ -277,7 +277,7 @@ it is in NP and every language in NP reduces to it.
 | `HittingSet` | Hitting Set (at most `k` elements meeting every set of a family) is NP-complete, by reduction from CNF-SAT. | `hittingSet_npComplete` | The code writes the family as a CNF code (element `e` = literal with variable `e / 2`), chosen so the reduction copies its input; equivalence with a plain unary element code is not formalized. |
 | `SetCover` | Set Cover (at most `k` sets of a family covering the numbers below `n`) is NP-complete, by a machine-computed duality with Hitting Set. | `setCover_npComplete` | Explicit universe; elements in plain unary; the union-of-family variant is not formalized. |
 | `StrictGraphs` | The five graph problems remain NP-complete when only canonical codes of clean instances (no loops, no edges outside the vertex range) count as members; recognising such codes is in P. | `inP_strictCode`, `independentSetStrict_npComplete` | Repeated edges and any `k` are still allowed; numbers remain unary. |
-| `SubsetSum` | Subset Sum (does some sublist of a list of numbers add up to a target?) with numbers written in binary is NP-complete, by reduction from 3-SAT. | `subsetSum_npComplete` | One particular binary format (little-endian, target first, leading zeros allowed and used by the reduction); other formats and a strict canonical format are not formalized. |
+| `SubsetSum` | Subset Sum (does some sublist of a list of numbers add up to a target?) with numbers written in binary is NP-complete, by reduction from 3-SAT. | `subsetSum_npComplete` | One particular binary format (little-endian, target first, leading zeros allowed and used by the reduction); its strict canonical version is in `SubsetSumStrict`; other formats are not formalized. |
 | `SubsetSumStrict` | Subset Sum with binary numbers remains NP-complete when only canonical codes (no leading zeros, at least the target, nothing after the last number) are members: a polynomial-time normaliser reduces the lenient language to the strict one, and recognising canonical codes is in P. | `subsetSumStrict_npComplete`, `subsetSum_reducible_subsetSumStrict` | Still the one binary format of `SubsetSum` (little-endian, target first, three-token code); other binary formats and translations between formats are not formalized. |
 | `CnfSatBin` | Satisfiability of CNF formulas, and of formulas with at most three literals per clause, remains NP-complete when variable indices are written in binary. | `cnfSatBin_npComplete`, `threeSatBin_npComplete` | One particular binary format (little-endian rows, leading zeros allowed, every bitstring decodes to a formula); the hardness reduction only renames the variable `x` to `2^x - 1`, whose numeral is `x` one bits (one digit for every unary mark, so nothing is compressed); other binary formats are not formalized. |
 | `PolyHierarchy` | The polynomial hierarchy, defined level by level with bounded quantifiers: level 1 is NP, every level `k` is closed under reductions and is the class given by `k` alternating polynomially bounded quantifiers over a language of P, and if P = NP then every level is contained in P. | `sigmaP_subset_inP_of_pEqNP`, `pEqNP_iff_inPH_subset_inP`, `sigmaP_iff_alt` | No collapse or separation is proved, only implications from hypotheses such as P = NP, and whether the hierarchy is proper stays open; one particular pair code for pairs and tuples; oracle machines and the inclusion in PSPACE are not formalized. |
@@ -439,7 +439,7 @@ Limits:
   not by complexity theorists.
 - **The proofs are not idiomatic.** They have not been reviewed for style,
   generality or maintainability.
-- **Encodings are sometimes non-standard.** The NP-completeness results use decoders that accept every bitstring and, except for Subset Sum, unary indices and numbers. Binary variants of the other problems are not formalized.
+- **Encodings are sometimes non-standard.** Most NP-completeness results use decoders that accept every bitstring (strict formats, in which only canonical codes are members, are treated for the five graph problems and for Subset Sum) and unary indices and numbers (binary numbers are treated for Subset Sum, and binary variable indices for CNF-SAT and 3-SAT in `CnfSatBin`). Binary variants of the other problems are not formalized.
 - **Nothing has been accepted into any library.** The only outside acceptance
   is the four Left to Solve steps, merged after that project's automatic
   check.
