@@ -665,8 +665,9 @@ This says nothing about whether Hitting Set is in P.
 
 ### Set Cover is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-set-cover-independent-audit.md)).
+Classical (Karp 1972).
 
 [`SetCover.lean`](../formalization/PvsNpCertificates/SetCover.lean) (about
 1900 lines) defines the language `SetCover` with the semantics
@@ -676,28 +677,49 @@ given by their positions, covers every number below `n`) and proves
 `pEqNP_iff_inP_setCover`.
 
 The code is the budget `k` in unary, the universe size `n` in unary, and then
-the family as a list of sets whose elements are written in plain unary
+the family as a list of sets whose elements are written in unary after a
+fixed two-bit prefix (`u + 3` bits for the element `u`)
 (`SCov.decodeSC_encodeSC`, `SCov.encodeSC_injective`). Unlike the code of
-`HittingSet.lean`, it was not chosen to suit a reduction. The universe is
+`HittingSet.lean`, it does not make the reduction a copy of its input: sets
+are listed with their elements, and the reduction has to transpose the
+incidence relation. Some conventions were still chosen for the convenience of
+the proof: the explicit universe, the budget in front, the reuse of the
+formula code (hence a two-bit prefix per element whose second bit is
+ignored), and the tolerance of elements outside the universe, which the
+reduction's output uses. The universe is
 explicit; the variant in which the universe is the union of the family is not
 formalized.
 
 Hardness is the duality with Hitting Set, computed by a machine: the map
 transposes the incidence relation (for every element, the list of the sets
 that contain it), using one repetition round of `Clique.lean` between a
-reader and a writer transducer (`SCov.scT_spec`, `SCov.sp_hard`,
+reader and a writer transducer, after a first transducer and the counter
+machine of `CnfSat.lean` have written the incidence list (`SCov.scQ_spec`) (`SCov.scT_spec`, `SCov.sp_hard`,
 `SCov.scRed_mem`). The same transposition, applied to a Set Cover code,
 yields the formula evaluated by the NP verifier (`SCov.sp_cert`,
-`SCov.scV_correct`). No new Turing machine was written. The other reductions
+`SCov.scV_correct`). No new Turing machine was written: the
+file defines three transition tables (`SCov.qδ`, `SCov.sδ`, `SCov.tlδ`) that
+are run by the existing generic transducer machine, and reuses the counter
+machine of `CnfSat.lean` and the round of `Clique.lean`. The other reductions
 in the file (`cnfSat_reducible_setCover`, `setCover_reducible_hittingSet`)
 are corollaries of NP-completeness, not gadget reductions.
 
 Conventions to know: the decoder ignores the sign bit of the underlying
 literal code; elements at or above `n` may occur in sets and are irrelevant;
 a string with no `false` decodes to `n = 0` and is a member (the empty string
-included); an unfinished last set is dropped. The reduction's output has one
-set for every index below twice the length of its input's family part, most
-of them empty, and can contain one element outside the universe.
+included); a string with exactly one `false` has the empty family and is
+a member exactly when nothing follows that `false`; an unfinished last set is
+dropped together with its complete elements, as is anything else after the
+last closed set. The reduction's output has one set for every index below twice
+the length of its input's family part (most of them empty) and, when that
+part is non-empty, one extra last set `{m}`, where `m` is the size of the
+universe; the value `m` can also occur in other sets when the input ends with
+an unfinished set. This junk lies outside the universe and is written with
+the sign bit that the decoder ignores, so the output is in general not a
+string of the form `encodeSC G n k`. The reduction is correct for the
+language as defined; NP-hardness for a strict format, or for instances whose
+sets lie inside the universe, needs a further clean-up step that is not
+formalized.
 
 This says nothing about whether Set Cover is in P.
 
