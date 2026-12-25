@@ -479,8 +479,9 @@ This says nothing about whether Vertex Cover is in P.
 
 ### Clique is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-clique-independent-audit.md)).
+Classical (Karp 1972).
 
 [`Clique.lean`](../formalization/PvsNpCertificates/Clique.lean) (about 2100
 lines) defines `Clq.HasClique n E k` (some set of at least `k` vertices among
@@ -493,9 +494,14 @@ decoder as Independent Set, and proves `clique_npComplete`,
 Both reductions use one map, `(E, n, k) ↦ (cgE dir n E, n + 1, k + 1)`: old
 vertex `v` becomes `v + 1`, a new vertex `0` is added, and `cgE` is an
 explicit complement edge list (`Clq.hasIndepSet_iff_hasClique_cg`,
-`Clq.hasClique_iff_hasIndepSet_cg`). This is not the textbook complement on
-the same vertex set: the extra vertex and `k + 1` are there because, with
-loops allowed in the code, the plain complement is wrong for `k ≤ 1`. The
+`Clq.hasClique_iff_hasIndepSet_cg`). This is not the textbook complement on the
+same vertex set. From Independent Set to Clique the plain complement is wrong
+at `k = 1` when every vertex carries a loop (such a graph has no independent
+vertex, but any single vertex is a clique); the extra vertex and `k + 1`
+repair this. From Clique to Independent Set the plain complement would be
+correct, and the same shape is used so that one machine serves both
+directions and the case `n = 0` needs no exception. (The header of
+`Clique.lean` says `k ≤ 1` where it should say `k = 1`.) The
 textbook statement on a common vertex set is proved for sets only
 (`Clq.isClq_iff_isIndep_of_compl`).
 
@@ -506,10 +512,17 @@ repetition function of `CircuitSat.lean` and the counter machine of
 written.
 
 Conventions to know: all numbers in unary and the total decoder of
-Independent Set (a string ending inside the edge list decodes to `n = k = 0`
-and is a member, the empty string included); "at least `k`", proved
-equivalent to "exactly `k`"; loops, orientation, repeated edges and edges
-with an endpoint outside `0..n-1` are irrelevant for cliques. The semantics
+Independent Set. Every string whose decoded `k` is `0` is a member: a string
+that ends inside the edge list (it decodes to `n = k = 0`; the empty string
+included), inside the run for `n`, or before the run for `k`. This is the
+behaviour of Independent Set, not that of Vertex Cover. Text after a `false`
+that follows the run for `k` is ignored; a `true` appended to a code raises
+`k` by one and can only turn a member into a non-member. Every instance with
+`k > n` is a non-member, and every instance with `n ≥ 1` and `k ≤ 1` is a
+member. "At least `k`" is proved equivalent to "exactly `k`"; loops,
+orientation, repeated edges and edges with an endpoint outside `0..n-1` are
+irrelevant for cliques (in particular a loop does not forbid its vertex,
+unlike for Independent Set). The semantics
 agrees with Mathlib's `SimpleGraph.IsClique` (`Clq.isClq_iff_simpleGraph`).
 
 This says nothing about whether Clique is in P.
