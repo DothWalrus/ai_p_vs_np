@@ -95,6 +95,10 @@ and `Quot.sound`:
   `pNeNP_iff_exists_nontrivial_inP_not_npHard`,
   `pNeNP_iff_forall_inP_not_npHard`, `coNPHard_iff_nontrivial_of_pEqNP`,
   `HPNP.two_valued_reduction`.
+- [`HamCycle.lean`](../formalization/PvsNpCertificates/HamCycle.lean):
+  `DirHamCycle`, `dirHamCycle_npComplete`, `inNP_dirHamCycle`,
+  `cnfSat_reducible_dirHamCycle`, `DHam.hcE_correct`, `DHam.hcRed_spec`,
+  `DHam.hV_iff`, `DHam.encodeIS_mem_dirHamCycle`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.

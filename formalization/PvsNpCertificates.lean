@@ -48,3 +48,4 @@ public import PvsNpCertificates.PolyHierarchy
 public import PvsNpCertificates.Partition
 public import PvsNpCertificates.ExactThreeSat
 public import PvsNpCertificates.HardnessUnderPEqNP
+public import PvsNpCertificates.HamCycle

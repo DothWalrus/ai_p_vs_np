@@ -1530,6 +1530,124 @@ Not proved: `PEqNP`; `PNeNP`; NP-hardness of any language; which languages
 outside P are NP-hard if P ≠ NP (Ladner's theorem is not formalized).
 Nothing here bears on whether `PEqNP` or `PNeNP` holds.
 
+### Directed Hamiltonian Cycle is NP-complete (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical (Karp
+1972; the reduction is the textbook one from satisfiability, as in Sipser's
+Theorem 7.46, closed into a cycle and with subdivided vertices).
+
+[`HamCycle.lean`](../formalization/PvsNpCertificates/HamCycle.lean) (about
+4300 lines) defines the language `DirHamCycle` with the semantics
+`DHam.HasHamCycle n E` (some cyclic arrangement, a Mathlib `Cycle ℕ`,
+contains every number below `n` exactly once and nothing else, and every
+entry has a listed arc to the next one, the last to the first) and proves
+`dirHamCycle_npComplete`, `inNP_dirHamCycle`, `cnfSat_reducible_dirHamCycle`,
+`npHard_dirHamCycle` and `pEqNP_iff_inP_dirHamCycle`. Only the directed
+problem is treated.
+
+The code is the unary graph code of `IndependentSet.lean` with its total
+decoder: the listed pairs, then the number `n` of vertices, then a number
+`k`. A pair `(u, v)` is an arc from `u` to `v`, and `k` is ignored
+(`DHam.encodeIS_mem_dirHamCycle` holds for every `k`). Equivalent forms of
+the semantics are proved: a duplicate-free list of exactly the vertices with
+arcs between consecutive entries and from the last entry to the first
+(`DHam.hasHamCycle_iff_list`, `DHam.hamList_iff_chain`), and, for `n ≥ 2`, a
+permutation `σ` of the vertices with an arc from every `v` to `σ v` in which
+every vertex is reached from every vertex by iterating `σ`
+(`DHam.hasHamCycle_iff_perm`).
+
+Conventions to know: the graph without vertices is a member (the empty
+arrangement; `DHam.hasHamCycle_zero`), so every string whose decoded `n` is
+`0` is a member, in particular the empty string and every string that ends
+inside the list of pairs; with one vertex the loop `(0, 0)` is needed
+(`DHam.hasHamCycle_one`); with two vertices both `(0, 1)` and `(1, 0)`
+(`DHam.hasHamCycle_two`); for `n ≥ 2` loops are irrelevant
+(`DHam.hasHamCycle_noLoop`); a pair with an endpoint `≥ n` is permitted and
+cannot be used, and repeated pairs and the order of the list do not matter
+(`DHam.hasHamCycle_congr`, `DHam.hasHamCycle_filter`); the orientation
+matters. A string that ends inside the run for `n` decodes to the pairs read
+and, as `n`, to the number of `true`s read so far. Sanity checks: the
+directed triangle is a member; the triangle with one arc reversed, two
+disjoint 2-cycles and a directed path are not
+(`DHam.triangle_mem_dirHamCycle`, `DHam.reversed_notMem_dirHamCycle`,
+`DHam.twoCycles_notMem_dirHamCycle`, `DHam.path_notMem_dirHamCycle`). Chosen
+for the convenience of the proof: the reuse of the Independent Set code with
+an ignored third component, membership of the graph without vertices, and
+the certificate format described next.
+
+Membership in NP is a verifier (`DHam.hV`). The certificate lists the
+vertices in the order of the cycle, each in unary and closed by `false`;
+units after the last `false` are dropped, and the first vertex is not
+repeated at the end. `DHam.hV_iff`: the verifier accepts `(x, c)` exactly
+when the entries of `c` are a Hamiltonian cycle, in list form, of the
+instance decoded from `x`. This holds for every `x` and `c`, so the verifier
+is sound for every certificate (`DHam.hV_sound`), and every member has an
+accepted certificate of length at most `|x|^2` (`DHam.hV_complete`). The
+verifier packs instance and certificate into one word of unary runs, makes
+with two rounds of `Clique.lean` one copy for every pair `(j, i)` of numbers
+up to `n`, and a finite-state writer emits one error bit per copy: an entry
+`≥ n` (in the copies with `i = n`), not exactly one entry equal to `i` (in
+the other copies), or two cyclically adjacent entries `(i, j)` without a
+listed arc `(i, j)`. The machine-free form of the test is `DHam.accB`
+(`DHam.hV_spec`, `DHam.accB_iff`). The kernel evaluates the verifier on an
+honest certificate and on four tampered ones (`DHam.hV_accepts_triangle`,
+`DHam.hV_rejects_repeated`, `DHam.hV_rejects_missing`,
+`DHam.hV_rejects_nonArc`, `DHam.hV_rejects_closing`).
+
+Hardness is a reduction from CNF-SAT (`DHam.hcRed`). For a formula `f` with
+`K` clauses and a number `L` of rows the graph has `3 (K + 1) (L + 1)`
+vertices: for every index `i < L` a row, a path of `3 K + 1` vertices with
+arcs in both directions between neighbours, entered from an entry vertex at
+either end and left to an exit vertex at either end; the exit of a row leads
+to the entry of the next row, and the last exit leads through a path of
+three hub vertices back to the first entry; for every clause a path of three
+vertices, which a row can visit by a detour between the two vertices that
+the clause has in that row, in the direction given by the sign of the
+occurrence. `DHam.hcE_correct`: if all variables of `f` are below `L`, this
+graph has a Hamiltonian cycle exactly when `f` is satisfiable, for every
+clause width, with repeated literals and with clauses that contain a
+variable in both signs. An empty clause gives a path that cannot be entered,
+hence a no-instance; a row whose variable does not occur has no detour and
+can be run through in either direction. The proof is carried out on an
+abstract vertex type (`DHam.gad_iff`, from `DHam.gad_sound`, a local
+argument about the successor and the predecessor of a vertex on the cycle,
+and `DHam.gad_complete`, an explicit cycle) and transferred by an explicit
+numbering (`DHam.gnum_inj`, `DHam.gnum_lt`, `DHam.gnum_surj`,
+`DHam.mem_hcE`). The graph differs from the textbook one: where the textbook
+has one junction vertex between two rows, one closing arc and one vertex per
+clause, this graph has an exit followed by an entry, the path through the
+three hub vertices, and a path of three vertices per clause. That was chosen
+so that every vertex number is a sum of the two counters of the counter
+machine and a constant. The textbook graph itself is not formalized.
+
+`DHam.hcRed_spec` holds for every bitstring `w`: the output is exactly
+`ISet.encodeIS (hcE |w| f) (hcN |w| f) 0` for the formula `f` decoded from
+`w`, a canonical code of a loop-free graph with all arcs in range
+(`DHam.hcE_noLoop`, `DHam.hcE_lt`). There is one row for every index below
+`|w|`, whether or not it occurs in `f` (all variables of `f` are below
+`|w|`), and one clause path for every clause of `f`. There are no empty
+clause slots and there is no junk: literals after the last end of a clause
+and an index cut short by the end of the input, which the decoder of
+formulas drops, produce no output. The empty string is mapped to the code of
+the directed triangle (`DHam.hcRed_nil`). The machine reads the code into
+unary runs, repeats them with one round of `Clique.lean` once for every
+index, and a finite-state writer emits, clause by clause, instructions for
+the counter machine of `CnfSat.lean`, which writes the unary vertex numbers.
+No new Turing machine was written: the file defines four transition tables
+(`DHam.hrδ`, `DHam.hwδ`, `DHam.vpδ`, `DHam.vwδ`) that are run by the existing
+generic transducer machine, and reuses the round of `Clique.lean`, the
+counter machine, the scan for an error symbol and the negation of
+`Complement.lean`.
+
+Not proved: the undirected Hamiltonian cycle problem, Hamiltonian path
+(directed or undirected) and the travelling salesman problem; a strict
+format in which only canonical codes are members (no strict language is
+defined, although the outputs of the reduction are canonical codes); the
+variant with binary vertex numbers. No comparison with Mathlib's Hamiltonian
+cycles of undirected simple graphs is made.
+
+This says nothing about whether Directed Hamiltonian Cycle is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**
