@@ -55,6 +55,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--no-build', action='store_true',
                         help='Reuse an already completed project build.')
+    parser.add_argument('--only', metavar='MODULE',
+                        help='Run Lean only for this registered module (file '
+                             'stem). The textual checks still cover every '
+                             'registered module. Totals quoted in documents '
+                             'must come from a full run.')
     args = parser.parse_args()
     wrapper = ROOT / "formalization" / "lakew"
     if not args.no_build:
@@ -76,6 +81,8 @@ def main():
         if not declarations:
             raise RuntimeError(f"No explicit axiom checks in {source.name}")
         relative = source.relative_to(FORMAL)
+        if args.only and source.stem != args.only:
+            continue
         result = subprocess.run([str(wrapper), "env", "lean", str(relative)],
                                 cwd=ROOT, text=True, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, check=False)
@@ -92,6 +99,12 @@ def main():
             check(result.stdout, qualified)
             count += 1
         print(f"PASS: {relative}: {len(declarations)} explicit axiom checks")
+    if args.only:
+        if not count:
+            raise RuntimeError(f"Module {args.only!r} is not registered")
+        print(f"PASS: {count} declarations of {args.only} rebuilt and audited "
+              "(single-module replay)")
+        return
     print(f"PASS: {count} declarations rebuilt and audited with pinned dependencies")
 
 
