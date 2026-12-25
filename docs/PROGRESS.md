@@ -1049,11 +1049,12 @@ This says nothing about whether satisfiability is in P.
 
 ### The polynomial hierarchy and its collapse if P = NP (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical (Meyer
-and Stockmeyer 1972; Stockmeyer 1976; the description by polynomially
-bounded quantifiers, used here as the definition, is due to Stockmeyer 1976
-and Wrathall 1976). Class-level reasoning on top of a few facts about
-finite-state transducers; no new Turing machine.
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-25-polynomial-hierarchy-independent-audit.md)).
+Classical (Meyer and Stockmeyer 1972; Stockmeyer 1976; the description by
+polynomially bounded quantifiers, used here as the definition, is due to
+Stockmeyer 1976 and Wrathall 1976). Class-level reasoning on top of a few
+facts about finite-state transducers; no new Turing machine.
 
 [`PolyHierarchy.lean`](../formalization/PvsNpCertificates/PolyHierarchy.lean)
 (about 2100 lines) defines the polynomial hierarchy for the classes of
@@ -1079,7 +1080,9 @@ The headline results:
   one existential, over bitstrings of length at most `q(|x|)`, in front of a
   language of P (`piP_iff_alt` for `PiP k`, first quantifier universal). So
   the recursive definition agrees at every level with the definition by
-  alternating quantifiers, for tuples written as nested pair codes.
+  alternating quantifiers, for tuples written as nested pair codes
+  `⟨…⟨⟨x, y₁⟩, y₂⟩…, y_k⟩`: the first component is innermost, so `x` takes
+  `2^k · |x|` bits of the code, a constant factor at each level.
 
 **No collapse and no separation is proved; every collapse result is an
 implication.** Whether the hierarchy is proper, that is, whether all its
@@ -1144,9 +1147,12 @@ nested pair codes.
 
 Not proved: any separation, and any collapse without a hypothesis; the
 inclusion of the hierarchy in PSPACE; complete problems for the levels
-`Σ_k`, `Π_k` with `k ≥ 2`; the definition by oracle machines, the classes
-`Δ_k` and alternating machines. The collapse from `Σ_k = Π_k` is proved for
-`k ≥ 1` only. Nothing here bears on whether `PEqNP` or `PNeNP` holds.
+`Σ_k`, `Π_k` with `k ≥ 2`; the definition by oracle machines (`Σ_(k+1)` as
+NP with an oracle from `Σ_k`), and so the equivalence of that definition
+with the one by bounded quantifiers used here, which is taken from the
+literature; the classes `Δ_k` and alternating machines. The collapse from
+`Σ_k = Π_k` is proved for `k ≥ 1` only. Nothing here bears on whether `PEqNP`
+or `PNeNP` holds.
 
 ### Partition with binary numbers is NP-complete (Lean)
 
@@ -1299,7 +1305,9 @@ statement `NPEqCoNP := ∀ L, InNP L ↔ InCoNP L`. It proves:
   every formula with a clause of more than three literals;
 - `npEqCoNP_of_pEqNP : PEqNP → NPEqCoNP`, and its contrapositive
   `pNeNP_of_not_npEqCoNP : ¬ NPEqCoNP → PNeNP`. The converse is not known and
-  not claimed;
+  not claimed. The section on the polynomial hierarchy above adds that under
+  `PEqNP` every level of the hierarchy is in P, and that `NPEqCoNP` holds
+  exactly when the hierarchy is contained in NP;
 - `NPEqCoNP ↔ InNP CnfSatᶜ`, and the same for the complement of any
   NP-complete language; one inclusion between the classes suffices
   (`npEqCoNP_iff_np_subset_coNP`);
