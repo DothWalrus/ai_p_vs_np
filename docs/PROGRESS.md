@@ -1,9 +1,11 @@
 # Progress and verification status
 
-Status as of 2026-12-24: **no proof that P ≠ NP or that P = NP; no new lower
+Status as of 2026-12-25: **no proof that P ≠ NP or that P = NP; no new lower
 bound or algorithm; no claim of a novel theorem.** The repository was started
-on this date. It contains a Lean statement of the question with sanity
-checks, and two starter checks.
+on 2026-12-23. It contains a Lean statement of the question with sanity
+checks, and a library of kernel-checked classical results, described section
+by section below. [The guide](GUIDE.md) gives an overview for a reader who is
+not a specialist.
 
 ## The research target
 
@@ -41,12 +43,11 @@ Turing machine, and Mathlib contains no timed simulation between them. An
 [independent adversarial audit](../research/reports/2026-12-23-statement-independent-audit.md)
 examined the definitions down to Mathlib's primitives (alphabet finiteness,
 what one step is, the halting convention, encodings, quantifier structure) and
-found no defect. Its conclusion that these classes equal textbook P and NP is
-a reviewed written argument. Until a simulation is formalized, describe
-`PEqNP` as "P = NP for Mathlib's multi-stack model, believed equivalent to the
-textbook statement by a reviewed but unformalized argument". **Update, later
-the same day:** the simulation is now formalized in both directions; see
-"Equivalence with single-tape machines" below.
+found no defect. Its conclusion that these classes equal textbook P and NP was,
+at that time, a reviewed written argument, and `PEqNP` was to be described as
+a statement about Mathlib's multi-stack model only. That caution is
+superseded: the simulation was formalized in both directions later the same
+day; see "Equivalence with single-tape machines" below.
 
 ### Sanity checks on the statement (Lean)
 
@@ -554,7 +555,7 @@ last clause of `w` is not closed, the gadget edges of its literals, all of
 which start at a number that is not a vertex and therefore impose nothing
 (`TCol.tcRed_spec`, `TCol.tcRed_mem`). So for such ill-formed inputs the
 hardness proof relies on the convention that out-of-range edges are permitted
-in a code; A reduction into canonical codes with all edges in range and no loop
+in a code. A reduction into canonical codes with all edges in range and no loop
 is formalized separately (`threeColorableStrict_npComplete` in
 `StrictGraphs.lean`, section below).
 Membership in NP is a verifier assembled from existing
@@ -700,7 +701,7 @@ Hardness is the duality with Hitting Set, computed by a machine: the map
 transposes the incidence relation (for every element, the list of the sets
 that contain it), using one repetition round of `Clique.lean` between a
 reader and a writer transducer, after a first transducer and the counter
-machine of `CnfSat.lean` have written the incidence list (`SCov.scQ_spec`) (`SCov.scT_spec`, `SCov.sp_hard`,
+machine of `CnfSat.lean` have written the incidence list (`SCov.scQ_spec`, `SCov.scT_spec`, `SCov.sp_hard`,
 `SCov.scRed_mem`). The same transposition, applied to a Set Cover code,
 yields the formula evaluated by the NP verifier (`SCov.sp_cert`,
 `SCov.scV_correct`). No new Turing machine was written: the
@@ -815,7 +816,7 @@ not formalized.
 Hardness is the classical reduction from 3-SAT with numbers written in base
 eight, one digit per clause and per variable, arranged so that no addition
 carries (`SSum.un_noCarry_getD`, on which `SSum.red_correct` rests; the list
-form `SSum.noCarry_sum_eq_iff` is stated for reference; `SSum.red_correct`, `SSum.ssRed_spec`,
+form `SSum.noCarry_sum_eq_iff` is stated for reference; `SSum.ssRed_spec`,
 `SSum.ssRed_mem`); an empty clause or a clause with more than three literals
 gives a no-instance. The reduction writes every number with fixed three-bit
 digits, so its output always has leading zeros and is never a canonical code
@@ -1742,13 +1743,12 @@ about growth rates.
 ## What has not been done?
 
 - No superpolynomial circuit lower bound for any language in NP.
-- No circuit lower bound for any explicit function (the only explicit lower
-  bound is Khrapchenko's, for formulas).
+- No circuit lower bound for any explicit function. The only explicit lower
+  bound is Khrapchenko's `n²` formula bound for parity; exact minimum formula
+  sizes are computed only up to three variables.
 - No general time-hierarchy theorem; only the single separation of
   exponential from polynomial time in `DiagonalUpper.lean`.
-- No lower bound for an explicit function family has been proved other than
-  Khrapchenko's `n²` formula bound for parity; exact minimum formula sizes are
-  computed only up to three variables.
+
 - No research route has been selected. See
   [the research direction](RESEARCH_DIRECTION.md).
 - `ConstantMachine`, `Determinism`, `Complement`, `PSubsetNP` and `FirstBit`
