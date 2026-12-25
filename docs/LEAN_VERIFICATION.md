@@ -64,6 +64,10 @@ and `Quot.sound`:
 - [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
   `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
   `formal-conjectures` definitions.
+- [`DominatingSet.lean`](../formalization/PvsNpCertificates/DominatingSet.lean):
+  `DominatingSet`, `dominatingSet_npComplete`,
+  `cnfSat_reducible_dominatingSet`, `DSet.graph_correct`,
+  `DSet.encodeIS_mem_dominatingSet`.
 - [`ThreeColoring.lean`](../formalization/PvsNpCertificates/ThreeColoring.lean):
   `ThreeColorable`, `threeColorable_npComplete`,
   `threeSat_reducible_threeColorable`, `TCol.graph_correct`,

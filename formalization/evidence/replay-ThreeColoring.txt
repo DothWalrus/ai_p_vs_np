@@ -18,3 +18,6 @@
 'PvsNpCertificates.TCol.loop_notMem_threeColorable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.TCol.threeColorable_ne_zero' depends on axioms: [propext]
 'PvsNpCertificates.TCol.threeColorable_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.TCol.not_colorable3_loop' does not depend on any axioms
+'PvsNpCertificates.TCol.nil_mem_threeColorable' depends on axioms: [propext]
+'PvsNpCertificates.TCol.outOfRange_mem_threeColorable' depends on axioms: [propext, Quot.sound]

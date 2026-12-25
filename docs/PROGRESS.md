@@ -471,9 +471,7 @@ For loop-free edge lists the semantics agrees with Mathlib's
 `SimpleGraph.IsVertexCover` on the graph restricted to in-range endpoints
 (`VCov.isCover_iff_simpleGraph`).
 
-Clique is treated in `Clique.lean` (next section). The docstrings of
-`IndependentSet.lean` and `VertexCover.lean` predate it and still say Clique
-is not formalized.
+Clique is treated in `Clique.lean` (next section).
 
 This says nothing about whether Vertex Cover is in P.
 
@@ -500,8 +498,7 @@ at `k = 1` when every vertex carries a loop (such a graph has no independent
 vertex, but any single vertex is a clique); the extra vertex and `k + 1`
 repair this. From Clique to Independent Set the plain complement would be
 correct, and the same shape is used so that one machine serves both
-directions and the case `n = 0` needs no exception. (The header of
-`Clique.lean` says `k ≤ 1` where it should say `k = 1`.) The
+directions and the case `n = 0` needs no exception. The
 textbook statement on a common vertex set is proved for sets only
 (`Clq.isClq_iff_isIndep_of_compl`).
 
@@ -569,13 +566,50 @@ there can turn a non-member into a member); edges with an endpoint outside
 non-member; the reduction emits a variable gadget for every index below
 `|w|`. For loop-free edge lists the
 semantics agrees with Mathlib's `SimpleGraph.Colorable 3` on `Fin n`
-(`TCol.colorable3_iff_simpleGraph`). The file's docstring claims without
-proof that the reduction's outputs are loop-free; no theorem depends on it.
-The independent audit found the claim true (an informal argument from the
-bound on variable indices, and a check of all 8191 inputs of length at most
-12); it is not formalized.
+(`TCol.colorable3_iff_simpleGraph`). The file's docstring states that the
+edge lists produced by `tcRed` are loop-free; this is not formalized, and no
+theorem depends on it. The independent audit found the claim true (an
+informal argument from the bound on variable indices, and a check of all 8191
+inputs of length at most 12).
 
 This says nothing about whether 3-Colourability is in P.
+
+### Dominating Set is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Garey and Johnson 1979).
+
+[`DominatingSet.lean`](../formalization/PvsNpCertificates/DominatingSet.lean)
+(about 1500 lines) defines `DSet.HasDom n E k` (some set of at most `k`
+vertices among `0..n-1` such that every vertex below `n` is in the set or is
+joined to a member of it by a listed edge, in either orientation) and the
+language `DominatingSet`, using the code and total decoder of Independent
+Set, and proves `dominatingSet_npComplete`, `cnfSat_reducible_dominatingSet`
+and `pEqNP_iff_inP_dominatingSet`.
+
+Hardness is a direct reduction from CNF-SAT, correct for every clause width:
+a triangle per variable index below `|w|`, a vertex per clause joined to the
+triangle vertices of its literals, and budget `|w|` (`DSet.graph_correct`,
+`DSet.dsRed_spec`, `DSet.dsRed_mem`). When the last clause of the input is
+not closed, the output contains edges that start at a number that is not a
+vertex; they have no effect under the semantics. Membership in NP is a
+verifier assembled from existing machines, using one repetition round of
+`Clique.lean` to group neighbours per vertex (`DSet.gD_spec`,
+`DSet.dv_correct`). No new Turing machine was written.
+
+The theorems `vertexCover_reducible_dominatingSet`,
+`dominatingSet_reducible_vertexCover` and `threeSat_reducible_dominatingSet`
+are corollaries of NP-hardness and membership in NP through the generic
+chain; they are not gadget reductions.
+
+Conventions to know: all numbers in unary; total decoder (a string ending
+inside the edge list decodes to `n = k = 0` and is a member, the empty string
+included); loops and edges with an endpoint outside `0..n-1` have no effect
+(`DSet.isDom_loop`, `DSet.isDom_filter`); every instance with `n ≤ k` is a
+yes-instance. The pinned Mathlib has no notion of dominating set; the bridge
+`DSet.isDom_iff_simpleGraph` is to adjacency in `SimpleGraph.fromRel` only.
+
+This says nothing about whether Dominating Set is in P.
 
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 

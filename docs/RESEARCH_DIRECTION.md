@@ -61,7 +61,8 @@ obligations on the statement itself, from the independent audit:
 - binary-index encodings of circuits and formulas, exactly-3-literal 3-SAT,
   and further Karp reductions from `ThreeSat` beyond Independent Set, Vertex Cover and Clique
   and 3-Colourability (`IndependentSet.lean`, `VertexCover.lean`,
-  `Clique.lean`, `ThreeColoring.lean`), for example Hamiltonian cycle or
+  `Clique.lean`, `ThreeColoring.lean`) and Dominating Set
+  (`DominatingSet.lean`), for example Hamiltonian cycle or
   Subset Sum (the latter needs binary numbers).
 
 ## Candidate first targets

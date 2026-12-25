@@ -18,12 +18,13 @@ NP-completeness of VERTEX COVER, for the classes of `Statement.lean`:
 All seven are proved unconditionally in this file, on top of
 `independentSet_npComplete` (`IndependentSet.lean`). Nothing is conditional.
 This is classical material (Karp 1972). Nothing here bears on whether
-P = NP. CLIQUE is not formalized as a language: the complement of a graph
-needs a comparison of all pairs of vertices, which is not a finite-state
-transducer followed by the counter machine, and no such machine is written
-here. Only the restatement `VCov.isIndep_iff_isClique_compl` (an independent
-set of a loop-free edge list is a clique of the complement, in Mathlib's
-sense) is proved; it is a statement about sets, not a reduction.
+P = NP. CLIQUE is not treated in this file; it is formalized as a language
+in `Clique.lean`. The complement of a graph needs a comparison of all pairs
+of vertices, which is not a finite-state transducer followed by the counter
+machine, and no such machine is written here. About cliques this file proves
+only the restatement `VCov.isIndep_iff_isClique_compl` (an independent set
+of a loop-free edge list is a clique of the complement, in Mathlib's sense);
+it is a statement about sets, not a reduction.
 
 ## The language
 
@@ -608,7 +609,7 @@ theorem isCover_loop {n : ℕ} {E : List (ℕ × ℕ)} {C : Finset ℕ} (h : IsC
 /-- For a list of edges without loops, the independent sets are the sets of
 vertices below `n` that are cliques, in Mathlib's sense, of the complement
 of the simple graph whose edges are the listed pairs. This is a statement
-about sets; CLIQUE is not formalized as a language. -/
+about sets, not a reduction; CLIQUE as a language is in `Clique.lean`. -/
 theorem isIndep_iff_isClique_compl (n : ℕ) (E : List (ℕ × ℕ)) (S : Finset ℕ)
     (hE : ∀ e ∈ E, e.1 ≠ e.2) :
     IsIndep n E S ↔ (∀ v ∈ S, v < n) ∧
@@ -705,5 +706,11 @@ end
 #print axioms VCov.isIndep_iff_isClique_compl
 #print axioms VCov.vertexCover_ne_zero
 #print axioms VCov.vertexCover_ne_top
+#print axioms VCov.vcRed_mem_vertexCover
+#print axioms VCov.vcRed_mem_independentSet
+#print axioms VCov.vcRed_computable
+#print axioms VCov.nil_mem_vertexCover
+#print axioms VCov.isCover_loop
+#print axioms VCov.hasCover_of_le
 
 end PvsNpCertificates

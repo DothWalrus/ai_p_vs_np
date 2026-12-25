@@ -19,9 +19,11 @@ All five are proved unconditionally in this file, on top of
 and soundness of the code format, the graph-theoretic correctness of the
 reduction, the reduction as a polynomial-time machine, and membership in NP.
 Nothing is conditional. This is classical material (Karp 1972). Nothing here
-bears on whether P = NP. CLIQUE and VERTEX COVER are not formalized as
-languages; only the complement relation between independent sets and vertex
-covers is proved, as a statement about finite sets
+bears on whether P = NP. CLIQUE and VERTEX COVER are not treated in this
+file; they are formalized as languages, with the same code, in `Clique.lean`
+and `VertexCover.lean`. About them this file proves only the complement
+relation between independent sets and vertex covers, as a statement about
+finite sets
 (`ISet.hasIndepSet_iff_vertexCover`).
 
 ## The language
@@ -1720,5 +1722,11 @@ end
 #print axioms ISet.hasIndepSet_iff_vertexCover
 #print axioms ISet.independentSet_ne_zero
 #print axioms ISet.independentSet_ne_top
+#print axioms ISet.isRed_mem
+#print axioms ISet.isRed_computable
+#print axioms ISet.vf_correct
+#print axioms ISet.vf_V_iff
+#print axioms ISet.nil_mem_independentSet
+#print axioms ISet.isIndep_loop
 
 end PvsNpCertificates

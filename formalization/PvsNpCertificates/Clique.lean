@@ -92,8 +92,8 @@ with `x < y ≤ n` that survive (`Clq.pairOk`, `Clq.mem_cgE`):
   HasIndepSet (n + 1) (cgE true n E) (k + 1)`.
 
 The new vertex and the target `k + 1` are what make the first equivalence
-hold for graphs with loops and for `k ≤ 1` (a vertex with a loop is not an
-independent set, but it is a clique with one vertex), and they keep one copy
+hold at `k = 1` when every vertex carries a loop (a vertex with a loop is not
+an independent set, but it is a clique with one vertex), and they keep one copy
 of the data alive in the machine when `n = 0`. Both complements are
 loop-free (`Clq.cgE_loopless`). The textbook statement on one vertex set
 (the cliques are the independent sets of any list of exactly the
@@ -141,8 +141,9 @@ the verifier is that of Independent Set after the transformation with
 `dir = true`; hardness is `IndependentSet ≤ Clique` with `dir = false`.
 
 Design alternatives that were rejected: a complement on the same vertex set
-(wrong for graphs with loops when `k ≤ 1`, and the word would vanish for
-`n = 0`); a new machine with a double loop over unary counters (a proof of
+(wrong from Independent Set to Clique at `k = 1` when every vertex carries a
+loop, and the word would vanish for `n = 0`);
+a new machine with a double loop over unary counters (a proof of
 the size of `CnfS.absComputable`); padding all numbers to a common width and
 comparing them with the lockstep machine `LTSRone.zipComputable` (two
 quantities per number against one free counter); an adjacency-matrix code
@@ -2066,5 +2067,8 @@ end
 #print axioms Clq.isClq_iff_isIndep_of_compl
 #print axioms Clq.clique_ne_zero
 #print axioms Clq.clique_ne_top
+#print axioms Clq.cgRed_mem_clique
+#print axioms Clq.cgRed_mem_independentSet
+#print axioms Clq.round_computable
 
 end PvsNpCertificates

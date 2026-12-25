@@ -3750,5 +3750,8 @@ end
 #print axioms CSat.repComputable
 #print axioms CSat.tabFun_computable
 #print axioms CSat.exists_lg
+#print axioms CSat.ca_rep
+#print axioms CSat.tab_eval
+#print axioms CSat.reduction_exists
 
 end PvsNpCertificates

@@ -27,3 +27,4 @@
 'PvsNpCertificates.CnfS.cc_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.CnfS.decode_var_lt' depends on axioms: [propext, Quot.sound]
 'PvsNpCertificates.CnfS.cc_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.threeSat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

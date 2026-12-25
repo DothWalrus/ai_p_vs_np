@@ -14,3 +14,6 @@
 'PvsNpCertificates.CSat.repComputable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.CSat.tabFun_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.CSat.exists_lg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.CSat.ca_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.CSat.tab_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.CSat.reduction_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

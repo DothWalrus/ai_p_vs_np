@@ -273,6 +273,7 @@ it is in NP and every language in NP reduces to it.
 | `VertexCover` | Vertex Cover (at most `k` vertices touch every edge) is NP-complete, by reductions to and from Independent Set. | `vertexCover_npComplete` | Same unary code and total decoder as Independent Set; out-of-range edges ignored. |
 | `Clique` | Clique (`k` vertices pairwise joined by edges) is NP-complete, by reductions to and from Independent Set through an explicit complement graph. | `clique_npComplete` | Same unary code and total decoder as Independent Set; the reductions add one vertex and raise `k` by one. |
 | `ThreeColoring` | 3-Colourability (a graph can be coloured with three colours so that no edge joins two vertices of the same colour) is NP-complete, by reduction from 3-SAT. | `threeColorable_npComplete` | Same unary code and total decoder as Independent Set, with `k` ignored; out-of-range edges impose nothing (the reduction's output can contain some); a loop on a vertex makes a non-member. |
+| `DominatingSet` | Dominating Set (at most `k` vertices such that every other vertex is adjacent to one of them) is NP-complete, by reduction from CNF-SAT. | `dominatingSet_npComplete` | Same unary code and total decoder as Independent Set; loops and out-of-range edges have no effect. |
 
 Closure properties and coNP:
 

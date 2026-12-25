@@ -2090,5 +2090,6 @@ theorem pEqNP_iff_inP_threeSat : PEqNP ↔ InP ThreeSat :=
 #print axioms CnfS.cc_eval
 #print axioms CnfS.decode_var_lt
 #print axioms CnfS.cc_mem
+#print axioms threeSat_eq
 
 end PvsNpCertificates

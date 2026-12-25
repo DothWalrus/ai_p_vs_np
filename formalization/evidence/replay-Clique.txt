@@ -23,3 +23,6 @@
 'PvsNpCertificates.Clq.isClq_iff_isIndep_of_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.Clq.clique_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PvsNpCertificates.Clq.clique_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.Clq.cgRed_mem_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.Clq.cgRed_mem_independentSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PvsNpCertificates.Clq.round_computable' depends on axioms: [propext, Classical.choice, Quot.sound]

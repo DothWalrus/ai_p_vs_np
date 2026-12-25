@@ -87,8 +87,11 @@ Conventions a reader must know.
    with one or two literals simply has a shorter chain.
    `TCol.graph_correct`: this graph is 3-colourable exactly when every clause
    has at most three literals and `f` is satisfiable. Edges whose first
-   endpoint is not a vertex may be added freely. The produced edge lists
-   contain no loop, but this is not proved.
+   endpoint is not a vertex may be added freely. The edge lists produced by
+   `TCol.tcRed` contain no loop; this is not formalized, and was confirmed
+   only by testing in the independent audit (the lists of
+   `TCol.graph_correct` can contain a loop when a variable index is not
+   below `L`).
 2. The reduction (Part 3), with the architecture of `ISet.isRed`. The code
    `w` is padded with `|w|` marks (`Universal.padPoly`). A finite-state
    transducer emits, per mark, the instructions for one variable gadget, and
@@ -1621,5 +1624,8 @@ end
 #print axioms TCol.loop_notMem_threeColorable
 #print axioms TCol.threeColorable_ne_zero
 #print axioms TCol.threeColorable_ne_top
+#print axioms TCol.not_colorable3_loop
+#print axioms TCol.nil_mem_threeColorable
+#print axioms TCol.outOfRange_mem_threeColorable
 
 end PvsNpCertificates
