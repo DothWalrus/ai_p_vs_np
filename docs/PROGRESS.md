@@ -766,6 +766,49 @@ and any order of edges are allowed; `k` is unconstrained (also for
 unary. No general reduction from a lenient language to its strict version is
 formalized.
 
+### Subset Sum with binary numbers is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972).
+
+[`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean) (about
+4100 lines) is the first result in this repository about numbers written in
+binary. It defines `SSum.HasSub xs t` (some sublist of the list `xs` of
+natural numbers sums to `t`; equivalent forms by multisets, index sets and
+masks are proved) and the language `SubsetSum`, and proves
+`subsetSum_npComplete`, `threeSat_reducible_subsetSum` and
+`pEqNP_iff_inP_subsetSum`.
+
+Binary matters here: with numbers in unary, Subset Sum is solvable in
+polynomial time by dynamic programming, so a unary formalization would be a
+different and easy problem. That remark is not formalized. What is
+formalized is that the code of a number `n` has length at most
+`2 * Nat.size n + 2` (`SSum.encNum_bits_length_le`).
+
+The code: each number is written least significant bit first, bit 0 as
+`true`, bit 1 as `false, true`, end of number as `false, false`; the target
+comes first, then the list (`SSum.decodeSS_encodeSS`,
+`SSum.encodeSS_injective`). Leading zeros are allowed and irrelevant. Every
+bitstring decodes to an instance; whatever follows the last complete number
+is dropped, and a string with no complete number is the instance with empty
+list and target `0`, a member. The token code, the target-first order and
+the little-endian order were chosen for the convenience of the reduction and
+of the verifier. Other binary formats, and translations between formats, are
+not formalized.
+
+Hardness is the classical reduction from 3-SAT with numbers written in base
+eight, one digit per clause and per variable, arranged so that no addition
+carries (`SSum.noCarry_sum_eq_iff`, `SSum.red_correct`, `SSum.ssRed_spec`,
+`SSum.ssRed_mem`); an empty clause or a clause with more than three literals
+gives a no-instance. Membership in NP is a verifier whose certificate
+carries the running sums row by row, so that every addition is checked
+locally by a finite-state test (`SSum.vOK_sound`, `SSum.vOK_complete`,
+`SSum.ssV_correct`). No binary arithmetic machine and no other new Turing
+machine was written; the file runs new transition tables on the existing
+transducer, counter, repetition and reversal machines.
+
+This says nothing about whether Subset Sum is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**

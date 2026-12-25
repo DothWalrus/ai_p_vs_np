@@ -41,3 +41,4 @@ public import PvsNpCertificates.CoNP
 public import PvsNpCertificates.HittingSet
 public import PvsNpCertificates.SetCover
 public import PvsNpCertificates.StrictGraphs
+public import PvsNpCertificates.SubsetSum
