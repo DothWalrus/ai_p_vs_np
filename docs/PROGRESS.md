@@ -723,6 +723,49 @@ formalized.
 
 This says nothing about whether Set Cover is in P.
 
+### Strict-format graph problems are NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.**
+
+The five graph results above are about a lenient code in which every
+bitstring decodes to an instance and edges outside the vertex range and loops
+are tolerated; each audit noted that hardness for a strict format was not
+formalized.
+[`StrictGraphs.lean`](../formalization/PvsNpCertificates/StrictGraphs.lean)
+(about 1300 lines) closes that gap. It defines
+
+- `SGr.WellFormed E n`: every listed edge has both endpoints below `n` and is
+  not a loop;
+- `StrictCode`: the strings that are exactly `ISet.encodeIS E n k` for some
+  well-formed `(E, n)` and some `k`;
+- `IndependentSetStrict := StrictCode ⊓ IndependentSet`, and likewise
+  `VertexCoverStrict`, `CliqueStrict`, `ThreeColorableStrict`,
+  `DominatingSetStrict`;
+
+and proves `inP_strictCode : InP StrictCode` and that all five strict
+languages are NP-complete (`independentSetStrict_npComplete` and four
+analogues). A string is in a strict language exactly when it is a canonical
+code of a well-formed instance that has the property
+(`SGr.mem_independentSetStrict` and analogues), and on well-formed instances
+the bridges to Mathlib's notions hold without side conditions.
+
+Hardness uses reductions all of whose values are strict codes: the complement
+map of `Clique.lean` for Clique and Independent Set; the map of
+`VertexCover.lean` after it for Vertex Cover (with the string identity
+`SGr.vcRed_encodeIS_eq`, previously unproved); and, for 3-Colourability and
+Dominating Set, the earlier reductions followed by a double complement
+`SGr.simpRed`, which removes out-of-range edges and adds two isolated
+vertices. `SGr.simpRed` does not preserve the semantics of instances with a
+loop on a vertex; it is used only where none occurs (`SGr.tcRed_noLoop`,
+`SGr.dsRed_noLoop`). No new Turing machine was written.
+
+What the strict format does not require: repeated edges, both orientations
+and any order of edges are allowed; `k` is unconstrained (also for
+3-Colourability, which ignores it); `n = 0` is allowed. Numbers remain
+unary. No general reduction from a lenient language to its strict version is
+formalized.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**
