@@ -37,3 +37,4 @@ public import PvsNpCertificates.VertexCover
 public import PvsNpCertificates.Clique
 public import PvsNpCertificates.ThreeColoring
 public import PvsNpCertificates.DominatingSet
+public import PvsNpCertificates.CoNP

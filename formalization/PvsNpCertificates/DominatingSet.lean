@@ -102,7 +102,7 @@ Conventions a reader must know.
    numbers, the number of vertices and the budget. `DSet.dsRed_spec`
    identifies the output, for every bitstring, with the code of the graph of
    `decodeCnf w` with `L = |w|`, plus edges whose first endpoint is `≥ n`
-   coming from the literals of an unclosed final clause, which `decodeCnf`
+   coming from the literals, complete or cut off, of an unclosed final clause, which `decodeCnf`
    drops. No new machine is written.
 3. Membership in NP (Parts 4 and 5). No new machine is written either. A
    certificate `c` marks the chosen vertex `u` at position `2 u`. The
@@ -114,7 +114,9 @@ Conventions a reader must know.
    (d) At most `k` positions are marked. Tests (c) and (d) compare two unary
    quantities with the zip machine `LTSRone.zipComputable`, as in
    `IndependentSet.lean`. `DSet.dv_correct` is the correctness of the
-   verifier, with certificates of length at most `2 |x|`.
+   verifier, with certificates of length at most `2 |x|`, from the
+   specification of `gD` as a hypothesis; `inNP_dominatingSet` supplies it
+   with `DSet.gD_decode`.
    The formula of test (a) needs, for every vertex, the list of its
    neighbours, which a transducer cannot produce from an edge list. `gD` uses
    the reader and one round of `Clique.lean` (`Clq.t0δ`, `Clq.roundF`,
@@ -126,7 +128,11 @@ Conventions a reader must know.
    literal `2 a + 1` otherwise. The first endpoint has been read before the
    comparison of the second is known, so its literal is kept open and is
    closed as `2 a` or as the odd, hence false, `2 a + 1`; this is why
-   vertices sit at even positions and test (b) exists. The clause of the copy
+   vertices sit at even positions and test (b) exists. Every clause also ends
+   with the literal `1`, which closes the literal that is open after the last
+   edge; it is at an odd position and hence false. Without test (b) a
+   certificate with position 1 marked would satisfy every clause, so test (b)
+   is needed for soundness. The clause of the copy
    `i = n`, which is not a vertex, is completed to a tautology.
    `DSet.gD_spec` identifies the output with the code of `domCnf` for every
    bitstring (when `n = 0` possibly for another edge list, which is then

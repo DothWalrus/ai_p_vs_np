@@ -615,6 +615,34 @@ yes-instance. The pinned Mathlib has no notion of dominating set; the bridge
 
 This says nothing about whether Dominating Set is in P.
 
+### coNP, coNP-completeness and NP versus coNP (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not independently audited.** Textbook material; class-level reasoning
+only, with no new Turing machine.
+
+[`CoNP.lean`](../formalization/PvsNpCertificates/CoNP.lean) builds on the
+existing `InCoNP L := InNP (complement L)` of `Closure.lean` (`complement L`
+is definitionally `Lᶜ`) and defines `CoNPHard`, `CoNPComplete` and the
+statement `NPEqCoNP := ∀ L, InNP L ↔ InCoNP L`. It proves:
+
+- reductions respect complements (`polyTimeReducible_complement_iff`), so
+  `NPComplete L ↔ CoNPComplete (complement L)`;
+- the complements of `CnfSat`, `ThreeSat` and `CircuitSat` (unsatisfiability)
+  are coNP-complete;
+- `npEqCoNP_of_pEqNP : PEqNP → NPEqCoNP`, and its contrapositive
+  `pNeNP_of_not_npEqCoNP : ¬ NPEqCoNP → PNeNP`. The converse is not known and
+  not claimed;
+- `NPEqCoNP ↔ InNP CnfSatᶜ`, and the same for the complement of any
+  NP-complete language; one inclusion between the classes suffices
+  (`npEqCoNP_iff_np_subset_coNP`);
+- closure of coNP under union and intersection, and sanity facts (the empty
+  and full languages are in coNP; some language is in neither NP nor coNP).
+
+`NPEqCoNP` is only a statement. Nothing here decides NP versus coNP or P
+versus NP. Two of the theorems restate facts already in `Closure.lean` under
+the new name (`inNP_iff_inCoNP_of_pEqNP`, `pNeNP_of_inNP_ne_inCoNP`).
+
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
 Status: **kernel-checked; independently audited**
