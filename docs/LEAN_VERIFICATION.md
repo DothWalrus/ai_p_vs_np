@@ -64,6 +64,10 @@ and `Quot.sound`:
 - [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
   `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
   `formal-conjectures` definitions.
+- [`SubsetSumStrict.lean`](../formalization/PvsNpCertificates/SubsetSumStrict.lean):
+  `SubsetSumCanon`, `SubsetSumStrict`, `inP_subsetSumCanon`,
+  `subsetSum_reducible_subsetSumStrict`, `subsetSumStrict_npComplete`,
+  `SSt.normF_spec`, `SSt.mem_subsetSumStrict`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.

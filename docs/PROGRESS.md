@@ -830,6 +830,95 @@ checks each addition bit by bit with a carry.
 
 This says nothing about whether Subset Sum is in P.
 
+### Subset Sum is NP-complete for a strict format (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical (Karp
+1972, with a routine normalisation of the instance format).
+
+The result on Subset Sum with binary numbers is about a lenient code: every
+bitstring decodes to an instance, leading zeros are allowed, and the
+reduction from 3-SAT never writes a canonical code; its audit noted that
+hardness for a strict format was not formalized.
+[`SubsetSumStrict.lean`](../formalization/PvsNpCertificates/SubsetSumStrict.lean)
+(about 1650 lines) closes that gap. It defines
+
+- `SubsetSumCanon`: the strings that are exactly `SSum.encodeSS xs t` for
+  some list `xs` and some target `t`;
+- `SubsetSumStrict := SubsetSumCanon ⊓ SubsetSum`;
+- a normaliser `SSt.normF` on bitstrings;
+
+and proves `inP_subsetSumCanon : InP SubsetSumCanon`,
+`subsetSum_reducible_subsetSumStrict`, `threeSat_reducible_subsetSumStrict`,
+`subsetSumStrict_npComplete` and `pEqNP_iff_inP_subsetSumStrict`. A string is
+in the strict language exactly when it is the canonical code of a
+yes-instance (`SSt.mem_subsetSumStrict`); no other string is a member.
+
+What strict means here. A canonical code is the code of a non-empty list of
+bit rows none of which ends with a zero bit
+(`SSt.mem_subsetSumCanon_iff_rows`; `SSt.mem_subsetSumCanon_iff_parse` says
+the same about the rows that the lenient decoder reads). So the target comes
+first, then the numbers of the list; every number is written as its binary
+digits `Nat.bits`, least significant bit first, without leading zeros, and
+zero is the empty row (`SSt.canonRow_iff_bits`); there is at least one row,
+the target; and nothing follows the last number. Hence the empty string is
+not canonical (`SSt.nil_notMem_subsetSumCanon`), nor is a code in which some
+number has a leading zero (`SSt.encRows_mem_subsetSumCanon`; an example is
+`SSt.leadingZero_notMem_subsetSumCanon`), nor a canonical code followed by
+one more symbol (`SSt.trailing_notMem_subsetSumCanon`); `false, false` is the
+canonical code of the empty list with target `0` (`SSt.encodeSS_nil_zero`).
+The list itself is not constrained: it may be empty, and it may contain zeros
+and repeated numbers in any order.
+
+The normaliser. For every bitstring `w`, `SSt.normF_spec` states
+`normF w = encodeSS (decodeSS w).1 (decodeSS w).2`: the canonical code of the
+instance that the lenient decoder reads in `w`. It deletes the leading zeros
+of every number and drops whatever follows the last complete number; a
+string with no complete number, the empty string included, is sent to
+`false, false` (`SSt.normF_rows`, `SSt.normF_of_rows_nil`). Hence the decoded
+instance is unchanged (`SSt.decodeSS_normF`), every value is a canonical code
+(`SSt.normF_mem_subsetSumCanon`), the canonical codes are exactly the fixed
+points (`SSt.normF_eq_self_iff`), and for every `w`,
+`w ∈ SubsetSum ↔ normF w ∈ SubsetSumStrict`
+(`SSt.normF_mem_subsetSumStrict`). The output is at most two symbols longer
+than the input (`SSt.normF_length_le`). Unlike the reductions of
+`StrictGraphs.lean`, this is a general reduction from the lenient language to
+the strict one. Hardness from 3-SAT is the composite
+`w ↦ SSt.normF (SSum.ssRed w)` (`SSt.normF_ssRed_mem`), whose value is the
+canonical code of the instance written by `SSum.ssRed`
+(`SSt.normF_ssRed_spec`, `SSt.normF_ssRed_rows`);
+`SSt.ssRed_notMem_subsetSumCanon` records that `SSum.ssRed` alone never
+outputs a canonical code.
+
+No new Turing machine is defined. The normaliser composes machines proved
+earlier: the generic finite-state transducer three times (a tokeniser, a
+stripping table with three states, a writer) and list reversal twice
+(`SSt.normF_computable`). The stripping table reads the tokens in reverse
+order, so that the zero bits that end a row are the first bits it meets after
+an end-of-number token. One pass from left to right does not suffice for
+this map: `SSt.normF_not_transducer` proves that no deterministic
+finite-state transducer of the kind run by the generic transducer machine
+(`Universal.trRun` with finitely many states) computes `SSt.normF` on the
+bits read from left to right. Canonical codes are decided by a seven-state
+automaton run by the same transducer, followed by the scan for a symbol
+(`SSt.canonDec_iff`, `SSt.canonDec_computable`). Membership in NP is closure
+under intersection (`inNP_inf`) with `inP_imp_inNP`.
+
+Conventions chosen for the convenience of the proof: `SubsetSumStrict` is
+defined as an intersection, so that membership in NP is closure under
+intersection; strings with no complete number are sent to `false, false`, a
+member of the strict language (a reduction must send them to some member,
+because they are members of the lenient language).
+
+Not proved: this is still the one binary format of `SubsetSum.lean`
+(little-endian rows, a three-token prefix code, target first, no width
+field), and other binary formats, and translations between formats, are not
+formalized; `subsetSumStrict_reducible_subsetSum` is only a corollary of
+NP-hardness through the generic chain, not an explicit map; and it is not
+proved that no left-to-right transducer is a reduction from the lenient
+language to the strict one, only that none computes this normaliser.
+
+This says nothing about whether Subset Sum is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**
