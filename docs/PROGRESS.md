@@ -425,16 +425,17 @@ more than three literals, which makes every formula with a wide or an empty
 clause a no-instance (`ISet.graph_correct`). The map is computed, for every
 bitstring `w`, by a transducer and the counter machine of `CnfSat.lean`
 (`ISet.isRed_mem`). Membership in NP combines existing
-machines; no new Turing machine was written. Clique and Vertex Cover are not
-formalized as languages; only the complement lemma
-`hasIndepSet_iff_vertexCover` is proved.
+machines; no new Turing machine was written. Clique is not formalized as a language. Vertex Cover is, in
+`VertexCover.lean` (next section); the complement lemma
+`ISet.hasIndepSet_iff_vertexCover` is the set-level fact used there.
 
 This says nothing about whether Independent Set is in P.
 
 ### Vertex Cover is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-vertex-cover-independent-audit.md)).
+Classical (Karp 1972).
 
 [`VertexCover.lean`](../formalization/PvsNpCertificates/VertexCover.lean)
 (about 700 lines) defines `VCov.HasCover n E k` (some set of at most `k`
@@ -447,15 +448,25 @@ total decoder as Independent Set, and proves `vertexCover_npComplete`,
 One instance transformation serves both directions:
 `(E, n, k) ↦ (gad E, n + 2, n + 1 - k)` with truncated subtraction, where
 `gad E` raises every endpoint by two and adds one edge on two new vertices.
-The extra edge makes the case `k > n` come out as a no-instance without any
-comparison (`VCov.hasIndepSet_iff_hasCover_gad`,
-`VCov.hasCover_iff_hasIndepSet_gad`). The map is a transducer followed by the
+The extra edge makes the truncated subtraction correct without any comparison
+of `k` with `n`: an Independent Set instance with `k > n` (a no-instance)
+goes to budget `0` with the new edge uncovered, and a Vertex Cover instance
+with `k > n` (a yes-instance) goes to target `0`
+(`VCov.hasIndepSet_iff_hasCover_gad`, `VCov.hasCover_iff_hasIndepSet_gad`).
+Both reductions hold for every bitstring (`VCov.vcRed_mem_vertexCover`,
+`VCov.vcRed_mem_independentSet`). The map is a transducer followed by the
 counter machine of `CnfSat.lean`; no new Turing machine was written.
 
-Conventions to know: the same as for Independent Set (all numbers in unary;
-total decoder, under which the empty string is a member); edges with an
-endpoint outside `0..n-1` are ignored; a loop on an in-range vertex forces
-that vertex into every cover; every instance with `n ≤ k` is a yes-instance.
+Conventions to know: all numbers in unary and the total decoder of
+Independent Set. A string that ends inside the edge list decodes to
+`n = k = 0` and is a member (the empty string included). Unlike for
+Independent Set, a string that ends before the run for `k` (so `k = 0`) is a
+member only if no listed edge has both endpoints in range. Text after a
+`false` that follows the run for `k` is ignored; a `true` appended to a code
+raises the budget `k` by one. Edges with an endpoint outside `0..n-1` are
+ignored, so an instance means the graph with those edges deleted; a loop on
+an in-range vertex forces that vertex into every cover; every instance with
+`n ≤ k` is a yes-instance.
 For loop-free edge lists the semantics agrees with Mathlib's
 `SimpleGraph.IsVertexCover` on the graph restricted to in-range endpoints
 (`VCov.isCover_iff_simpleGraph`).
