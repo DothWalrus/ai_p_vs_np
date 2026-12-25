@@ -3,7 +3,8 @@
 This guide is for a mathematically literate reader who has never used Lean and
 knows only the informal idea of P versus NP. It explains what the repository
 contains, why its proofs can be trusted without being read, how to read the
-central definitions, and where to start.
+central definitions, what has and has not been established, and where to
+start. It describes the repository as it stood on 2026-12-25.
 
 It adds no claims. Exact statements, evidence and limitations are in
 [the progress report](PROGRESS.md); where this guide and that report differ,
@@ -14,10 +15,11 @@ the report is right.
 **It is not a proof that P ≠ NP or that P = NP, and it is not progress towards
 one.** No new theorem is claimed.
 
-It is a collection of more than 48,000 lines of proofs, in the proof language
-Lean 4, of *known, classical* results of complexity theory: facts found in
-textbooks, some of them more than fifty years old. The results about P and NP
-are all stated for one fixed, formal definition of those classes.
+It is a collection of proofs, in the proof language Lean 4, of *known,
+classical* results of complexity theory: facts found in textbooks, some of
+them more than fifty years old. There are 47 Lean files with about 52,000
+lines. The results about P and NP are all stated for one fixed, formal
+definition of those classes.
 
 Three things are unusual about it:
 
@@ -32,6 +34,35 @@ Three things are unusual about it:
 
 The proofs are long and are not written to be read. The statements are short,
 and this guide is about them.
+
+### What has been proved, in brief
+
+In plain words, and in the order of the map further down:
+
+1. **The question is written down.** P, NP and the statements "P = NP" and
+   "P ≠ NP" are defined formally. Simple checks show that the definitions are
+   not accidentally empty and do not admit everything.
+2. **The definitions do not depend on the kind of machine.** Two different
+   models of Turing machine give the same P and the same NP. Machines can be
+   run one after another, and one machine can imitate any other.
+3. **A chain of classical problems is NP-complete**, that is, as hard as any
+   problem in NP: circuit satisfiability, satisfiability of formulas (SAT and
+   3-SAT), Independent Set, Vertex Cover, Clique, 3-Colourability, Dominating
+   Set, Hitting Set, Set Cover, Subset Sum and Partition.
+4. **Some of these results are repeated for other ways of writing the
+   input**: formats that reject badly written inputs, and numbers written in
+   binary instead of as tally marks.
+5. **The classes sit inside each other as the textbooks say**:
+   P ⊆ NP ⊆ PSPACE ⊆ EXP, and P ≠ EXP. Around this chain: coNP, the
+   polynomial hierarchy, circuits of polynomial size, and two classical lower
+   bounds.
+6. **The definitions agree with those of two other projects**, for local
+   copies of their definitions. Four small proofs were accepted by one of
+   them, the public site Left to Solve.
+
+None of this says whether P = NP. Several theorems have the form "if P = NP
+then …". Such a theorem is an implication. It does not say that P = NP, and
+it decides nothing.
 
 ## How to trust a proof you cannot read
 
@@ -57,22 +88,72 @@ lists every axiom that the proof of `name` depends on, however indirectly. A
 For the theorems in this repository the list contains at most three entries:
 `propext`, `Classical.choice` and `Quot.sound`. These are the standard axioms
 of Lean's mathematical library, Mathlib; they amount to ordinary classical
-mathematics. Nothing else is assumed. The script
-`scripts/verify_lean_certificates.py` recompiles every source file and checks
-each printed axiom list. It also rejects files that contain the tokens
-`sorry`, `admit`, `set_option` or `native_decide`. It checks only theorems
-that carry a `#print axioms` line, and it does not check that a theorem named
-in the prose is the one printed.
+mathematics. Nothing else is assumed.
 
-### What the audits add
+### What the replay tool checks
+
+The script `scripts/verify_lean_certificates.py`, called the replay tool
+below, repeats these checks for the whole repository. It builds the project,
+recompiles every registered source file and compares each printed axiom list
+with the three permitted axioms. It fails on any compiler warning, rejects
+files that contain the tokens `sorry`, `admit`, `set_option` or
+`native_decide`, and fails if a Lean file in the source directory is not
+registered in the project. Its reports are kept in
+[`formalization/evidence/`](../formalization/evidence/).
+
+At present 1,655 theorems in the 47 files pass it: the figure is from a full
+run over all 47 files, made on 2026-12-25 at commit `bef4439`.
+
+The tool has two limits. It checks only theorems that carry a `#print axioms`
+line; a lemma without one is covered only if a checked theorem depends on it.
+And it does not check that a theorem named in the prose is the one printed.
+A saved report is a record, not a certificate: the check is meant to be run
+again (see "Running the checks yourself" below).
+
+### What the audits add, and what they leave out
 
 The kernel cannot tell whether a definition called `InNP` deserves the name.
 A theorem can be true for a silly reason, for example because a definition is
 accidentally empty. The audits looked for exactly that. They compared
 definitions with textbook notions, looked for hidden hypotheses, and checked
-that statements are not vacuous. They found errors in the prose several times,
-and the documents were corrected. The audits are themselves the work of AI
-agents: a second reading, not a guarantee.
+that statements are not vacuous.
+
+An audit is a review of one or a few files by an AI agent that had no part in
+writing them. What it covers is stated in its report, and the reports differ
+in scope. As an example, in each of the reports on the five most recent files
+the auditor
+
+- printed the exact statements and definitions from Lean and compared them,
+  sentence by sentence, with the prose in the documents and in the file's
+  header comment;
+- judged whether each definition deserves its name, using small examples
+  worked by hand and checked by the kernel in scratch files;
+- worked through the main arguments again independently, and compared the
+  file's functions with programs of the auditor's own on many inputs,
+  including every bitstring up to some length;
+- searched the file for holes and for unusual commands;
+- recompiled the file and compared the output with the stored evidence.
+
+The same reports say what was left out:
+
+- The proofs were not checked step by step. That is the kernel's job.
+- Definitions and machines covered by earlier reports were not examined
+  again.
+- The full build and the replay tool were not run; only the file under
+  review was recompiled.
+- The comparisons on inputs are exploration, not proof. They stop at short
+  inputs; the general statements rest on the kernel.
+- The scratch files were not kept.
+
+Several of the earlier audits are narrower: the progress report describes
+them as audits of "statement-versus-prose agreement". Two files,
+`ReductionSanity` and `CircuitsComplete`, and the Python computation have had
+no independent review.
+
+The audits found errors in the prose several times, and the documents were
+corrected. In the five most recent files they found no defect in a Lean
+statement. The audits are themselves the work of AI agents and have not been
+checked by a person: a second reading, not a guarantee.
 
 ### What still rests on human judgement
 
@@ -85,8 +166,9 @@ agents: a second reading, not a guarantee.
   Mathlib's. The Lean compiler and the precompiled Mathlib files were used as
   distributed, not rebuilt or audited here. The setup script has not been
   tried on a fresh copy of the repository.
-- **The encodings.** Whether a particular encoding of circuits or formulas as
-  bitstrings is a fair rendering of the textbook problem is a judgement.
+- **The encodings.** Whether a particular way of writing circuits, formulas,
+  graphs or lists of numbers as bitstrings is a fair rendering of the
+  textbook problem is a judgement.
 - **The long proofs.** No human has read them. They rest on the kernel alone.
 
 ## Reading the statement
@@ -230,13 +312,20 @@ three lines of logic.
 
 All files are in
 [`formalization/PvsNpCertificates/`](../formalization/PvsNpCertificates/). All
-results are classical. None bears on whether `PEqNP` holds. The "caveat"
-column gives the limitation that matters most; the progress report has the
-rest.
+results are classical. None bears on whether `PEqNP` holds. Each table row
+names a file, says in one sentence what it proves, and names a theorem to
+look for. The "caveat" column gives the limitation that matters most; the
+progress report has the rest.
 
-### The statement and sanity checks
+The six groups below are those of the summary near the top of this guide.
 
-These show that the definitions behave as P and NP should.
+### 1. The statement and its sanity checks
+
+These files show that the definitions behave as P and NP should. A definition
+that was accidentally empty, or that admitted every language, would make
+every later theorem meaningless, and these checks rule that out. They are
+elementary facts about the definitions and say nothing about any hard
+problem.
 
 | File | What is proved, in one sentence | Main theorem | Caveat |
 | --- | --- | --- | --- |
@@ -248,25 +337,104 @@ These show that the definitions behave as P and NP should.
 | `Determinism`, `FunctionUnique` | A machine has at most one output and one halting time per input. | `output_unique`, `fun_unique` | The function computed is determined by the machine *together with* its labelling of symbols, not by the bare machine. |
 | `NotAllInP` | Only countably many languages are in P or in NP, so some language is in neither. | `exists_not_inP`, `exists_not_inNP` | The language is not explicit; says nothing about a language in NP outside P. |
 
-### Model independence
+### 2. Machine models: single tape, composition, a universal machine
+
+"Polynomial time" should not depend on the kind of machine used to define it.
+The statement uses machines with several stacks; textbooks use a machine with
+one tape. The first three rows show that the two give the same P and the same
+NP, because each kind of machine can imitate the other with only polynomial
+extra time.
+
+The other rows supply tools for everything that follows.
+
+*Composition.* Running one polynomial-time machine after another is again
+polynomial-time. Lean's library did not have this fact for these machines.
+
+*Reductions.* A language `A` *reduces* to `B` if a polynomial-time function
+maps members of `A` to members of `B` and non-members to non-members. A fast
+method for `B` then gives a fast method for `A`. `B` is *NP-hard* if every
+language in NP reduces to it, and *NP-complete* if it is also in NP. An
+NP-complete problem is thus a hardest problem in NP: P = NP holds exactly
+when it is in P. That is an equivalence. It does not say which side holds.
+
+*A universal machine* is one machine that imitates any other machine from a
+description of it. `Universal` builds one and uses it to show that an
+NP-complete language exists at all. That language is artificial. Natural
+problems follow in group 3.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
 | `SingleTape` | Nothing; it defines P and NP with single-tape Turing machines. | (definitions) | That these are the textbook definitions is a reviewed written judgement. |
 | `SingleTapeToStack`, `StackToSingleTape` | Each machine model simulates the other with polynomial overhead. | `tm2_of_singleTape`, `singleTape_of_tm2` | Proofs rest on the kernel alone. |
 | `Equivalence` | The multi-stack and single-tape classes, and the two forms of each statement, coincide. | `pEqNP_iff_singleTapePEqNP` | Both sides share the encodings and the certificate convention; an error there would be mirrored on both sides. |
+| `Composition` | Running one polynomial-time machine after another is polynomial-time; if `B` is NP-complete then P = NP exactly when `B` is in P. | `compComputableInPolyTime`, `pEqNP_iff_npComplete_inP` | Says nothing about whether any NP-complete language is in P. |
+| `ReductionSanity` | The empty and the full language are not NP-hard. | `not_npHard_empty` | Not independently reviewed. |
+| `Closure` | P and NP are each closed under union and intersection; NP is closed under reductions; if P = NP then NP = coNP (coNP: languages whose complement is in NP). | `inNP_sup`, `inNP_of_reducible`, `inNP_iff_inCoNP_of_pEqNP` | Textbook material; the long simulation proofs rest on the kernel. |
+| `Universal` | An NP-complete language exists. | `exists_npComplete` | The language is an artificial "does this machine accept within this many steps" language, not a natural problem. |
 
-### Reductions and NP-completeness
+### 3. The chain of NP-complete problems
 
-A language `A` *reduces* to `B` if a polynomial-time function maps members of
-`A` to members of `B` and non-members to non-members. `B` is *NP-complete* if
-it is in NP and every language in NP reduces to it.
+Some terms first. A *CNF formula* is an AND of *clauses*; a clause is an OR
+of *literals*; a literal is a variable or a negated variable. *SAT* asks
+whether some assignment of true and false to the variables makes such a
+formula true. *3-SAT* is the same question for formulas with at most three
+literals in every clause. *Circuit satisfiability* asks the same of a
+circuit, a network of logic gates. The other problems are described in the
+table.
+
+Each problem in this group is shown to be NP-complete: it is in NP, and every
+problem in NP can be translated into it. The proofs form a chain. The first
+link writes the run of an arbitrary verifier as a circuit; this is the
+Cook–Levin theorem. Each later link translates a problem already known to be
+NP-complete into the next one:
+
+```text
+every language in NP
+ └─ circuit satisfiability
+     └─ CNF-SAT and 3-SAT
+         ├─ Independent Set ─┬─ Vertex Cover
+         │                   └─ Clique
+         ├─ 3-Colourability
+         ├─ Dominating Set
+         ├─ Hitting Set ─── Set Cover
+         ├─ Subset Sum
+         └─ Partition
+```
+
+A line stands for a translation that is computed by a polynomial-time machine
+and is proved correct on every input. Independent Set, 3-Colourability,
+Subset Sum and Partition are reached from 3-SAT; Dominating Set and Hitting
+Set from CNF-SAT.
+
+Why this matters: these are the standard examples of problems whose solutions
+are easy to check and for which no fast method of finding a solution is
+known. Because each is NP-complete, P = NP holds exactly when any one of them
+is in P, so they stand or fall together. The theorems establish that link and
+nothing more. They do not say whether any of these problems is in P.
+
+Three things to know about every row of the table:
+
+- **Each theorem is about one way of writing instances as bitstrings.** A
+  formula, a graph or a list of numbers must be written as a string of bits
+  before a machine can read it, and the theorem is about the language of
+  those strings. Other ways of writing the same problem are not covered
+  unless a row says so.
+- **Unary numbers.** Unless a row says otherwise, numbers (variable indices,
+  vertex names, the bound `k`) are written in *unary*: the number 5 is five
+  marks. Binary is the usual convention and is much shorter. For Subset Sum
+  and Partition the difference is essential, because with unary numbers they
+  are easy problems (a remark that is not formalized); these two are proved
+  with binary numbers. For Independent Set, Vertex Cover, Clique and
+  3-Colourability the audits argue informally that the versions with binary
+  numbers are equivalent. That argument is not formalized. For SAT, binary
+  notation is treated in group 4.
+- **Lenient formats.** Every bitstring is read as some instance, however
+  badly written, and is a member or not by conventions that the progress
+  report lists. The conventions differ from problem to problem, for example
+  in how an edge from a vertex to itself is treated.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
-| `Composition` | Running one polynomial-time machine after another is polynomial-time; if `B` is NP-complete then P = NP exactly when `B` is in P. | `compComputableInPolyTime`, `pEqNP_iff_npComplete_inP` | Says nothing about whether any NP-complete language is in P. |
-| `ReductionSanity` | The empty and the full language are not NP-hard. | `not_npHard_empty` | Not independently reviewed. |
-| `Universal` | An NP-complete language exists. | `exists_npComplete` | The language is an artificial "does this machine accept within this many steps" language, not a natural problem. |
 | `CircuitSat` | Circuit satisfiability is NP-complete (the circuit form of the Cook–Levin theorem). | `circuitSat_npComplete` | One specific encoding in which every bitstring is read as a circuit and wire references are written in unary; the binary variant is not formalized. |
 | `CnfSat` | Satisfiability of CNF formulas, and of formulas with at most three literals per clause, is NP-complete. | `cnfSat_npComplete`, `threeSat_npComplete` | Unary variable indices (binary indices are in `CnfSatBin`); every bitstring decodes to a formula; "3-SAT" here means *at most* three literals per clause (exactly three, with repeated literals allowed, is in `ExactThreeSat`). |
 | `IndependentSet` | Independent Set (a graph has `k` pairwise non-adjacent vertices) is NP-complete. | `independentSet_npComplete` | All numbers, including `k`, in unary; every bitstring decodes to an instance. |
@@ -276,25 +444,80 @@ it is in NP and every language in NP reduces to it.
 | `DominatingSet` | Dominating Set (at most `k` vertices such that every other vertex is adjacent to one of them) is NP-complete, by reduction from CNF-SAT. | `dominatingSet_npComplete` | Same unary code and total decoder as Independent Set; loops and out-of-range edges have no effect. |
 | `HittingSet` | Hitting Set (at most `k` elements meeting every set of a family) is NP-complete, by reduction from CNF-SAT. | `hittingSet_npComplete` | The code writes the family as a CNF code (element `e` = literal with variable `e / 2`), chosen so the reduction copies its input; equivalence with a plain unary element code is not formalized. |
 | `SetCover` | Set Cover (at most `k` sets of a family covering the numbers below `n`) is NP-complete, by a machine-computed duality with Hitting Set. | `setCover_npComplete` | Explicit universe; elements in plain unary; the union-of-family variant is not formalized. |
-| `StrictGraphs` | The five graph problems remain NP-complete when only canonical codes of clean instances (no loops, no edges outside the vertex range) count as members; recognising such codes is in P. | `inP_strictCode`, `independentSetStrict_npComplete` | Repeated edges and any `k` are still allowed; numbers remain unary. |
 | `SubsetSum` | Subset Sum (does some sublist of a list of numbers add up to a target?) with numbers written in binary is NP-complete, by reduction from 3-SAT. | `subsetSum_npComplete` | One particular binary format (little-endian, target first, leading zeros allowed and used by the reduction); its strict canonical version is in `SubsetSumStrict`; other formats are not formalized. |
-| `SubsetSumStrict` | Subset Sum with binary numbers remains NP-complete when only canonical codes (no leading zeros, at least the target, nothing after the last number) are members: a polynomial-time normaliser reduces the lenient language to the strict one, and recognising canonical codes is in P. | `subsetSumStrict_npComplete`, `subsetSum_reducible_subsetSumStrict` | Still the one binary format of `SubsetSum` (little-endian, target first, three-token code); other binary formats and translations between formats are not formalized. |
-| `CnfSatBin` | Satisfiability of CNF formulas, and of formulas with at most three literals per clause, remains NP-complete when variable indices are written in binary. | `cnfSatBin_npComplete`, `threeSatBin_npComplete` | One particular binary format (little-endian rows, leading zeros allowed, every bitstring decodes to a formula); the hardness reduction only renames the variable `x` to `2^x - 1`, whose numeral is `x` one bits (one digit for every unary mark, so nothing is compressed); other binary formats are not formalized. |
-| `PolyHierarchy` | The polynomial hierarchy, defined level by level with bounded quantifiers: level 1 is NP, every level `k` is closed under reductions and is the class given by `k` alternating polynomially bounded quantifiers over a language of P, and if P = NP then every level is contained in P. | `sigmaP_subset_inP_of_pEqNP`, `pEqNP_iff_inPH_subset_inP`, `sigmaP_iff_alt` | No collapse or separation is proved, only implications from hypotheses such as P = NP, and whether the hierarchy is proper stays open; one particular pair code for pairs and tuples; oracle machines and the inclusion in PSPACE are not formalized. |
 | `Partition` | Partition (can a list of numbers be split into two parts of equal sum?) with numbers written in binary is NP-complete, by a reduction from 3-SAT that writes the numbers of the Subset Sum instance of `SubsetSum`, without its target, and one balancing number; it remains NP-complete when only canonical codes are members. | `partition_npComplete`, `partitionStrict_npComplete` | The one binary format of `SubsetSum` without a target (little-endian; in the lenient language leading zeros are allowed and used by the reduction; the empty string is a member of both languages); no explicit reduction from Subset Sum; other formats are not formalized. |
-| `ExactThreeSat` | Satisfiability of CNF formulas with exactly three literals in every clause is NP-complete, by a padding reduction from 3-SAT with at most three literals per clause that is computed by one finite-state transducer. | `exactThreeSat_npComplete`, `threeSat_reducible_exactThreeSat` | A clause is a list, so repeated literals are allowed and counted, and the reduction's output uses them (clauses such as `¬z ∨ ¬z ∨ ¬z` and `l ∨ z ∨ z`); the variants with three pairwise different literals or three different variables per clause are not formalized; unary variable indices and the total decoder of `CnfSat`. |
-| `CoNP` | coNP-hardness and coNP-completeness; unsatisfiability is coNP-complete; if P = NP then NP = coNP; NP = coNP exactly when unsatisfiability is in NP. | `pNeNP_of_not_npEqCoNP`, `npEqCoNP_iff_inNP_compl_cnfSat` | Between P = NP and NP = coNP only the implication from the first to the second is proved (the converse is open); nothing is decided. |
 
-Closure properties and coNP:
+### 4. The same problems in stricter and more compact formats
+
+The results of group 3 leave three doubts: the lenient formats, the unary
+numbers, and what "3-SAT" means. These files settle each doubt for some of
+the problems. The first table below shows for which.
+
+*Strict formats.* A lenient format reads every bitstring as an instance. A
+*strict* format admits only *canonical codes*: strings that are exactly the
+code of an instance, with nothing malformed and nothing left over. Every
+other string is a non-member. For the code in question this is the textbook
+"set of encodings of yes-instances". NP-completeness is proved for strict
+versions of the five graph problems, of Subset Sum and of Partition. For
+Subset Sum and Partition a clean-up map, proved correct on every input,
+turns every lenient input into a canonical code with the same answer. For
+the graph problems no such general map is formalized; their strict versions
+are reached by translations whose outputs are always canonical.
+
+*Binary notation.* Subset Sum and Partition are proved with binary numbers
+from the start. `CnfSatBin` proves SAT and 3-SAT with variable indices in
+binary. Its hardness half is weak, and the documents say so: the translation
+from the unary format only renames variable number `x` to variable number
+`2^x − 1`, whose binary numeral is `x` ones, so nothing is compressed. What
+is new is the other half, a verifier for binary inputs, which can be far
+shorter than unary ones. Hardness for formulas whose variables are numbered
+consecutively is not proved.
+
+*Exactly three literals.* 3-SAT in `CnfSat` allows clauses with fewer than
+three literals. `ExactThreeSat` proves the version in which every clause has
+exactly three, counted with repetition: `x ∨ x ∨ x` is a clause of three
+literals. The stricter textbook versions, with three different literals or
+three different variables in every clause, are not proved and do not follow
+from it.
+
+What is proved for which format ("proved" means that NP-completeness is
+proved):
+
+| Problem | Lenient format | Strict format | Numbers or indices written in |
+| --- | --- | --- | --- |
+| Circuit satisfiability | proved | not proved | unary |
+| CNF-SAT, and 3-SAT with at most three literals per clause | proved | not proved | unary (`CnfSat`) and binary (`CnfSatBin`) |
+| 3-SAT with exactly three literals per clause, repetitions counted | proved | not proved | unary |
+| Independent Set, Vertex Cover, Clique, 3-Colourability, Dominating Set | proved | proved (`StrictGraphs`) | unary |
+| Hitting Set, Set Cover | proved | not proved | unary |
+| Subset Sum, Partition | proved | proved (`SubsetSumStrict`, `Partition`) | binary, in one format |
+
+Each binary result is about one particular format. Other binary formats, and
+translations between formats, are not formalized.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
-| `Closure` | P and NP are each closed under union and intersection; NP is closed under reductions; if P = NP then NP = coNP (coNP: languages whose complement is in NP). | `inNP_sup`, `inNP_of_reducible`, `inNP_iff_inCoNP_of_pEqNP` | Textbook material; the long simulation proofs rest on the kernel. |
+| `StrictGraphs` | The five graph problems remain NP-complete when only canonical codes of clean instances (no loops, no edges outside the vertex range) count as members; recognising such codes is in P. | `inP_strictCode`, `independentSetStrict_npComplete` | Repeated edges and any `k` are still allowed; numbers remain unary. |
+| `SubsetSumStrict` | Subset Sum with binary numbers remains NP-complete when only canonical codes (no leading zeros, at least the target, nothing after the last number) are members: a polynomial-time normaliser reduces the lenient language to the strict one, and recognising canonical codes is in P. | `subsetSumStrict_npComplete`, `subsetSum_reducible_subsetSumStrict` | Still the one binary format of `SubsetSum` (little-endian, target first, three-token code); other binary formats and translations between formats are not formalized. |
+| `CnfSatBin` | Satisfiability of CNF formulas, and of formulas with at most three literals per clause, remains NP-complete when variable indices are written in binary. | `cnfSatBin_npComplete`, `threeSatBin_npComplete` | One particular binary format (little-endian rows, leading zeros allowed, every bitstring decodes to a formula); the hardness reduction only renames the variable `x` to `2^x - 1`, whose numeral is `x` one bits (one digit for every unary mark, so nothing is compressed); other binary formats are not formalized. |
+| `ExactThreeSat` | Satisfiability of CNF formulas with exactly three literals in every clause is NP-complete, by a padding reduction from 3-SAT with at most three literals per clause that is computed by one finite-state transducer. | `exactThreeSat_npComplete`, `threeSat_reducible_exactThreeSat` | A clause is a list, so repeated literals are allowed and counted, and the reduction's output uses them (clauses such as `¬z ∨ ¬z ∨ ¬z` and `l ∨ z ∨ z`); the variants with three pairwise different literals or three different variables per clause are not formalized; unary variable indices and the total decoder of `CnfSat`. |
 
-### Time and space classes
+The strict format of Partition is in the `Partition` row of group 3.
+
+### 5. How the classes sit inside each other, and circuits
+
+These results are about whole classes of problems, not about single problems.
+
+#### Time and space
 
 EXP is the class of languages decidable in time `2^(polynomial)`. PSPACE is
 the class decidable with polynomially much memory.
+
+The chain P ⊆ NP ⊆ PSPACE ⊆ EXP says that each class contains the one before
+it. P ≠ EXP says that the two ends differ: some problem can be solved in
+exponential time and not in polynomial time. So at least one of the three
+inclusions is strict. The proofs do not say which, and P versus NP is the
+question whether the first one is.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
@@ -310,12 +533,52 @@ information about P versus NP**. Each is a short logical consequence of
 P ≠ EXP, holds whichever way the question is resolved, and does not say which
 alternative holds.
 
-### Circuits
+#### coNP and the polynomial hierarchy
+
+NP is about problems whose *yes*-answers have short proofs that can be
+checked quickly. *coNP* is the mirror image: problems whose *no*-answers have
+such proofs. Formally, a language is in coNP if its complement is in NP.
+"This formula is unsatisfiable" is the standard example, and it is proved to
+be coNP-complete, that is, hardest in coNP.
+
+The *polynomial hierarchy* is a tower of classes built on these. Level 0 is
+P and level 1 is NP. Each further level allows one more alternation of "there
+is a short string such that" and "for all short strings".
+
+What is proved: if P = NP, then NP = coNP, and every level of the tower is
+contained in P (the hierarchy "collapses"). NP = coNP holds exactly when
+unsatisfiability is in NP, and exactly when the whole hierarchy is contained
+in NP.
+
+These are implications and equivalences between open statements, and they
+decide nothing. No collapse is proved and no separation is proved; whether
+the levels are all different is open. Between P = NP and NP = coNP only the
+direction from the first to the second is proved; the converse is not known.
+
+The hierarchy is defined here by bounded quantifiers. The other textbook
+definition, by machines that may put questions to the level below at no cost
+(oracle machines), is not formalized. That the two definitions agree is a
+theorem of the literature, not of this repository.
+
+| File | What is proved | Main theorem | Caveat |
+| --- | --- | --- | --- |
+| `CoNP` | coNP-hardness and coNP-completeness; unsatisfiability is coNP-complete; if P = NP then NP = coNP; NP = coNP exactly when unsatisfiability is in NP. | `pNeNP_of_not_npEqCoNP`, `npEqCoNP_iff_inNP_compl_cnfSat` | Between P = NP and NP = coNP only the implication from the first to the second is proved (the converse is open); nothing is decided. |
+| `PolyHierarchy` | The polynomial hierarchy, defined level by level with bounded quantifiers: level 1 is NP, every level `k` is closed under reductions and is the class given by `k` alternating polynomially bounded quantifiers over a language of P, and if P = NP then every level is contained in P. | `sigmaP_subset_inP_of_pEqNP`, `pEqNP_iff_inPH_subset_inP`, `sigmaP_iff_alt` | No collapse or separation is proved, only implications from hypotheses such as P = NP, and whether the hierarchy is proper stays open; one particular pair code for pairs and tuples; oracle machines and the inclusion in PSPACE are not formalized. |
+
+#### Circuits
 
 A Boolean circuit is a network of AND, OR and NOT gates. A De Morgan formula
 is an expression built with binary AND and OR from variables and negated
 variables; its size is its number of leaves. P/poly is the class of languages
 that have, for each input length `n`, a circuit of size polynomial in `n`.
+
+Why circuits: every language in P has circuits of polynomial size. So a
+problem in NP without circuits of polynomial size would give P ≠ NP. The
+repository proves this link. It proves no such bound: there is no circuit
+lower bound here for any problem in NP. The two lower bounds that are proved
+are classical and far from that goal. Shannon's shows that functions needing
+large circuits exist, without naming one. Khrapchenko's is for formulas, a
+weaker model than circuits, and is only quadratic.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
@@ -323,10 +586,14 @@ that have, for each input length `n`, a circuit of size polynomial in `n`.
 | `PPoly`, `PPolySanity` | Every language in P has polynomial-size circuits, so a language in NP without them would give P ≠ NP. | `inPPoly_of_inP`, `pNeNP_of_not_inPPoly` | No circuit lower bound for any language in NP is proved. |
 | `Khrapchenko`, `LowerBoundSanity` | Every De Morgan formula for the parity of `n` bits has at least `n²` leaves (Khrapchenko, 1971). | `parity_formula_size` | About formulas, not circuits; the method cannot exceed a quadratic bound. |
 
-### Bridges to other projects and the Left to Solve contributions
+### 6. Bridges to other projects, and the Left to Solve contributions
 
 Two other projects have published Lean statements of P versus NP: Google
 DeepMind's `formal-conjectures` and the public site Left to Solve.
+
+A bridge theorem says that such a statement and the `PNeNP` of this
+repository are equivalent. The bridges here are proved for local copies of
+the other projects' definitions; the table gives the caveat.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
@@ -357,8 +624,10 @@ One further contribution is a *review report*
 a Lean disproof, compiled with the upstream toolchain and kept in
 `research/upstream/`, of step `R7.H3` of another contributor's reduction. The step
 asserted that a table-lookup function has no polynomial-size circuits; it has
-circuits of linear size. The report had not been confirmed by upstream
-contributors when this guide was written. Details are in
+circuits of linear size. The progress report records it as not yet confirmed
+by upstream contributors. A proof of one further item of the site's
+catalogue, `mse-122690`, was prepared and not submitted, because upstream has
+that statement under review. Details are in
 [`research/upstream/README.md`](../research/upstream/README.md).
 
 ## Where to start reading
@@ -414,8 +683,137 @@ For a reader who wants to understand one thing properly, in this order:
    or single-tape machines, so the two forms of "P = NP" and of "P ≠ NP" are
    equivalent.
 
+5. **One NP-completeness theorem, through its header comment.** The more
+   recent files begin with a long comment in plain prose: what is proved, the
+   conventions a reader must know, and what is not proved.
+   [`ExactThreeSat.lean`](../formalization/PvsNpCertificates/ExactThreeSat.lean)
+   (about 790 lines) is a short one. Its language and its main theorem are
+
+   ```lean
+   def ExactThreeSat : Language Bool :=
+     {w | (∀ c ∈ CnfS.decodeCnf w, c.length = 3) ∧ CnfS.Satisfiable (CnfS.decodeCnf w)}
+
+   theorem exactThreeSat_npComplete : NPComplete ExactThreeSat
+   ```
+
+   In words: the language is the set of bitstrings `w` such that, in the
+   formula that `w` decodes to, every clause has exactly three literals and
+   some assignment satisfies the formula; and this language is NP-complete.
+   The decoder `CnfS.decodeCnf` is part of the statement: it fixes how a
+   bitstring is read as a formula, and the header says what it does with
+   badly written strings.
+
 After that, [the progress report](PROGRESS.md) lists every result with its
 exact statement.
+
+### Running the checks yourself
+
+The project fixes one version of Lean and of Mathlib. From the top directory
+of the repository:
+
+```bash
+./formalization/bootstrap.sh
+./formalization/lakew build
+./formalization/lakew env lean PvsNpCertificates/Statement.lean
+python3 scripts/verify_lean_certificates.py
+```
+
+- The first command is needed once. It installs the fixed versions and can
+  need several gigabytes of storage. It has not been tried on a fresh copy
+  of the repository.
+- The second compiles all files. A file with a wrong proof fails here.
+- The third recompiles one file and prints its axiom lines. For this file
+  there is one:
+  `'PvsNpCertificates.pNeNP_iff_not_pEqNP' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- The fourth is the replay tool. A successful full run ends with a line of
+  the form
+  `PASS: … declarations rebuilt and audited with pinned dependencies`.
+  With `--no-build` it reuses an existing build; with `--only` and a file
+  name it runs Lean for that file alone.
+
+[The verification guide](LEAN_VERIFICATION.md) has the details.
+
+## What is not established
+
+**About the question.**
+
+- Neither `PEqNP` nor `PNeNP` is proved, and nothing here makes either more
+  likely.
+- No language in NP is shown to lie outside P, and no NP-complete problem is
+  shown to lie in P.
+- The theorems "if P = NP then NP = coNP", "if P = NP then every level of
+  the hierarchy is contained in P" and "P = NP exactly when this problem is
+  in P" are implications and equivalences between open statements. The two
+  "or" theorems of group 5 hold whichever way the question is resolved.
+
+**About lower bounds and separations.**
+
+- No circuit lower bound for any language in NP, and none for any explicit
+  function. The one lower bound for an explicit function is Khrapchenko's,
+  for formulas, and its method cannot give more than a quadratic bound.
+- No general time-hierarchy theorem, only the single separation P ≠ EXP.
+- No collapse and no separation in the polynomial hierarchy; no proof that
+  the hierarchy lies in PSPACE; no complete problems for its levels above
+  the first.
+- No oracle machines. So the definition of the hierarchy by oracle machines
+  is not formalized, and neither are the known obstacles to settling P
+  versus NP that [the research direction](RESEARCH_DIRECTION.md) describes.
+- That PSPACE as defined here equals polynomial space on single-tape
+  machines.
+
+**About encodings and variants.**
+
+- Binary notation is formalized only for the numbers of Subset Sum and
+  Partition and for the variable indices of SAT and 3-SAT, in one format
+  each. Other binary formats, and translations between formats, are not.
+  Circuit satisfiability and the graph and set problems are in unary only.
+- For SAT with binary indices: hardness when the variables are numbered
+  consecutively; a translation that writes the index `x` as the binary
+  numeral of `x`; a strict format; the exactly-three variant.
+- Strict formats for circuit satisfiability, for the satisfiability
+  languages, for Hitting Set and for Set Cover.
+- 3-SAT with three pairwise different literals, or with three different
+  variables, in every clause.
+- The textbook translation from Subset Sum to Partition as an explicit map.
+  That each of the two reduces to the other is proved, but only as a
+  consequence of NP-completeness. Also not formalized: that the two problems
+  are easy when the numbers are in unary.
+- Set Cover with the universe given as the union of the sets, and hardness
+  of Set Cover for instances whose sets lie inside the universe.
+
+**About the checking.**
+
+- No person has read the proofs, and the audits are reviews by AI agents.
+- `ReductionSanity`, `CircuitsComplete` and the Python computation have had
+  no independent review.
+- The bridge theorems are about local copies of the other projects'
+  definitions.
+- The setup script has not been tried on a fresh copy of the repository.
+
+### Open obligations
+
+No research route has been selected: the maintainer has not chosen a line of
+attack on the question, and [the research direction](RESEARCH_DIRECTION.md)
+lists candidates, not a plan. The obligations below are gaps in the formal
+record. Closing them would make the record more complete. It would not be
+progress on P versus NP.
+
+- An independent review of `ReductionSanity`, `CircuitsComplete` and the
+  Python computation.
+- The general time-hierarchy theorem.
+- For the satisfiability languages: a strict format; a translation from the
+  unary to the binary format that writes the index `x` as the numeral of
+  `x`; 3-SAT without repeated literals in a clause.
+- An explicit translation from Subset Sum to Partition. It needs a machine
+  that adds binary numbers, which the repository does not have.
+- Other binary formats for Subset Sum and Partition, and binary encodings of
+  circuits and of the graph and set problems.
+- The definition of the polynomial hierarchy by oracle machines, and its
+  equivalence with the definition used here.
+- Upstream: the review report on step `R7.H3` awaits confirmation, and the
+  prepared proof of `mse-122690` is held back while upstream reviews that
+  statement.
+- A trial of the setup script on a fresh copy of the repository.
 
 ## What this is good for, honestly
 
@@ -441,7 +839,10 @@ Limits:
   not by complexity theorists.
 - **The proofs are not idiomatic.** They have not been reviewed for style,
   generality or maintainability.
-- **Encodings are sometimes non-standard.** Most NP-completeness results use decoders that accept every bitstring (strict formats, in which only canonical codes are members, are treated for the five graph problems, for Subset Sum and for Partition) and unary indices and numbers (binary numbers are treated for Subset Sum and for Partition, and binary variable indices for CNF-SAT and 3-SAT in `CnfSatBin`). Binary variants of the other problems are not formalized.
+- **Encodings are sometimes non-standard.** Most NP-completeness results use
+  formats in which every bitstring is an instance, and unary indices and
+  numbers. Strict formats and binary notation are treated only for the
+  problems listed in group 4 of the map.
 - **Nothing has been accepted into any library.** The only outside acceptance
   is the four Left to Solve steps, merged after that project's automatic
   check.
