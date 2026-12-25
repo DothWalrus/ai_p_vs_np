@@ -1431,6 +1431,105 @@ variant with binary indices (`CnfSatBin.lean` treats "at most three").
 
 This says nothing about whether 3-SAT is in P.
 
+### Hardness under the hypothesis P = NP (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical; a
+standard textbook exercise. The main statements were first compiled in a
+scratch file by the audit of `ReductionSanity.lean`
+([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md),
+Appendix A); the file itself has had no audit.
+
+[`HardnessUnderPEqNP.lean`](../formalization/PvsNpCertificates/HardnessUnderPEqNP.lean)
+(about 570 lines, of which about 180 are the header comment; 40 theorems)
+proves the converse of the two non-hardness facts of `ReductionSanity.lean`:
+a language in P reduces to every language other than the empty and the full
+one, so if P = NP every other language is NP-hard. It defines no language,
+no class and no notion of reduction, and it involves no encoding. In the
+statements `0` is the empty language and `⊤` the language of all bitstrings;
+`B ≠ 0` says that `B` has a member and `B ≠ ⊤` that some bitstring is not in
+`B` (`HPNP.ne_empty_iff`, `HPNP.ne_univ_iff`).
+
+**Nothing in this section decides P versus NP, and no language is proved
+NP-hard.** Neither `PEqNP` nor `PNeNP` is proved. The theorems are of four
+kinds, and the kind matters for how each may be quoted.
+
+- No mention of P versus NP. `polyTimeReducible_of_inP`: if `A` is in P and
+  `B ≠ 0`, `B ≠ ⊤`, then `A` reduces to `B`. Here `B` is arbitrary; it need
+  not be in NP or decidable. With `red_empty` and `red_univ` this gives the
+  exact statement `polyTimeReducible_iff_of_inP`: a language `A` of P
+  reduces to `B` exactly when `B = 0 → A = 0` and `B = ⊤ → A = ⊤`. In
+  particular any two languages of P that are neither empty nor full reduce
+  to each other.
+- With the hypothesis `PEqNP`. `npHard_iff_nontrivial_of_pEqNP`:
+  `NPHard B ↔ B ≠ 0 ∧ B ≠ ⊤` for every language `B`;
+  `npComplete_iff_of_pEqNP`: `NPComplete B ↔ InP B ∧ B ≠ 0 ∧ B ≠ ⊤` (with
+  `InNP` in place of `InP`: `npComplete_iff_inNP_of_pEqNP`). This is the
+  textbook remark "if P = NP then every language in P except the two trivial
+  ones is NP-complete". These theorems say nothing if P ≠ NP. In the first
+  of them only the direction from right to left uses the hypothesis; the
+  other direction is `npHard_ne_empty` and `npHard_ne_univ`, which restate
+  `ReductionSanity.lean`.
+- Equivalent forms of the question. For a language `B` of P with `B ≠ 0` and
+  `B ≠ ⊤`: `pEqNP_iff_npHard_of_inP : PEqNP ↔ NPHard B` and
+  `pEqNP_iff_npComplete_of_inP`. For the first-bit language of
+  `FirstBit.lean`: `pEqNP_iff_npHard_firstBitLanguage`. Without a particular
+  language: `pEqNP_iff_forall_nontrivial_npHard` (P = NP exactly when every
+  language other than the two trivial ones is NP-hard),
+  `pEqNP_iff_exists_inP_npHard` (exactly when some language of P is
+  NP-hard), `pNeNP_iff_exists_nontrivial_inP_not_npHard` (P ≠ NP exactly
+  when some language of P other than the two trivial ones is not NP-hard)
+  and `pNeNP_iff_forall_inP_not_npHard` (exactly when no language of P is
+  NP-hard).
+- Implications with conclusion `PEqNP` or `PNeNP`: `pEqNP_of_npHard_inP` (an
+  NP-hard language in P gives P = NP) and `pNeNP_of_nontrivial_not_npHard`
+  (a language other than the two trivial ones that is not NP-hard gives
+  P ≠ NP). By `pEqNP_iff_exists_inP_npHard` and
+  `pNeNP_iff_exists_nontrivial_not_npHard`, some language meets the
+  hypotheses of the first exactly when P = NP, and those of the second
+  exactly when P ≠ NP.
+
+So for a language of P other than the two trivial ones, "is NP-hard" is the
+statement P = NP in another form. A proof that such a language is NP-hard
+would be a proof of P = NP, and a proof that it is not would be a proof of
+P ≠ NP; the equivalence restates the question and is not evidence about it.
+By `pNeNP_of_nontrivial_not_npHard`, the two facts of `ReductionSanity.lean`
+are the only statements of the form "`B` is not NP-hard" that can be proved
+without proving P ≠ NP.
+
+The mirror images for coNP are proved as well:
+`coNPHard_iff_nontrivial_of_pEqNP`, `coNPComplete_iff_of_pEqNP`,
+`pEqNP_iff_coNPHard_of_inP`, `pEqNP_iff_coNPHard_firstBitLanguage`,
+`pEqNP_of_coNPHard_inP`, `pNeNP_of_nontrivial_not_coNPHard` and
+`pNeNP_iff_exists_nontrivial_inP_not_coNPHard`. Under `PEqNP`, NP-hardness
+and coNP-hardness are the same property (`npHard_iff_coNPHard_of_pEqNP`).
+
+The reduction is the classical one: decide whether `x ∈ A`, then write a
+fixed member `y` of `B` or a fixed non-member `n`. The map is
+`HPNP.pickRed dec y n`, where `dec` is a polynomial-time decider of `A`. Its
+only values are the two words: it sends every member of `A` to `y` and every
+non-member to `n` (`HPNP.pickRed_of_mem`, `HPNP.pickRed_of_notMem`;
+`HPNP.two_valued_reduction` states that such a polynomial-time map exists
+for a language of P and any two words). In `polyTimeReducible_of_inP` the
+two words are not explicit: they are obtained from `B ≠ 0` and `B ≠ ⊤` by
+classical reasoning, and `B` may be undecidable, so the theorem states that
+a reduction exists and gives no procedure for finding one;
+`polyTimeReducible_of_inP_of_mem_of_notMem` is the form in which `y` and `n`
+are given. No new Turing machine was written: the decider's machine is
+composed with the generic transducer machine of `Universal.lean`, run with a
+one-state transition table (`HPNP.pickδ`) on the decider's one-symbol
+answer. Writing the word with a transducer was chosen for the convenience of
+the proof. No explicit time bound is stated.
+
+Many-one reductions are essential to the two exceptions: a reduction must
+turn the question `x ∈ A` into one question `r x ∈ B`, which is why only the
+empty language reduces to the empty language and only the full language to
+the full one (`polyTimeReducible_empty_iff`, `polyTimeReducible_univ_iff`).
+Turing reductions and logarithmic-space reductions are not formalized.
+
+Not proved: `PEqNP`; `PNeNP`; NP-hardness of any language; which languages
+outside P are NP-hard if P ≠ NP (Ladner's theorem is not formalized).
+Nothing here bears on whether `PEqNP` or `PNeNP` holds.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**

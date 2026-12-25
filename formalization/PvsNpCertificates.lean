@@ -47,3 +47,4 @@ public import PvsNpCertificates.CnfSatBin
 public import PvsNpCertificates.PolyHierarchy
 public import PvsNpCertificates.Partition
 public import PvsNpCertificates.ExactThreeSat
+public import PvsNpCertificates.HardnessUnderPEqNP
