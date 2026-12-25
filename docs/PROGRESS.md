@@ -576,8 +576,9 @@ This says nothing about whether 3-Colourability is in P.
 
 ### Dominating Set is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Garey and Johnson 1979).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-dominating-set-independent-audit.md)),
+no defect in the theorems. Classical (Garey and Johnson 1979).
 
 [`DominatingSet.lean`](../formalization/PvsNpCertificates/DominatingSet.lean)
 (about 1500 lines) defines `DSet.HasDom n E k` (some set of at most `k`
@@ -594,17 +595,20 @@ triangle vertices of its literals, and budget `|w|` (`DSet.graph_correct`,
 not closed, the output contains edges that start at a number that is not a
 vertex; they have no effect under the semantics. Membership in NP is a
 verifier assembled from existing machines, using one repetition round of
-`Clique.lean` to group neighbours per vertex (`DSet.gD_spec`,
-`DSet.dv_correct`). No new Turing machine was written.
+`Clique.lean` to group neighbours per vertex (`DSet.gD_spec`; `DSet.dv_correct`
+takes the specification of `gD` as a hypothesis, which `inNP_dominatingSet`
+supplies with `DSet.gD_decode`, so the final theorem is unconditional). No new Turing machine was written.
 
 The theorems `vertexCover_reducible_dominatingSet`,
 `dominatingSet_reducible_vertexCover` and `threeSat_reducible_dominatingSet`
 are corollaries of NP-hardness and membership in NP through the generic
 chain; they are not gadget reductions.
 
-Conventions to know: all numbers in unary; total decoder (a string ending
+Conventions to know: all numbers in unary; total decoder: a string ending
 inside the edge list decodes to `n = k = 0` and is a member, the empty string
-included); loops and edges with an endpoint outside `0..n-1` have no effect
+included; a string ending inside or right after the run for `n` has `k = 0`
+and is a member only when `n = 0`; whatever follows the `false` that ends the
+run for `k` is ignored; loops and edges with an endpoint outside `0..n-1` have no effect
 (`DSet.isDom_loop`, `DSet.isDom_filter`); every instance with `n ≤ k` is a
 yes-instance. The pinned Mathlib has no notion of dominating set; the bridge
 `DSet.isDom_iff_simpleGraph` is to adjacency in `SimpleGraph.fromRel` only.
