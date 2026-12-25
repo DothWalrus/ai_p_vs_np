@@ -83,6 +83,11 @@ and `Quot.sound`:
   `PartitionStrict`, `partitionStrict_npComplete`, `inP_partitionCanon`,
   `partition_reducible_partitionStrict`, `Part.normF_eq_encodeP`,
   `Part.mem_partitionStrict`.
+- [`ExactThreeSat.lean`](../formalization/PvsNpCertificates/ExactThreeSat.lean):
+  `ExactThreeSat`, `exactThreeSat_npComplete`,
+  `threeSat_reducible_exactThreeSat`, `inNP_exactThreeSat`,
+  `pEqNP_iff_inP_exactThreeSat`, `E3S.pad3_spec`, `E3S.e3Red_spec`,
+  `E3S.e3Red_encodeCnf`, `E3S.encodeCnf_mem_exactThreeSat`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.

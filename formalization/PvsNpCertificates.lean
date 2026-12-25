@@ -46,3 +46,4 @@ public import PvsNpCertificates.SubsetSumStrict
 public import PvsNpCertificates.CnfSatBin
 public import PvsNpCertificates.PolyHierarchy
 public import PvsNpCertificates.Partition
+public import PvsNpCertificates.ExactThreeSat

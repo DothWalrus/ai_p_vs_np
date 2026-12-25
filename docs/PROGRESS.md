@@ -1297,6 +1297,111 @@ that Partition with unary numbers is in P.
 
 This says nothing about whether Partition is in P.
 
+### 3-SAT with exactly three literals per clause is NP-complete (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical: padding
+short clauses is a standard exercise (3-SAT with at most three literals per
+clause is in Karp 1972; exactly three literals per clause is the convention
+of Garey and Johnson 1979, whose clauses are sets of literals, a stricter
+variant than the one proved here).
+
+[`ExactThreeSat.lean`](../formalization/PvsNpCertificates/ExactThreeSat.lean)
+(about 790 lines) defines the language
+
+```lean
+def ExactThreeSat : Language Bool :=
+  {w | (∀ c ∈ CnfS.decodeCnf w, c.length = 3) ∧ CnfS.Satisfiable (CnfS.decodeCnf w)}
+```
+
+and proves `exactThreeSat_npComplete`, `threeSat_reducible_exactThreeSat`,
+`inNP_exactThreeSat` and `pEqNP_iff_inP_exactThreeSat`.
+
+Formulas, their semantics, the code and the decoder are those of
+`CnfSat.lean`, unchanged: variable indices are absolute and written in unary,
+and the decoder is total, so every bitstring decodes to a formula and has the
+membership of that formula. Soundness of the encoding
+(`E3S.encodeCnf_mem_exactThreeSat`): for every formula `f`,
+`encodeCnf f ∈ ExactThreeSat ↔ (∀ c ∈ f, c.length = 3) ∧ Satisfiable f`.
+
+The main caveat: a clause is a list of literals and its width is the length
+of that list, so repeated literals are allowed and are counted. The clause
+`x₀ ∨ x₀ ∨ x₀` has exactly three literals
+(`E3S.repeated_mem_exactThreeSat`), and a variable may occur in both signs.
+The reduction relies on this: its output contains the clause `¬z ∨ ¬z ∨ ¬z`
+and clauses such as `l ∨ z ∨ z`. The variants in which the three literals of
+a clause must be pairwise different (clauses as sets, as in Garey and
+Johnson), or must have three different variables, are not formalized and do
+not follow from this file; the textbook reduction to them uses fresh
+variables for every short clause and writes a literal several times, which
+the transducer of this file does not do.
+
+Other conventions to know: the empty string decodes to the empty formula and
+is a member (`E3S.nil_mem_exactThreeSat`). A literal cut short by the end of
+the string and the literals of a final clause that is never closed are
+dropped by the decoder, so the width condition does not apply to them; for
+instance the string `encLit (true, 0)`, a single literal whose clause is
+never closed, decodes to the empty formula and is a member
+(`E3S.unterminated_mem_exactThreeSat`). A closed clause with 0, 1, 2 or more
+than 3 literals makes a string a non-member even when the decoded formula is
+satisfiable (examples with two and with four literals:
+`E3S.short_notMem_exactThreeSat`, `E3S.wide_notMem_exactThreeSat`).
+`ExactThreeSat` is contained in `ThreeSat` (`exactThreeSat_subset_threeSat`)
+and differs from it (`exactThreeSat_ne_threeSat`).
+
+Hardness is a reduction from `ThreeSat`. On formulas it is the map `E3S.pad3`
+(no machine): with `z` the variable `0`, it renames every variable `x` to
+`x + 1`, appends `3 - m` copies of the positive literal `z` to every clause
+with `m < 3` literals (the empty clause becomes `z ∨ z ∨ z`; clauses with
+three or more literals are only renamed), and puts the clause `¬z ∨ ¬z ∨ ¬z`
+in front. `E3S.pad3_spec` states that `pad3 f` has exactly three literals in
+every clause and is satisfiable if and only if `f` has at most three literals
+in every clause and is satisfiable; its two halves are `E3S.pad3_width` and
+`E3S.sat_pad3`, and the second (satisfiability is preserved) carries no
+hypothesis on the widths. The machine `E3S.e3Red` is one finite-state
+transducer (thirteen states) run by the existing generic transducer machine
+(`Universal.transducerComputable`); no new Turing machine was written. It
+writes the code of `¬z ∨ ¬z ∨ ¬z` with its first step (or as its whole output
+on the empty input), copies every literal with one more mark in its index,
+and at the end of a clause in which it has counted `m` literals (the count is
+capped at three) writes `3 - m` codes of the literal `z` before the
+terminator. For every bitstring `w`,
+`decodeCnf (e3Red w) = pad3 (decodeCnf w)` (`E3S.e3Red_spec`), which gives
+`w ∈ ThreeSat ↔ e3Red w ∈ ExactThreeSat` (`E3S.e3Red_mem`).
+
+What the reduction's output looks like: it always begins with the ten-bit
+code of `¬z ∨ ¬z ∨ ¬z` (`E3S.e3Red_eq`). On a canonical code it is a
+canonical code: `e3Red (encodeCnf f) = encodeCnf (pad3 f)`
+(`E3S.e3Red_encodeCnf`). On other inputs only the decoded form is proved and
+the output need not be a canonical code: a literal cut short or a last clause
+that is never closed is copied (renamed as far as it goes) without padding
+and without a terminator, and the decoder drops it on both sides; this is why
+the clause `¬z ∨ ¬z ∨ ¬z` is written first and not last. For example
+`e3Red (encLit (true, 2))` is the code of `¬z ∨ ¬z ∨ ¬z` followed by
+`encLit (true, 3)` (`E3S.e3Red_examples`), which is not the code of any
+formula (`E3S.e3Red_not_canonical`). An input with a closed clause of more
+than three literals is not in `ThreeSat`; its output has such a clause too
+and is not in `ExactThreeSat`. An input that already has exactly three
+literals in every clause is not left as it is: its variables are still
+renamed and the clause `¬z ∨ ¬z ∨ ¬z` is still added.
+
+Membership in NP: `ExactThreeSat = ExactWidth3 ⊓ CnfSat` holds by definition
+(`exactThreeSat_eq`), where `ExactWidth3` is the set of bitstrings whose
+decoded formula has exactly three literals in every clause; `ExactWidth3` is
+in P by a finite automaton (`inP_exactWidth3`), and `inNP_inf` with
+`inNP_cnfSat` gives `inNP_exactThreeSat`. NP-hardness is `npHard_threeSat`
+composed with the reduction (`npHard_exactThreeSat`).
+
+Conventions chosen for the convenience of the proof: repeated literals are
+allowed (this is what makes the reduction a single finite-state
+transduction); the padding variable is variable `0` and all variables of the
+input are renamed, so that no unused index has to be computed; the clause
+`¬z ∨ ¬z ∨ ¬z` comes first; the unary indices and the total decoder of
+`CnfSat.lean` are kept. Not proved: the variants with pairwise different
+literals or with three different variables per clause, and the exact-width
+variant with binary indices (`CnfSatBin.lean` treats "at most three").
+
+This says nothing about whether 3-SAT is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**
