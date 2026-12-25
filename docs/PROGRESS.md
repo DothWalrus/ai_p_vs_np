@@ -425,8 +425,8 @@ more than three literals, which makes every formula with a wide or an empty
 clause a no-instance (`ISet.graph_correct`). The map is computed, for every
 bitstring `w`, by a transducer and the counter machine of `CnfSat.lean`
 (`ISet.isRed_mem`). Membership in NP combines existing
-machines; no new Turing machine was written. Clique is not formalized as a language. Vertex Cover is, in
-`VertexCover.lean` (next section); the complement lemma
+machines; no new Turing machine was written. Vertex Cover and Clique are formalized in `VertexCover.lean` and
+`Clique.lean` (next sections); the complement lemma
 `ISet.hasIndepSet_iff_vertexCover` is the set-level fact used there.
 
 This says nothing about whether Independent Set is in P.
@@ -471,11 +471,48 @@ For loop-free edge lists the semantics agrees with Mathlib's
 `SimpleGraph.IsVertexCover` on the graph restricted to in-range endpoints
 (`VCov.isCover_iff_simpleGraph`).
 
-Clique is not formalized as a language: the complement edge list needs a new
-machine. Only the set-level lemma `VCov.isIndep_iff_isClique_compl` is
-proved.
+Clique is treated in `Clique.lean` (next section). The docstrings of
+`IndependentSet.lean` and `VertexCover.lean` predate it and still say Clique
+is not formalized.
 
 This says nothing about whether Vertex Cover is in P.
+
+### Clique is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972).
+
+[`Clique.lean`](../formalization/PvsNpCertificates/Clique.lean) (about 2100
+lines) defines `Clq.HasClique n E k` (some set of at least `k` vertices among
+`0..n-1` in which every two distinct vertices are joined by a listed edge, in
+either orientation) and the language `Clique`, using the same code and total
+decoder as Independent Set, and proves `clique_npComplete`,
+`independentSet_reducible_clique`, `clique_reducible_independentSet` and
+`pEqNP_iff_inP_clique`.
+
+Both reductions use one map, `(E, n, k) ↦ (cgE dir n E, n + 1, k + 1)`: old
+vertex `v` becomes `v + 1`, a new vertex `0` is added, and `cgE` is an
+explicit complement edge list (`Clq.hasIndepSet_iff_hasClique_cg`,
+`Clq.hasClique_iff_hasIndepSet_cg`). This is not the textbook complement on
+the same vertex set: the extra vertex and `k + 1` are there because, with
+loops allowed in the code, the plain complement is wrong for `k ≤ 1`. The
+textbook statement on a common vertex set is proved for sets only
+(`Clq.isClq_iff_isIndep_of_compl`).
+
+The map is computed, for every bitstring, by a pipeline of transducers, the
+repetition function of `CircuitSat.lean` and the counter machine of
+`CnfSat.lean`, and its output is exactly the canonical code
+(`Clq.cgRed_spec`, `Clq.cgRed_computable`). No new Turing machine was
+written.
+
+Conventions to know: all numbers in unary and the total decoder of
+Independent Set (a string ending inside the edge list decodes to `n = k = 0`
+and is a member, the empty string included); "at least `k`", proved
+equivalent to "exactly `k`"; loops, orientation, repeated edges and edges
+with an endpoint outside `0..n-1` are irrelevant for cliques. The semantics
+agrees with Mathlib's `SimpleGraph.IsClique` (`Clq.isClq_iff_simpleGraph`).
+
+This says nothing about whether Clique is in P.
 
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
