@@ -1,5 +1,11 @@
 # Synthesis: four graph problems shown NP-complete (Independent Set, Vertex Cover, Clique, 3-Colourability)
 
+> Update 2026-12-24: hardness for a strict format, and the absence of loops at
+> vertices in the outputs of `TCol.tcRed`, were formalized afterwards in
+> `StrictGraphs.lean`; see the
+> [audit](2026-12-24-strict-graphs-independent-audit.md). The items on these
+> two points under "What is not established" are superseded.
+
 Date: 2026-12-24. This report continues
 [the day-two synthesis](2026-12-24-day-two-synthesis.md). It collects what four
 Lean files and their four independent audits establish, and records a

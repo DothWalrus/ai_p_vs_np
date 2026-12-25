@@ -551,7 +551,9 @@ last clause of `w` is not closed, the gadget edges of its literals, all of
 which start at a number that is not a vertex and therefore impose nothing
 (`TCol.tcRed_spec`, `TCol.tcRed_mem`). So for such ill-formed inputs the
 hardness proof relies on the convention that out-of-range edges are permitted
-in a code; a reduction into codes with all edges in range is not formalized.
+in a code; A reduction into canonical codes with all edges in range and no loop
+is formalized separately (`threeColorableStrict_npComplete` in
+`StrictGraphs.lean`, section below).
 Membership in NP is a verifier assembled from existing
 machines (`TCol.np_correct`). No new Turing machine was written.
 
@@ -725,8 +727,9 @@ This says nothing about whether Set Cover is in P.
 
 ### Strict-format graph problems are NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.**
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-strict-graphs-independent-audit.md)),
+no defect in the theorems.
 
 The five graph results above are about a lenient code in which every
 bitstring decodes to an instance and edges outside the vertex range and loops
@@ -747,16 +750,23 @@ and proves `inP_strictCode : InP StrictCode` and that all five strict
 languages are NP-complete (`independentSetStrict_npComplete` and four
 analogues). A string is in a strict language exactly when it is a canonical
 code of a well-formed instance that has the property
-(`SGr.mem_independentSetStrict` and analogues), and on well-formed instances
-the bridges to Mathlib's notions hold without side conditions.
+(`SGr.mem_independentSetStrict` and analogues), and for
+a well-formed instance `SGr.wf_isIndep_iff`, `SGr.wf_isCover_iff` and
+`SGr.wf_colorable3_iff` identify the independent sets, the vertex covers
+(sets of vertices below `n`) and 3-colourability with Mathlib's
+`IsIndepSet`, `IsVertexCover` and `Colorable 3` for the simple graph of the
+listed pairs, with no loop-free hypothesis and no restriction to in-range
+pairs. For cliques the earlier bridge already had no hypothesis; Mathlib has
+no notion of dominating set.
 
 Hardness uses reductions all of whose values are strict codes: the complement
 map of `Clique.lean` for Clique and Independent Set; the map of
 `VertexCover.lean` after it for Vertex Cover (with the string identity
 `SGr.vcRed_encodeIS_eq`, previously unproved); and, for 3-Colourability and
 Dominating Set, the earlier reductions followed by a double complement
-`SGr.simpRed`, which removes out-of-range edges and adds two isolated
-vertices. `SGr.simpRed` does not preserve the semantics of instances with a
+`SGr.simpRed`, which, for an instance with no loop on a vertex, removes
+out-of-range and repeated edges, raises every vertex by two and adds two
+isolated vertices (budget `k + 2` for Dominating Set). `SGr.simpRed` does not preserve the semantics of instances with a
 loop on a vertex; it is used only where none occurs (`SGr.tcRed_noLoop`,
 `SGr.dsRed_noLoop`). No new Turing machine was written.
 
