@@ -56,7 +56,9 @@ Sources: [`Universal.lean`](../../formalization/PvsNpCertificates/Universal.lean
   gap found and closed (completeness of the circuit model). `Universal.lean`:
   audited afterwards ([report](2026-12-24-np-complete-independent-audit.md)),
   no defect affecting the theorems. `CircuitsComplete.lean`: ported from that
-  audit, not separately reviewed.
+  audit, not separately reviewed (update 2026-12-25: the source is Appendix A
+  of the first of these two reports; the file was reviewed in
+  [a later report](2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
 
 ## How the NP-completeness proof goes
 

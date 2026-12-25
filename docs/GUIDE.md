@@ -29,8 +29,8 @@ Three things are unusual about it:
 - Separate AI agents, working without the authors' conclusions, then audited
   the *statements*: do the definitions and theorems say what the accompanying
   prose says they say? Their reports are in
-  [`research/reports/`](../research/reports/). Two small files were not
-  audited; the progress report names them.
+  [`research/reports/`](../research/reports/). Each of the 47 files is in
+  the scope of at least one report.
 
 The proofs are long and are not written to be read. The statements are short,
 and this guide is about them.
@@ -146,9 +146,11 @@ The same reports say what was left out:
 - The scratch files were not kept.
 
 Several of the earlier audits are narrower: the progress report describes
-them as audits of "statement-versus-prose agreement". Two files,
-`ReductionSanity` and `CircuitsComplete`, and the Python computation have had
-no independent review.
+them as audits of "statement-versus-prose agreement". Two small files,
+`ReductionSanity` and `CircuitsComplete`, were copied from the appendices of
+audit reports and were audited only later
+([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
+The Python computation has had no independent review.
 
 The audits found errors in the prose several times, and the documents were
 corrected. In the five most recent files they found no defect in a Lean
@@ -368,7 +370,7 @@ problems follow in group 3.
 | `SingleTapeToStack`, `StackToSingleTape` | Each machine model simulates the other with polynomial overhead. | `tm2_of_singleTape`, `singleTape_of_tm2` | Proofs rest on the kernel alone. |
 | `Equivalence` | The multi-stack and single-tape classes, and the two forms of each statement, coincide. | `pEqNP_iff_singleTapePEqNP` | Both sides share the encodings and the certificate convention; an error there would be mirrored on both sides. |
 | `Composition` | Running one polynomial-time machine after another is polynomial-time; if `B` is NP-complete then P = NP exactly when `B` is in P. | `compComputableInPolyTime`, `pEqNP_iff_npComplete_inP` | Says nothing about whether any NP-complete language is in P. |
-| `ReductionSanity` | The empty and the full language are not NP-hard. | `not_npHard_empty` | Not independently reviewed. |
+| `ReductionSanity` | The empty and the full language are not NP-hard; if `B` is NP-hard and reduces to `C`, then `C` is NP-hard; some language is in neither P nor NP. | `not_npHard_empty`, `npHard_of_reducible` | Elementary. Nothing is assumed about P versus NP. |
 | `Closure` | P and NP are each closed under union and intersection; NP is closed under reductions; if P = NP then NP = coNP (coNP: languages whose complement is in NP). | `inNP_sup`, `inNP_of_reducible`, `inNP_iff_inCoNP_of_pEqNP` | Textbook material; the long simulation proofs rest on the kernel. |
 | `Universal` | An NP-complete language exists. | `exists_npComplete` | The language is an artificial "does this machine accept within this many steps" language, not a natural problem. |
 
@@ -582,7 +584,7 @@ weaker model than circuits, and is only quadratic.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
-| `Counting`, `Circuits`, `CircuitsComplete` | For every `n ≥ 1` some function of `n` bits has no circuit with `2^n / (4n)` or fewer gates (Shannon, 1949). | `exists_function_requiring_size` | A counting argument: it exhibits no such function and says nothing about NP. `CircuitsComplete` is not independently reviewed. |
+| `Counting`, `Circuits`, `CircuitsComplete` | For every `n ≥ 1` some function of `n` bits has no circuit with `2^n / (4n)` or fewer gates (Shannon, 1949). | `exists_function_requiring_size`, `exists_function_with_large_min_size` | A counting argument: it exhibits no such function and says nothing about NP. `CircuitsComplete` proves that every function has a circuit of some size, so the bound is not vacuous; no upper bound on that size is proved. |
 | `PPoly`, `PPolySanity` | Every language in P has polynomial-size circuits, so a language in NP without them would give P ≠ NP. | `inPPoly_of_inP`, `pNeNP_of_not_inPPoly` | No circuit lower bound for any language in NP is proved. |
 | `Khrapchenko`, `LowerBoundSanity` | Every De Morgan formula for the parity of `n` bits has at least `n²` leaves (Khrapchenko, 1971). | `parity_formula_size` | About formulas, not circuits; the method cannot exceed a quadratic bound. |
 
@@ -784,8 +786,7 @@ python3 scripts/verify_lean_certificates.py
 **About the checking.**
 
 - No person has read the proofs, and the audits are reviews by AI agents.
-- `ReductionSanity`, `CircuitsComplete` and the Python computation have had
-  no independent review.
+- The Python computation has had no independent review.
 - The bridge theorems are about local copies of the other projects'
   definitions.
 - The setup script has not been tried on a fresh copy of the repository.
@@ -798,8 +799,7 @@ lists candidates, not a plan. The obligations below are gaps in the formal
 record. Closing them would make the record more complete. It would not be
 progress on P versus NP.
 
-- An independent review of `ReductionSanity`, `CircuitsComplete` and the
-  Python computation.
+- An independent review of the Python computation.
 - The general time-hierarchy theorem.
 - For the satisfiability languages: a strict format; a translation from the
   unary to the binary format that writes the index `x` as the numeral of

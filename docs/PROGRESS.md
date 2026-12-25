@@ -51,8 +51,12 @@ day; see "Equivalence with single-tape machines" below.
 
 ### Sanity checks on the statement (Lean)
 
-Status: **kernel-checked.** Each file's axiom report lists only `propext`,
-`Classical.choice` and `Quot.sound`.
+Status: **kernel-checked; independently audited** (reports on
+[`ConstantMachine`, `Determinism`, `Complement`, `PSubsetNP`, `FirstBit`](../research/reports/2026-12-23-sanity-checks-independent-audit.md),
+on [`Composition`, `NotAllInP`, `FunctionUnique`](../research/reports/2026-12-23-composition-counting-independent-audit.md)
+and on [`ReductionSanity`](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
+Each file's axiom report lists only `propext`, `Classical.choice` and
+`Quot.sound`.
 
 - [`ConstantMachine.lean`](../formalization/PvsNpCertificates/ConstantMachine.lean):
   every constant Boolean function is polynomial-time computable (an explicit
@@ -106,8 +110,17 @@ Status: **kernel-checked.** Each file's axiom report lists only `propext`,
 - [`ReductionSanity.lean`](../formalization/PvsNpCertificates/ReductionSanity.lean):
   only the empty language reduces to the empty language and only the full
   language to the full language, so neither is NP-hard (as with textbook
-  many-one reductions); NP-hardness passes up along reductions; and
-  `exists_not_inP_not_inNP`. These come from the third audit.
+  many-one reductions). The two statements have no hypothesis: nothing is
+  assumed about P versus NP, and the proof uses only that NP contains a
+  language that is neither empty nor full (the first-bit language).
+  NP-hardness passes up along reductions (`npHard_of_reducible`: if `B` is
+  NP-hard and `B` reduces to `C`, then `C` is NP-hard; most later hardness
+  proofs use this lemma); and `exists_not_inP_not_inNP`, some language is in
+  neither P nor NP. These come from the third audit and were audited
+  afterwards ([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
+  The converse textbook remark, that if P = NP every language other than
+  these two is NP-hard, is not in the repository; that report checked it in
+  a scratch file.
 
 These are elementary facts about the definitions. They say nothing about any
 hard language.
@@ -1597,7 +1610,10 @@ The proofs themselves rest on the kernel check.
 
 ### Shannon's circuit lower bound (Lean)
 
-Status: **kernel-checked; classical prior art (Shannon 1949).**
+Status: **kernel-checked; classical prior art (Shannon 1949); independently
+audited** (reports on
+[`Counting` and `Circuits`](../research/reports/2026-12-24-closure-circuits-independent-audit.md)
+and on [`CircuitsComplete`](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
 
 [`Counting.lean`](../formalization/PvsNpCertificates/Counting.lean) proves
 there are exactly `2 ^ 2 ^ n` Boolean functions of `n` inputs
@@ -1609,8 +1625,9 @@ the argument:
 - `Circuit n s` is a straight-line program of exactly `s` gates, each an
   input, a constant, NOT of an earlier wire, or AND/OR of two earlier wires.
   Input and constant gates count towards the size; fan-out is unbounded; the
-  output is the last gate. "Size at most `s`" is proved equivalent to "size
-  exactly `s`" by padding.
+  output is the last gate, and the circuit with no gates outputs `false`
+  (so the constant `false` has minimum size 0). "Size at most `s`" is proved
+  equivalent to "size exactly `s`" by padding.
 - `card_circuit` counts circuits exactly;
   `shannon_lower_bound`: if `(n + 2 + s + 2s²)^s < 2^(2^n)` then some function
   of `n` inputs has no circuit of size at most `s`.
@@ -1618,10 +1635,12 @@ the argument:
   `n` inputs such that every circuit computing it has more than `2^n / (4n)`
   gates (natural-number division). The constant 4 is convenient, not optimal.
 - [`CircuitsComplete.lean`](../formalization/PvsNpCertificates/CircuitsComplete.lean)
-  proves `exists_computedBySize` (every Boolean function has a circuit, by a
-  disjunctive normal form with no useful size bound), so the bound is not
-  vacuous: `exists_function_with_large_min_size` gives a function whose
-  minimum circuit size exists and exceeds `2^n / (4n)`.
+  proves `exists_computedBySize`: every Boolean function of `n` inputs, for
+  every `n` (0 included), has a circuit of some size. The proof builds a
+  disjunctive normal form; the statement gives no bound on the size. So the
+  lower bound is not vacuous: for every `n ≥ 1`,
+  `exists_function_with_large_min_size` gives a function whose minimum
+  circuit size exists and exceeds `2^n / (4n)`.
 - Explicit instances: some 6-input function has no circuit with at most 8
   gates and some 10-input function none with at most 75. Since input gates
   are counted, a function depending on all `n` inputs trivially needs `2n − 1`
@@ -1759,9 +1778,10 @@ about growth rates.
   ([report](../research/reports/2026-12-23-composition-counting-independent-audit.md)).
   `SingleTape.lean`, `SingleTapeToStack.lean`, `StackToSingleTape.lean`,
   `Equivalence.lean`, `Counting.lean`, `Circuits.lean` and `Closure.lean` were
-  audited too. `ReductionSanity.lean`, `CircuitsComplete.lean` (both ported
-  from audits) and the Python formula-size check have had no independent
-  review.
+  audited too. `ReductionSanity.lean` and `CircuitsComplete.lean` (both
+  ported from audits) were audited afterwards
+  ([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
+  The Python formula-size check has had no independent review.
 - Most NP-completeness results use unary indices and total decoders. Strict
   formats are formalized only for the five graph problems, for Subset Sum
   and for Partition, and binary encodings only in `SubsetSum.lean` and

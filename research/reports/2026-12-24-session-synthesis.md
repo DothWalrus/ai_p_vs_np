@@ -43,7 +43,8 @@ Details, exact statements and limitations are in
 - **Independently audited (statements against prose, definitions against
   textbook notions, hole searches):** ten audit reports in this directory
   (eleven with the later `DiagonalUpper` audit) cover every source except `ReductionSanity`, `CircuitsComplete` (both
-  ported from audit appendices). `DiagonalUpper` was audited the following
+  ported from audit appendices; update 2026-12-25: both audited in
+  [a later report](2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)). `DiagonalUpper` was audited the following
   session ([report](2026-12-24-diagonal-upper-independent-audit.md)).
 - **Reviewed written judgement only:** that `SingleTape.lean`'s definitions
   are the textbook P and NP, that `Circuit` is an acceptable circuit model,

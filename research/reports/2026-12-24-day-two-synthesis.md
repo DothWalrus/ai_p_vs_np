@@ -131,7 +131,8 @@ covered by earlier reports.
 
 No audit report covers: `ReductionSanity.lean`, `CircuitsComplete.lean`, the
 Python formula-size check (all as before), and the four files in
-`research/upstream/`.
+`research/upstream/`. (Update 2026-12-25: the two Lean files were audited in
+[a later report](2026-12-25-reduction-sanity-circuits-complete-independent-audit.md).)
 
 ## Corrections and clarifications from the audits
 
