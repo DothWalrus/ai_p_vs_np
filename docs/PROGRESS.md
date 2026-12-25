@@ -119,8 +119,9 @@ Each file's axiom report lists only `propext`, `Classical.choice` and
   neither P nor NP. These come from the third audit and were audited
   afterwards ([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
   The converse textbook remark, that if P = NP every language other than
-  these two is NP-hard, is not in the repository; that report checked it in
-  a scratch file.
+  these two is NP-hard, was checked by that report in a scratch file and is
+  now proved in `HardnessUnderPEqNP.lean` (see "Hardness under the
+  hypothesis P = NP" below).
 
 These are elementary facts about the definitions. They say nothing about any
 hard language.
@@ -1433,11 +1434,12 @@ This says nothing about whether 3-SAT is in P.
 
 ### Hardness under the hypothesis P = NP (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical; a
-standard textbook exercise. The main statements were first compiled in a
-scratch file by the audit of `ReductionSanity.lean`
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-25-hardness-under-p-eq-np-independent-audit.md)).
+Classical; a standard textbook exercise. The main statements were first
+compiled in a scratch file by the audit of `ReductionSanity.lean`
 ([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md),
-Appendix A); the file itself has had no audit.
+Appendix A).
 
 [`HardnessUnderPEqNP.lean`](../formalization/PvsNpCertificates/HardnessUnderPEqNP.lean)
 (about 570 lines, of which about 180 are the header comment; 40 theorems)
@@ -1461,7 +1463,9 @@ kinds, and the kind matters for how each may be quoted.
   particular any two languages of P that are neither empty nor full reduce
   to each other.
 - With the hypothesis `PEqNP`. `npHard_iff_nontrivial_of_pEqNP`:
-  `NPHard B ↔ B ≠ 0 ∧ B ≠ ⊤` for every language `B`;
+  `NPHard B ↔ B ≠ 0 ∧ B ≠ ⊤` for every language `B` (`NPHard B` does not
+  ask that `B` be in NP, so if P = NP even undecidable languages are
+  NP-hard);
   `npComplete_iff_of_pEqNP`: `NPComplete B ↔ InP B ∧ B ≠ 0 ∧ B ≠ ⊤` (with
   `InNP` in place of `InP`: `npComplete_iff_inNP_of_pEqNP`). This is the
   textbook remark "if P = NP then every language in P except the two trivial
@@ -1479,9 +1483,14 @@ kinds, and the kind matters for how each may be quoted.
   NP-hard), `pNeNP_iff_exists_nontrivial_inP_not_npHard` (P ≠ NP exactly
   when some language of P other than the two trivial ones is not NP-hard)
   and `pNeNP_iff_forall_inP_not_npHard` (exactly when no language of P is
-  NP-hard).
+  NP-hard). These are one fact in several forms: each follows in a few
+  lines from `npHard_iff_nontrivial_of_pEqNP`, `pEqNP_of_npHard_inP` and
+  the first-bit language, and each form with `PNeNP` is the negation of a
+  form with `PEqNP`.
 - Implications with conclusion `PEqNP` or `PNeNP`: `pEqNP_of_npHard_inP` (an
-  NP-hard language in P gives P = NP) and `pNeNP_of_nontrivial_not_npHard`
+  NP-hard language in P gives P = NP; a language of P is in NP, so this is
+  `pEqNP_of_npComplete_inP` of `Composition.lean` again) and
+  `pNeNP_of_nontrivial_not_npHard`
   (a language other than the two trivial ones that is not NP-hard gives
   P ≠ NP). By `pEqNP_iff_exists_inP_npHard` and
   `pNeNP_iff_exists_nontrivial_not_npHard`, some language meets the
@@ -1502,6 +1511,10 @@ The mirror images for coNP are proved as well:
 `pEqNP_of_coNPHard_inP`, `pNeNP_of_nontrivial_not_coNPHard` and
 `pNeNP_iff_exists_nontrivial_inP_not_coNPHard`. Under `PEqNP`, NP-hardness
 and coNP-hardness are the same property (`npHard_iff_coNPHard_of_pEqNP`).
+This needs no reduction and only NP = coNP: under `PEqNP` the classes NP
+and coNP coincide (`npEqCoNP_of_pEqNP` in `CoNP.lean`), so the two
+definitions quantify over the same class, and the two characterisations for
+coNP that assume `PEqNP` say the same as those for NP.
 
 The reduction is the classical one: decide whether `x ∈ A`, then write a
 fixed member `y` of `B` or a fixed non-member `n`. The map is

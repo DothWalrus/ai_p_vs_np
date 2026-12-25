@@ -17,7 +17,7 @@ one.** No new theorem is claimed.
 
 It is a collection of proofs, in the proof language Lean 4, of *known,
 classical* results of complexity theory: facts found in textbooks, some of
-them more than fifty years old. There are 47 Lean files with about 52,000
+them more than fifty years old. There are 49 Lean files with about 57,000
 lines. The results about P and NP are all stated for one fixed, formal
 definition of those classes.
 
@@ -29,8 +29,8 @@ Three things are unusual about it:
 - Separate AI agents, working without the authors' conclusions, then audited
   the *statements*: do the definitions and theorems say what the accompanying
   prose says they say? Their reports are in
-  [`research/reports/`](../research/reports/). Each of the 47 files is in
-  the scope of at least one report.
+  [`research/reports/`](../research/reports/). Each of the 49 files except the
+  most recent, `HamCycle`, is in the scope of at least one report.
 
 The proofs are long and are not written to be read. The statements are short,
 and this guide is about them.
@@ -120,8 +120,8 @@ that statements are not vacuous.
 
 An audit is a review of one or a few files by an AI agent that had no part in
 writing them. What it covers is stated in its report, and the reports differ
-in scope. As an example, in each of the reports on the five most recent files
-the auditor
+in scope. As an example, in each of the reports on `SubsetSumStrict`,
+`CnfSatBin`, `PolyHierarchy`, `Partition` and `ExactThreeSat` the auditor
 
 - printed the exact statements and definitions from Lean and compared them,
   sentence by sentence, with the prose in the documents and in the file's
@@ -153,8 +153,9 @@ audit reports and were audited only later
 The Python computation has had no independent review.
 
 The audits found errors in the prose several times, and the documents were
-corrected. In the five most recent files they found no defect in a Lean
-statement. The audits are themselves the work of AI agents and have not been
+corrected. In the five files named above and in `HardnessUnderPEqNP` they
+found no defect in a Lean statement. The audits are themselves the work of
+AI agents and have not been
 checked by a person: a second reading, not a guarantee.
 
 ### What still rests on human judgement
@@ -557,6 +558,11 @@ decide nothing. No collapse is proved and no separation is proved; whether
 the levels are all different is open. Between P = NP and NP = coNP only the
 direction from the first to the second is proved; the converse is not known.
 
+The row for `HardnessUnderPEqNP` is about NP-hardness itself. A language in P
+reduces to every language that has a member and a non-member; this needs no
+hypothesis. So if P = NP every such language is NP-hard, and "NP-hard" then
+says no more than "neither empty nor full". This decides nothing either.
+
 The hierarchy is defined here by bounded quantifiers. The other textbook
 definition, by machines that may put questions to the level below at no cost
 (oracle machines), is not formalized. That the two definitions agree is a
@@ -564,7 +570,7 @@ theorem of the literature, not of this repository.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
-| `HardnessUnderPEqNP` | Every language in P reduces to every language that is neither empty nor full. So if P = NP, a language is NP-hard exactly when it is neither empty nor full; and, with no hypothesis, a language in P that is neither empty nor full is NP-hard exactly when P = NP. | `polyTimeReducible_of_inP`, `npHard_iff_nontrivial_of_pEqNP`, `pEqNP_iff_npHard_of_inP` | Implications from the hypothesis P = NP and equivalent forms of the question: nothing is decided, and no language is proved NP-hard. Many-one reductions only. Not independently reviewed. |
+| `HardnessUnderPEqNP` | Every language in P reduces to every language that is neither empty nor full. So if P = NP, a language is NP-hard exactly when it is neither empty nor full; and, with nothing assumed about P versus NP, a language in P that is neither empty nor full is NP-hard exactly when P = NP. | `polyTimeReducible_of_inP`, `npHard_iff_nontrivial_of_pEqNP`, `pEqNP_iff_npHard_of_inP` | Implications from the hypothesis P = NP and equivalent forms of the question: nothing is decided, and no language is proved NP-hard. "NP-hard" does not require membership in NP, so if P = NP even undecidable languages are NP-hard. Many-one reductions only. |
 | `HamCycle` | Directed Hamiltonian Cycle (a directed graph has a cycle through every vertex exactly once) is NP-complete, by a reduction from CNF-SAT and a verifier that checks a listed cycle. | `dirHamCycle_npComplete` | Directed graphs only, given as arc lists in the unary code and with the total decoder of Independent Set, with `k` ignored; the graph without vertices is a member; the reduction's graph replaces the junction and clause vertices of the textbook construction by short paths; the undirected problem, Hamiltonian path and the travelling salesman problem are not formalized. |
 | `CoNP` | coNP-hardness and coNP-completeness; unsatisfiability is coNP-complete; if P = NP then NP = coNP; NP = coNP exactly when unsatisfiability is in NP. | `pNeNP_of_not_npEqCoNP`, `npEqCoNP_iff_inNP_compl_cnfSat` | Between P = NP and NP = coNP only the implication from the first to the second is proved (the converse is open); nothing is decided. |
 | `PolyHierarchy` | The polynomial hierarchy, defined level by level with bounded quantifiers: level 1 is NP, every level `k` is closed under reductions and is the class given by `k` alternating polynomially bounded quantifiers over a language of P, and if P = NP then every level is contained in P. | `sigmaP_subset_inP_of_pEqNP`, `pEqNP_iff_inPH_subset_inP`, `sigmaP_iff_alt` | No collapse or separation is proved, only implications from hypotheses such as P = NP, and whether the hierarchy is proper stays open; one particular pair code for pairs and tuples; oracle machines and the inclusion in PSPACE are not formalized. |
@@ -746,8 +752,9 @@ python3 scripts/verify_lean_certificates.py
 - No language in NP is shown to lie outside P, and no NP-complete problem is
   shown to lie in P.
 - The theorems "if P = NP then NP = coNP", "if P = NP then every level of
-  the hierarchy is contained in P" and "P = NP exactly when this problem is
-  in P" are implications and equivalences between open statements. The two
+  the hierarchy is contained in P", "P = NP exactly when this problem is
+  in P" and "P = NP exactly when this easy problem is NP-hard" are
+  implications and equivalences between open statements. The two
   "or" theorems of group 5 hold whichever way the question is resolved.
 
 **About lower bounds and separations.**
