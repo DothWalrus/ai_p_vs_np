@@ -198,6 +198,19 @@ the checks rather than treating a saved log as a certificate by itself. The
 local packages directory is a link to an existing installation of the pinned
 revisions; the bootstrap has not been exercised on a fresh clone.
 
+## Automatic implicit variables are switched off
+
+By default Lean turns an unknown identifier in a declaration's signature into
+a new implicit variable. A misspelled name in a theorem statement could then
+change what the theorem says without any error. `formalization/lakefile.toml`
+therefore sets `autoImplicit = false` and `relaxedAutoImplicit = false` for
+the whole library, so `lake build` rejects such a statement. On 2026-12-25
+every registered file was also recompiled on its own with the option switched
+off, without failure, so no existing statement relied on the default. The
+option is applied by `lake build`; a file compiled on its own with
+`lake env lean` does not receive it, which is one reason a result is only
+accepted after the build.
+
 ## Install and build
 
 Prerequisites are Git, curl, and Python 3.11 or newer. On a fresh clone, run from

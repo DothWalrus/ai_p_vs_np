@@ -101,8 +101,8 @@ files that contain the tokens `sorry`, `admit`, `set_option` or
 registered in the project. Its reports are kept in
 [`formalization/evidence/`](../formalization/evidence/).
 
-At present 1,655 theorems in the 47 files pass it: the figure is from a full
-run over all 47 files, made on 2026-12-25 at commit `bef4439`.
+At present 1,956 theorems in the 49 files pass it: the figure is from a full
+run over all 49 files, made on 2026-12-25 after `HamCycle` was added.
 
 The tool has two limits. It checks only theorems that carry a `#print axioms`
 line; a lemma without one is covered only if a checked theorem depends on it.

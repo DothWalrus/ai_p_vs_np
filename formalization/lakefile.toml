@@ -2,6 +2,12 @@ name = "p_vs_np_certificates"
 version = "0.1.0"
 defaultTargets = ["PvsNpCertificates"]
 
+# Unknown identifiers in a statement are errors, not automatically bound
+# variables, so a misspelled name cannot silently change what a theorem says.
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
