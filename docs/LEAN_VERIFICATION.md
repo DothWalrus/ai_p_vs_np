@@ -72,6 +72,10 @@ and `Quot.sound`:
   `CnfSatBin`, `cnfSatBin_npComplete`, `cnfSat_reducible_cnfSatBin`,
   `inNP_cnfSatBin`, `threeSatBin_npComplete`, `CBin.u2b_spec`,
   `CBin.certOK_sound`, `CBin.bV_correct`, `CBin.encodeCnfB_mem_cnfSatBin`.
+- [`PolyHierarchy.lean`](../formalization/PvsNpCertificates/PolyHierarchy.lean):
+  `SigmaP`, `PiP`, `InPH`, `sigmaP_one_iff`, `sigmaP_subset_inP_of_pEqNP`,
+  `pEqNP_iff_inPH_subset_inP`, `pNeNP_of_sigmaP_not_inP`,
+  `sigmaP_of_reducible`, `sigmaP_iff_alt`, `npEqCoNP_iff_inPH_subset_inNP`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.

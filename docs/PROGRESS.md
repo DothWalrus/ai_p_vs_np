@@ -1038,6 +1038,107 @@ unary.
 
 This says nothing about whether satisfiability is in P.
 
+### The polynomial hierarchy and its collapse if P = NP (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical (Meyer
+and Stockmeyer 1972; Stockmeyer 1976; the description by polynomially
+bounded quantifiers, used here as the definition, is due to Stockmeyer 1976
+and Wrathall 1976). Class-level reasoning on top of a few facts about
+finite-state transducers; no new Turing machine.
+
+[`PolyHierarchy.lean`](../formalization/PvsNpCertificates/PolyHierarchy.lean)
+(about 2100 lines) defines the polynomial hierarchy for the classes of
+`Statement.lean` by recursion on the level:
+
+- `SigmaP 0` is `InP`, and `SigmaP (k + 1) L` holds when there are a language
+  `B` with `PiP k B` and a polynomial `p` such that `x ∈ L` exactly when some
+  `y` of length at most `p(|x|)` has `PH.pairCode x y ∈ B`;
+- `PiP k L := SigmaP k (complement L)`, and `InPH L := ∃ k, SigmaP k L`.
+
+The headline results:
+
+- `sigmaP_one_iff : SigmaP 1 L ↔ InNP L` and
+  `piP_one_iff : PiP 1 L ↔ InCoNP L`;
+- the collapse
+  `sigmaP_subset_inP_of_pEqNP : PEqNP → ∀ k L, SigmaP k L → InP L`, with
+  `pEqNP_iff_inPH_subset_inP : PEqNP ↔ ∀ L, InPH L → InP L` and the
+  contrapositive `pNeNP_of_sigmaP_not_inP` (a language in some level and
+  outside P would give `PNeNP`); by `inPH_subset_inP_iff_inP_cnfSat` the
+  hierarchy is contained in P exactly when `CnfSat` is in P;
+- `sigmaP_iff_alt`: for every `k`, a language is in `SigmaP k` exactly when
+  membership of `x` is expressed by `k` alternating quantifiers, the first
+  one existential, over bitstrings of length at most `q(|x|)`, in front of a
+  language of P (`piP_iff_alt` for `PiP k`, first quantifier universal). So
+  the recursive definition agrees at every level with the definition by
+  alternating quantifiers, for tuples written as nested pair codes.
+
+**No collapse and no separation is proved; every collapse result is an
+implication.** Whether the hierarchy is proper, that is, whether all its
+levels are distinct, is open, and nothing here decides it: every collapse
+theorem has its hypothesis (`PEqNP`, `NPEqCoNP`, an inclusion between two
+levels, or that an NP-complete language is in P or in coNP) in its
+statement.
+
+Further results:
+
+- every level is closed downwards under polynomial-time many-one reductions
+  (`sigmaP_of_reducible`, `piP_of_reducible`) and under union and
+  intersection (`sigmaP_sup`, `sigmaP_inf`, `piP_sup`, `piP_inf`);
+- the levels are nested, `Σ_k ∪ Π_k ⊆ Σ_(k+1) ∩ Π_(k+1)`
+  (`sigmaP_piP_subset_succ`); P, NP and coNP are in the hierarchy
+  (`inPH_of_inCoNP`), and it is closed under complement
+  (`inPH_complement_iff`);
+- a bounded existential quantifier over a language of `Σ_(k+1)` gives a
+  language of `Σ_(k+1)` (`exP_sigmaP_succ`); hence, if `Π_(k+1) ⊆ Σ_(k+1)`,
+  the hierarchy equals `Σ_(k+1)` (`inPH_iff_sigmaP_of_piP_subset`), and
+  `npEqCoNP_iff_inPH_subset_inNP : NPEqCoNP ↔ ∀ L, InPH L → InNP L` (for
+  instance, if CNF unsatisfiability is in NP then the hierarchy equals NP,
+  `inPH_iff_inNP_of_inNP_compl_cnfSat`);
+- `sigmaP_two_iff_exists_forall`: the form "there is `y` such that for all
+  `z`" of `Σ_2`, with two separate polynomial bounds in `|x|`;
+- sanity: every level contains the empty and the full language and misses
+  some language, and only countably many languages are in the hierarchy
+  (`countable_inPH`, `exists_not_inPH`; a counting argument with no explicit
+  language).
+
+Conventions to know. `PH.pairCode x y` writes every bit `b` of `x` as
+`true, b`, then one `false`, then `y` unchanged; it is the pair encoding
+`LTS.encodeBitPair` of `LeftToSolve.lean`. The decoder `PH.unpair` is total:
+a string that ends before a `false` in flag position decodes to `(x, [])`
+for the bits `x` read so far, a last unpaired `true` being dropped, so the
+decoder is not injective (`PH.pairCode_or_open`, `PH.unpair_flatMap`,
+`PH.unpair_flatMap_true`). In the definition only pair codes are tested for
+membership in `B`; `B` may contain other strings, which are never tested and
+can be removed (strict form below). Level `k + 1` uses one quantifier with
+one polynomial bound, evaluated at `|x|`, and this particular pair code; as
+in `InNP`, the witness is bounded only in the quantifier. The auxiliary maps
+(`PH.fstOf`, `PH.mapFst`, `PH.assoc`) are defined on every bitstring through
+the decoder. These choices, the pair code and the total decoder were made
+for the convenience of the proofs. They are shown harmless only as far as
+the theorems go: closure under reductions; a strict form in which `B`
+consists of pair codes, none with an over-long witness
+(`sigmaP_succ_strict`); the merging of quantifiers; the alternating form
+with one common bound; and, in the step from `Π_k` to `Σ_(k+1)` only, the
+replacement of the pair code by any code that is translated into it and back
+by polynomial-time maps (`sigmaP_succ_iff_of_recode`, with the reversed pair
+code as an instance). A hierarchy that uses another pair code at every level
+is not formalized, and no general statement about arbitrary pairing
+functions is proved.
+
+No new Turing machine is defined. The two basic machine facts, that the pair
+code is computable from a tagged pair and that the total decoder is computable
+(`PH.pairCode_computable`, `PH.unpair_computable`), run two transition
+tables of `LeftToSolve.lean` on the generic transducer machine; the second
+is proved correct here on all bitstrings. Three small transition tables
+are new: a projection, a recogniser of pair codes and a reassociation of
+nested pair codes.
+
+Not proved: any separation, and any collapse without a hypothesis; the
+inclusion of the hierarchy in PSPACE; complete problems for the levels
+`Σ_k`, `Π_k` with `k ≥ 2`; the definition by oracle machines, the classes
+`Δ_k` and alternating machines. The collapse from `Σ_k = Π_k` is proved for
+`k ≥ 1` only. Nothing here bears on whether `PEqNP` or `PNeNP` holds.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**
