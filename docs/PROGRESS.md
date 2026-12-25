@@ -372,9 +372,10 @@ and proves `cnfSat_npComplete`, `threeSat_npComplete`,
 Soundness of the encoding: `decodeCnf (encodeCnf f) = f`, so
 `encodeCnf f ∈ CnfSat ↔ Satisfiable f` for every formula `f`, and likewise for
 `ThreeSat` with the width condition. Conventions to know: variable indices
-are absolute but written in unary. The decoder is total: every bitstring
-decodes to a formula, and a string has the same membership as the canonical
-code of that formula. A literal cut short by the end of the string and the
+are absolute but written in unary (binary indices are treated in
+`CnfSatBin.lean`; see the section on them below). The decoder is total:
+every bitstring decodes to a formula, and a string has the same membership
+as the canonical code of that formula. A literal cut short by the end of the string and the
 literals of a final clause that is never closed are dropped. A `false` at a
 token boundary always closes a clause, so a stray `false` after a well-formed
 code adds an empty clause and makes the formula unsatisfiable. The empty
@@ -930,8 +931,9 @@ This says nothing about whether Subset Sum is in P.
 
 ### CNF-SAT with binary variable indices is NP-complete (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical (Cook
-1971, Levin 1973).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-25-cnf-sat-binary-independent-audit.md)).
+Classical (Cook 1971, Levin 1973).
 
 The satisfiability results above write a variable index `v` as `v` marks,
 and the unary indices are listed as their main caveat.
@@ -957,9 +959,9 @@ member exactly when the formula is satisfiable
 `CBin.encodeCnfB_mem_cnfSatBin`). What is formalized about size: the code of
 a literal with the index `v` has at most `2 * Nat.size v + 4` symbols
 (`CBin.encLitB_length_le`); every index of the formula decoded from a string
-`w` is below `2 ^ |w|` (`CBin.bf_decode_var_lt`); and for the single literal
-with the index `2 ^ k` the binary code has at most `2 k + 8` symbols while
-the unary code of `CnfSat.lean` has `2 ^ k + 4`
+`w` is below `2 ^ |w|` (`CBin.bf_decode_var_lt`); and for the formula that
+consists of one literal with the index `2 ^ k`, the binary code has at most
+`2 k + 8` symbols while the unary code of `CnfSat.lean` has `2 ^ k + 4`
 (`CBin.bf_unit_two_pow_length`).
 
 Conventions to know: the decoder is total and every bitstring decodes to a
@@ -969,9 +971,14 @@ numerals can name the same variable (`CBin.rowsCnf_leading_zeros`,
 is dropped, and so are the literals of a last clause that is not closed by an
 empty row (`CBin.decodeCnfB_encRows_append`, `CBin.rowsCnf_unclosed`); a
 string with no complete row decodes to the empty formula and is a member
-(`CBin.mem_cnfSatBin_of_rows_nil`), the empty string included; `ThreeSatBin`
-means at most three literals in every clause of the decoded formula, not
-exactly three. The token code, the little-endian order, the sign as the
+(`CBin.mem_cnfSatBin_of_rows_nil`), the empty string included; an empty row
+is never dropped, it closes a clause, so the string `false, false` is the
+formula with one empty clause and is not a member
+(`CBin.emptyClause_notMem_cnfSatBin`), and `false, false` appended to a
+canonical code adds an empty clause
+(`CBin.bf_decodeCnfB_encodeCnfB_append_gen`); `ThreeSatBin` means at most
+three literals in every clause of the decoded formula, not exactly three.
+The token code, the little-endian order, the sign as the
 first bit of a row, the empty row as the end of a clause and the tolerance of
 leading zeros were chosen for the convenience of the proof: the tokeniser and
 the packer of `SubsetSum.lean` are reused, every list of rows is a formula,
@@ -1041,9 +1048,12 @@ decimal numerals as in the DIMACS format) and translations between formats;
 a strict format in which only canonical codes are members; a direct
 translation of binary codes into unary codes (`cnfSatBin_reducible_cnfSat`
 is only a corollary of NP-hardness through the generic chain, not an
-explicit map); the variant with exactly three literals in every clause;
-binary encodings of the other problems of the chain, whose numbers remain
-unary.
+explicit map); a reduction from the unary code that writes the index `x` as
+the numeral of `x`, and NP-hardness of the sub-language of formulas whose
+variables are numbered consecutively (every index written by `CBin.u2b` has
+the form `2 ^ x - 1`); the variant with exactly three literals in every
+clause; binary encodings of circuit satisfiability and of the graph and set
+problems, whose indices and numbers remain unary.
 
 This says nothing about whether satisfiability is in P.
 

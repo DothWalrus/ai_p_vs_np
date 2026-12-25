@@ -177,8 +177,9 @@ Python formula-size check (all as before), and the four files in
   standard ones).
 - The intra-step stack bound for `PSpace.lean` is proved only in an audit
   scratch file.
-- Not formalized: binary-index encodings of circuits and formulas;
-  exactly-three-literal 3-SAT; polynomial space on single-tape machines; the
+- Not formalized: binary-index encodings of circuits and formulas (update
+  2026-12-25: one binary format for CNF formulas is now formalized, in
+  `CnfSatBin.lean`); exactly-three-literal 3-SAT; polynomial space on single-tape machines; the
   general time-hierarchy theorem; any circuit lower bound for a language in
   NP; any barrier result.
 - `docs/PROGRESS.md` does not yet mention pull requests 355832 and 355836,

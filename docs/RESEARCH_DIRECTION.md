@@ -58,7 +58,8 @@ obligations on the statement itself, from the independent audit:
 
 - the general time-hierarchy theorem; `DiagonalUpper.lean` proves only that
   one language is decidable in exponential but not polynomial time;
-- binary-index encodings of circuits and formulas, exactly-3-literal 3-SAT,
+- binary-index encodings of circuits (for CNF formulas one binary format is
+  done, in `CnfSatBin.lean`), exactly-3-literal 3-SAT,
   and further Karp reductions beyond those formalized (Independent Set,
   Vertex Cover, Clique, 3-Colourability, Dominating Set, Hitting Set, Set
   Cover, and Subset Sum in binary), for example Hamiltonian cycle,

@@ -4,7 +4,8 @@ Date: 2026-12-25. Reviewer: independent adversarial agent. Scope:
 
 - [`CnfSatBin.lean`](../../formalization/PvsNpCertificates/CnfSatBin.lean)
   (3464 lines, 216 theorems, SHA-256 `7df1b877…49c403312`), added in commit
-  `6e2db2c`; the documents were read at commit `cfd8ddd`, clean working tree;
+  `6e2db2c`; the documents were read at commit `cfd8ddd` and checked again
+  at `20e91a8`, which did not change the sentences about this file;
 - its description in `docs/PROGRESS.md` (section "CNF-SAT with binary variable
   indices is NP-complete"), `docs/GUIDE.md`, `docs/LEAN_VERIFICATION.md`,
   `README.md`, and the header comment of the Lean file;
@@ -62,7 +63,8 @@ all about wording (section 9):
    literal" where the numbers are those of a one-clause formula (D1).
 2. One convention is not stated: an empty row is never dropped. The string
    `false, false` is the formula with one empty clause and is not a member,
-   and `false, false` appended to any code makes it a non-member (D2).
+   and `false, false` appended to a canonical code makes it a non-member
+   (D2).
 3. The list "Not proved" does not name a reduction that writes the index `x`
    as the numeral of `x`; the reduction of the file writes `x` one bits, so
    hardness for consecutively numbered variables is not a separate theorem.
@@ -254,7 +256,8 @@ row are dropped; the literals of a last clause that is not closed are
 dropped. These are the conventions the documents state. One convention the
 documents do not state: **an empty row is never dropped**. `false, false`
 alone is the formula with one empty clause, and `false, false` appended to a
-code adds an empty clause (D2).
+canonical code adds an empty clause; after a string that ends at the end of
+a row it closes the clause that is being read (D2).
 
 ### (c) Membership of hand-built instances
 
@@ -612,8 +615,9 @@ consists of one literal with the index `2 ^ k`".
 follows the last complete row is dropped" is true, but a reader can take it
 to mean that trailing material never matters. An empty row is complete and
 is never dropped: `false, false` alone decodes to `[[]]` and is not a member
-(`CBin.emptyClause_notMem_cnfSatBin`), and `false, false` appended to any
-code adds an empty clause (`CBin.bf_decodeCnfB_encodeCnfB_append_gen`). The
+(`CBin.emptyClause_notMem_cnfSatBin`), and `false, false` appended to a
+canonical code adds an empty clause
+(`CBin.bf_decodeCnfB_encodeCnfB_append_gen`). The
 section on `CnfSat.lean` states the corresponding fact for the unary code;
 this section should too.
 
@@ -712,7 +716,7 @@ proved.
 ## What the tests did not cover
 
 - The reduction on bitstrings longer than 19 other than codes of formulas;
-  formulas with unary indices above 12.
+  pseudo-random formulas with unary indices above 12.
 - The verifier on certificates longer than a few hundred cells, on instances
   with more than a dozen literals, and on large ill-formed certificates
   other than mutations of honest ones. Exhaustive enumeration stops at three
@@ -750,7 +754,7 @@ theorems of the file.
 
 Performed: exact statements; semantic reading of every definition;
 kernel-checked scratch decider, decoder values, membership statements, code
-lengths and four small lemmas; independent re-derivation of the reduction
+lengths and five small lemmas; independent re-derivation of the reduction
 and of the verifier; `#eval` comparison of the reduction, the decoder, the
 encoder and the width automaton with my own implementations on about 1.6
 million inputs and of the verifier with my own acceptance predicate on about
