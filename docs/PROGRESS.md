@@ -529,9 +529,9 @@ This says nothing about whether Clique is in P.
 
 ### 3-Colourability is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972; Garey, Johnson
-and Stockmeyer 1976).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-three-coloring-independent-audit.md)).
+Classical (Karp 1972; Garey, Johnson and Stockmeyer 1976).
 
 [`ThreeColoring.lean`](../formalization/PvsNpCertificates/ThreeColoring.lean)
 (about 1600 lines) defines `TCol.Colorable3 n E` (some assignment of three
@@ -546,19 +546,34 @@ pair of vertices per variable and OR-gadgets per clause. The gadgets are
 chained, one per literal, rather than arranged as the usual two-gadget tree,
 so clauses of width one and two need no padding; an empty clause or a clause
 with more than three literals produces an edge no colouring can satisfy
-(`TCol.graph_correct`). The map is computed for every bitstring by a
-transducer and the counter machine of `CnfSat.lean` (`TCol.tcRed_spec`,
-`TCol.tcRed_mem`). Membership in NP is a verifier assembled from existing
+(`TCol.graph_correct`). The map is computed for every bitstring by
+padding, a transducer and the counter machine of `CnfSat.lean`
+(`TCol.tcRed_computable`). Its output is the code of the graph of the decoded
+formula with one variable gadget for every index below `|w|`, plus, when the
+last clause of `w` is not closed, the gadget edges of its literals, all of
+which start at a number that is not a vertex and therefore impose nothing
+(`TCol.tcRed_spec`, `TCol.tcRed_mem`). So for such ill-formed inputs the
+hardness proof relies on the convention that out-of-range edges are permitted
+in a code; a reduction into codes with all edges in range is not formalized.
+Membership in NP is a verifier assembled from existing
 machines (`TCol.np_correct`). No new Turing machine was written.
 
-Conventions to know: all numbers in unary; total decoder (a string ending
-inside the edge list decodes to `n = 0` and is a member, the empty string
-included); edges with an endpoint outside `0..n-1` impose nothing; a loop on
-an in-range vertex makes the instance a non-member; the reduction emits a
-variable gadget for every index below `|w|`. For loop-free edge lists the
+Conventions to know: all numbers in unary; the number `k` of the code is
+ignored, and so is everything after the `false` that ends the run for `n`;
+total decoder (a string ending inside the edge list decodes to `n = 0` and is
+a member, the empty string included; a string ending inside the run for `n`
+is judged with the number of `true`s read so far as `n`, so cutting a code
+there can turn a non-member into a member); edges with an endpoint outside
+`0..n-1` impose nothing (`TCol.colorable3_filter`), hence every instance with
+`n = 0` is a member; a loop on an in-range vertex makes the instance a
+non-member; the reduction emits a variable gadget for every index below
+`|w|`. For loop-free edge lists the
 semantics agrees with Mathlib's `SimpleGraph.Colorable 3` on `Fin n`
 (`TCol.colorable3_iff_simpleGraph`). The file's docstring claims without
 proof that the reduction's outputs are loop-free; no theorem depends on it.
+The independent audit found the claim true (an informal argument from the
+bound on variable indices, and a check of all 8191 inputs of length at most
+12); it is not formalized.
 
 This says nothing about whether 3-Colourability is in P.
 
