@@ -617,8 +617,8 @@ This says nothing about whether Dominating Set is in P.
 
 ### Hitting Set is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-hitting-set-conp-independent-audit.md)). Classical (Karp 1972).
 
 [`HittingSet.lean`](../formalization/PvsNpCertificates/HittingSet.lean)
 (about 1100 lines) defines `HSet.HasHit F k` (some set of at most `k` natural
@@ -630,17 +630,27 @@ An instance is a family and a budget; there is no separate universe, which
 loses nothing (`HSet.hasHit_iff_union`, `HSet.hasHit_iff_universe`). The
 code is the budget in unary, a separator, and then the family written as a
 CNF code in which a set is a clause and the element `e` is the literal with
-variable `e / 2` and sign given by the parity of `e`. This is a bijective
-code of families (`HSet.decodeHS_encodeHS`, `HSet.encodeHS_injective`), but
-a reader should know that it was chosen so that the classical reduction from
-CNF-SAT (a pair `{2x, 2x+1}` per variable, a set per clause, budget the
-number of variables) copies the input formula verbatim after a prefix
-(`HSet.hsRed_spec`, `HSet.hit_correct`, `HSet.hsRed_mem`). Membership in NP
-is a verifier assembled from existing machines (`HSet.hv_correct`). No new
-Turing machine was written.
+variable `e / 2` and sign given by the parity of `e`. This is an injective code of instances, inverted by the total decoder
+(`HSet.decodeHS_encodeHS`, `HSet.encodeHS_injective`); the code of elements
+is a bijection between naturals and literals (`HSet.litEl_elLit`,
+`HSet.elLit_litEl`). A reader should know that it was chosen so that the classical reduction from
+CNF-SAT (a pair `{2x, 2x+1}` for every index `x < 2|w|`, where `w` is the input
+string, a set per clause, and budget `2|w|`; the textbook version uses the
+variables of the formula and their number) copies the input formula verbatim after a prefix
+(`HSet.hsRed_spec`, `HSet.hit_correct`, `HSet.hsRed_mem`). The element code
+has length `e / 2 + 3`, within a factor of two (plus a constant) of plain
+unary. Polynomial-time equivalence with the language in which elements are
+written in plain unary is clear informally (a finite-state transducer
+converts in one direction and a two-pass linear computation in the other)
+but is not formalized; the theorem is about this code only. Membership in NP
+is a verifier assembled from existing machines (`HSet.hv_correct`). No new Turing machine was written: the file defines
+three transition tables that are run by the existing generic transducer
+machine.
 
 Conventions to know: a string with no `false` decodes to the empty family and
-is a member (the empty string included); an unfinished last set is dropped; a
+is a member (the empty string included); an unfinished last set is dropped (together with any complete elements it
+contains, so a string whose family part closes no set is a member for every
+budget); a
 family containing the empty set is a no-instance. The reductions to and from
 Vertex Cover in the file are corollaries of NP-completeness, not gadget
 reductions; Vertex Cover as the special case of two-element sets is proved as
@@ -654,8 +664,8 @@ This says nothing about whether Hitting Set is in P.
 
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not independently audited.** Textbook material; class-level reasoning
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-hitting-set-conp-independent-audit.md)). Textbook material; class-level reasoning
 only, with no new Turing machine.
 
 [`CoNP.lean`](../formalization/PvsNpCertificates/CoNP.lean) builds on the
@@ -665,8 +675,9 @@ statement `NPEqCoNP := ∀ L, InNP L ↔ InCoNP L`. It proves:
 
 - reductions respect complements (`polyTimeReducible_complement_iff`), so
   `NPComplete L ↔ CoNPComplete (complement L)`;
-- the complements of `CnfSat`, `ThreeSat` and `CircuitSat` (unsatisfiability)
-  are coNP-complete;
+- the complements of `CnfSat` (CNF unsatisfiability), `ThreeSat` and
+  `CircuitSat` are coNP-complete; the complement of `ThreeSat` also contains
+  every formula with a clause of more than three literals;
 - `npEqCoNP_of_pEqNP : PEqNP → NPEqCoNP`, and its contrapositive
   `pNeNP_of_not_npEqCoNP : ¬ NPEqCoNP → PNeNP`. The converse is not known and
   not claimed;
@@ -674,11 +685,16 @@ statement `NPEqCoNP := ∀ L, InNP L ↔ InCoNP L`. It proves:
   NP-complete language; one inclusion between the classes suffices
   (`npEqCoNP_iff_np_subset_coNP`);
 - closure of coNP under union and intersection, and sanity facts (the empty
-  and full languages are in coNP; some language is in neither NP nor coNP).
+  and full languages are in coNP; some language is in neither NP nor coNP, by a counting argument with no
+  explicit language).
 
 `NPEqCoNP` is only a statement. Nothing here decides NP versus coNP or P
 versus NP. Two of the theorems restate facts already in `Closure.lean` under
-the new name (`inNP_iff_inCoNP_of_pEqNP`, `pNeNP_of_inNP_ne_inCoNP`).
+the new name (`inNP_iff_inCoNP_of_pEqNP`, `pNeNP_of_inNP_ne_inCoNP`), and
+about a dozen more are definitional restatements, mirror images or instances
+of earlier facts (see the audit report); the new content is the transfer of
+reductions, hardness and completeness to complements, the equivalent forms of
+`NPEqCoNP`, and closure of coNP under union and intersection.
 
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
