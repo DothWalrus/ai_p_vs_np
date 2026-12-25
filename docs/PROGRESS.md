@@ -568,11 +568,12 @@ there can turn a non-member into a member); edges with an endpoint outside
 non-member; the reduction emits a variable gadget for every index below
 `|w|`. For loop-free edge lists the
 semantics agrees with Mathlib's `SimpleGraph.Colorable 3` on `Fin n`
-(`TCol.colorable3_iff_simpleGraph`). The file's docstring states that the
-edge lists produced by `tcRed` are loop-free; this is not formalized, and no
-theorem depends on it. The independent audit found the claim true (an
-informal argument from the bound on variable indices, and a check of all 8191
-inputs of length at most 12).
+(`TCol.colorable3_iff_simpleGraph`). That the edge lists produced by
+`tcRed` have no loop at a vertex is proved for every input in
+`StrictGraphs.lean` (`SGr.tcRed_noLoop`), and
+`threeColorableStrict_npComplete` depends on it; loops at numbers that are
+not vertices are not covered by that theorem. The header comment of
+`ThreeColoring.lean` predates this and still calls the claim unformalized.
 
 This says nothing about whether 3-Colourability is in P.
 
