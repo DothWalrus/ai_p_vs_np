@@ -656,11 +656,50 @@ Vertex Cover in the file are corollaries of NP-completeness, not gadget
 reductions; Vertex Cover as the special case of two-element sets is proved as
 mathematics only (`HSet.hasCover_iff_hasHit`).
 
-Set Cover is not formalized as a language. Only the duality
-`HSet.hasHit_iff_hasSetCover_dual` between hitting sets of a family and set
-covers of the dual family is proved, as a statement about finite families.
+Set Cover is treated in `SetCover.lean` (next section), which uses the
+duality `HSet.hasHit_iff_hasSetCover_dual` between hitting sets of a family
+and set covers of the dual family, proved here as a statement about finite
+families.
 
 This says nothing about whether Hitting Set is in P.
+
+### Set Cover is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972).
+
+[`SetCover.lean`](../formalization/PvsNpCertificates/SetCover.lean) (about
+1900 lines) defines the language `SetCover` with the semantics
+`HSet.HasSetCover G n k` (some choice of at most `k` sets of the family `G`,
+given by their positions, covers every number below `n`) and proves
+`setCover_npComplete`, `hittingSet_reducible_setCover` and
+`pEqNP_iff_inP_setCover`.
+
+The code is the budget `k` in unary, the universe size `n` in unary, and then
+the family as a list of sets whose elements are written in plain unary
+(`SCov.decodeSC_encodeSC`, `SCov.encodeSC_injective`). Unlike the code of
+`HittingSet.lean`, it was not chosen to suit a reduction. The universe is
+explicit; the variant in which the universe is the union of the family is not
+formalized.
+
+Hardness is the duality with Hitting Set, computed by a machine: the map
+transposes the incidence relation (for every element, the list of the sets
+that contain it), using one repetition round of `Clique.lean` between a
+reader and a writer transducer (`SCov.scT_spec`, `SCov.sp_hard`,
+`SCov.scRed_mem`). The same transposition, applied to a Set Cover code,
+yields the formula evaluated by the NP verifier (`SCov.sp_cert`,
+`SCov.scV_correct`). No new Turing machine was written. The other reductions
+in the file (`cnfSat_reducible_setCover`, `setCover_reducible_hittingSet`)
+are corollaries of NP-completeness, not gadget reductions.
+
+Conventions to know: the decoder ignores the sign bit of the underlying
+literal code; elements at or above `n` may occur in sets and are irrelevant;
+a string with no `false` decodes to `n = 0` and is a member (the empty string
+included); an unfinished last set is dropped. The reduction's output has one
+set for every index below twice the length of its input's family part, most
+of them empty, and can contain one element outside the universe.
+
+This says nothing about whether Set Cover is in P.
 
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 

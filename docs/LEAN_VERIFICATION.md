@@ -64,6 +64,9 @@ and `Quot.sound`:
 - [`FormalConjecturesBridge.lean`](../formalization/PvsNpCertificates/FormalConjecturesBridge.lean):
   `fc_P_iff`, `fc_NP_iff`, `fc_P_ne_NP_iff` for a local copy (`FC`) of the
   `formal-conjectures` definitions.
+- [`SetCover.lean`](../formalization/PvsNpCertificates/SetCover.lean):
+  `SetCover`, `setCover_npComplete`, `hittingSet_reducible_setCover`,
+  `SCov.sp_hard`, `SCov.encodeSC_mem_setCover`.
 - [`HittingSet.lean`](../formalization/PvsNpCertificates/HittingSet.lean):
   `HittingSet`, `hittingSet_npComplete`, `cnfSat_reducible_hittingSet`,
   `HSet.hit_correct`, `HSet.encodeHS_mem_hittingSet`.
