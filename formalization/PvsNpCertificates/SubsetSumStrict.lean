@@ -22,10 +22,10 @@ All seven are proved unconditionally in this file, on top of
 codes; (ii) the normaliser `SSt.normF` and its exact specification for every
 bitstring; (iii) the automaton that decides canonical codes; (iv) polynomial
 time for both; (v) the assembly. A further result explains the design:
-(vi) no left-to-right finite-state transducer computes the normaliser.
-Nothing is conditional and nothing is left unproved. This is classical
-material (Karp 1972, together with a routine normalisation of the instance
-format). Nothing here bears on whether P = NP.
+(vi) no deterministic left-to-right finite-state transducer computes the
+normaliser. Nothing is conditional and nothing is left unproved. This is
+classical material (Karp 1972, together with a routine normalisation of the
+instance format). Nothing here bears on whether P = NP.
 
 ## Why this file exists
 
@@ -178,9 +178,15 @@ is final only if the end of the number follows it. This is a theorem:
 in the sense of `Universal.trRun` (a finite type of states, a word written
 for every symbol read, a word written at the end of the input) computes
 `normF`, and `SSt.canonCode_not_transducer` says the same of the map
-`w ↦ encodeSS (decodeSS w).1 (decodeSS w).2`. It does not say that no such
-transducer is a reduction from the lenient language to the strict one; a
-reduction need not be this map. One further remark is NOT formalized: the
+`w ↦ encodeSS (decodeSS w).1 (decodeSS w).2`. Both theorems are about ONE
+transducer with finitely many states that reads the bits. The finiteness is
+needed: a transducer whose state is the string read so far computes `normF`
+(immediate; not stated in this file). That no table on the tokens read from
+left to right, placed between the tokeniser and the writer, computes `normF`
+follows from the theorems because these transducers are closed under
+composition; that step is NOT formalized. Nor do the theorems say that no
+such transducer is a reduction from the lenient language to the strict one;
+a reduction need not be this map. One further remark is NOT formalized: the
 reversal is applied to tokens, not to bits, because the three bit codes form
 a prefix code that is not a suffix code (`true` is a suffix of
 `false, true`).

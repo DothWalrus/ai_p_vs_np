@@ -216,7 +216,8 @@ Conventions a reader must know.
    ends at the start of a row, padding positions come last in each row, in
    every row after the first `q = r + x` with carries and no carry out,
    where `x` is the number of the row if the row is selected and `0`
-   otherwise, the last row has `r = 0`, and the `q` row of each row after
+   otherwise, the last row has `r = 0` (a certificate that has only its
+   first row must have `h = 0`), and the `q` row of each row after
    the first equals the `r` row of the row before, where for the second row
    the padded number `h` of the first row takes the place of an `r` row;
    (4) a row end whose two selection bits are EQUAL is the last cell of the

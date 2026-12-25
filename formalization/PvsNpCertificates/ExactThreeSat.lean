@@ -55,10 +55,13 @@ this: its output contains the clause `¬z ∨ ¬z ∨ ¬z` and clauses such as
 `l ∨ z ∨ z`. The variants in which the three literals of a clause must be
 pairwise different (clauses as sets of three literals, the convention of
 Garey and Johnson 1979), or must have three different variables, are NOT
-formalized here, and they do not follow from this file. The textbook
-reduction to those variants uses fresh variables for every short clause and
-writes a literal of the clause several times; that is not what the
-transducer of this file does.
+formalized here, and they do not follow from this file: the output of the
+reduction always contains the clause `¬z ∨ ¬z ∨ ¬z`, so it is never an
+instance of them, and `ThreeSat` itself allows repeated literals, which
+padding does not remove. The usual textbook reduction to those variants pads
+a short clause with one or two fresh variables in every sign pattern (two or
+four clauses in place of one), so it needs unused indices and several copies
+of the clause's literals; the transducer of this file produces neither.
 
 Other conventions a reader must know.
 
@@ -158,8 +161,10 @@ other theorems carry no hypotheses beyond those displayed.
 
 ## Conventions chosen for the convenience of the proof
 
-* Repeated literals are allowed in a clause (the main caveat above). This is
-  what makes the reduction a single finite-state transduction.
+* Repeated literals are allowed in a clause (the main caveat above). The
+  reduction uses them: it pads with copies of one literal and so is a single
+  finite-state transduction. That no finite-state transduction reaches the
+  variants without repetitions is not proved.
 * The padding variable is variable `0` and every variable of the input is
   renamed `x ↦ x + 1`, so that no unused index has to be computed.
 * The clause `¬z ∨ ¬z ∨ ¬z` comes first, so that an unfinished last clause

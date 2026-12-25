@@ -48,9 +48,10 @@ literal with the index `v` has at most `2 * Nat.size v + 4` symbols
 `v`); an index is below two to the length of its row
 (`CBin.var_lt_two_pow`), and every index of the formula decoded from a
 string `w` is below `2 ^ |w|` (`CBin.bf_decode_var_lt`; for the unary code
-`CnfS.decode_var_lt` gives `< |w|`); the gap is real: for the single literal
-with the index `2 ^ k` the binary code has at most `2 k + 8` symbols while
-the unary code has `2 ^ k + 4` (`CBin.bf_unit_two_pow_length`). The decoded
+`CnfS.decode_var_lt` gives `< |w|`); the gap is real: for the formula that
+consists of one literal with the index `2 ^ k` the binary code has at most
+`2 k + 8` symbols while the unary code has `2 ^ k + 4`
+(`CBin.bf_unit_two_pow_length`). The decoded
 formula is never larger than the string: the number of occurrences of
 literals plus the number of clauses is at most `|w|`
 (`CBin.bf_decode_size_le`).
@@ -124,6 +125,11 @@ Conventions a reader must know.
   to the empty formula (`CBin.decodeCnfB_of_rows_nil`) and is a member
   (`CBin.mem_cnfSatBin_of_rows_nil`), in particular the empty string
   (`CBin.nil_mem_cnfSatBin`, `CBin.nil_mem_threeSatBin`).
+* An empty row is never dropped: it closes a clause. So `false, false` alone
+  is the formula with one empty clause, not a member
+  (`CBin.emptyClause_notMem_cnfSatBin`), and `false, false` appended to a
+  canonical code adds an empty clause
+  (`CBin.bf_decodeCnfB_encodeCnfB_append_gen`).
 * The empty clause is false and the empty formula is true; repeated literals,
   a variable in both signs in one clause and repeated clauses are allowed, as
   in `CnfSat.lean`.
@@ -308,6 +314,10 @@ for every assignment (`CBin.bc_testA`, `CBin.bc_testC`).
 * A direct polynomial-time translation from binary codes to unary codes
   (which would rename the variables to their ranks);
   `cnfSatBin_reducible_cnfSat` is only the generic corollary.
+* A reduction from the unary code that writes the index `x` as the numeral
+  of `x`, and NP-hardness of the sub-language of formulas whose variables
+  are numbered consecutively: every index written by `u2b` has the form
+  `2 ^ x - 1`.
 * The variant with exactly three literals in every clause.
 * Binary encodings of the other problems of the chain (the graph problems,
   Hitting Set, Set Cover): their numbers remain unary.

@@ -246,7 +246,10 @@ back by polynomial-time maps), `sigmaP_succ_iff_of_recode`,
 * Nothing about the hierarchy and space or exponential time: the inclusion
   of the hierarchy in PSPACE (or in EXP) is not proved here.
 * No complete problems for the levels `Σ_k`, `Π_k` with `k ≥ 2`, no oracle
-  machines, no classes `Δ_k`, no alternating machines.
+  machines, no classes `Δ_k`, no alternating machines. In particular the
+  equivalence of the definition used here with the definition by oracle
+  machines (`Σ_(k+1)` as NP with an oracle from `Σ_k`) is not proved; it is
+  taken from the literature.
 * The collapse to level `k` from `Σ_k = Π_k` is proved for `k ≥ 1` only
   (`inPH_iff_sigmaP_of_piP_subset`); for `k = 0` the hypothesis `Σ_0 = Π_0`
   always holds (`piP_zero`), so nothing follows from it.
