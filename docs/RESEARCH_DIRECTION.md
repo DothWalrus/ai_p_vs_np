@@ -64,10 +64,12 @@ obligations on the statement itself, from the independent audit:
   repeated literals allowed is done, in `ExactThreeSat.lean`),
   and further Karp reductions beyond those formalized (Independent Set,
   Vertex Cover, Clique, 3-Colourability, Dominating Set, Hitting Set, Set
-  Cover, and Subset Sum in binary), for example Hamiltonian cycle,
-  3-dimensional matching or Partition; binary encodings of the graph and set
-  problems; binary formats for Subset Sum other than the one formalized (its
-  strict canonical version is done, in `SubsetSumStrict.lean`).
+  Cover, and Subset Sum and Partition in binary), for example Hamiltonian
+  cycle or 3-dimensional matching; the textbook reduction from Subset Sum to
+  Partition as an explicit map; binary encodings of the graph and set
+  problems; binary formats for Subset Sum and Partition other than the one
+  formalized (their strict canonical versions are done, in
+  `SubsetSumStrict.lean` and `Partition.lean`).
 
 ## Candidate first targets
 

@@ -778,8 +778,8 @@ What the strict format does not require: repeated edges, both orientations
 and any order of edges are allowed; `k` is unconstrained (also for
 3-Colourability, which ignores it); `n = 0` is allowed. Numbers remain
 unary. No general reduction from a lenient graph language to its strict
-version is formalized (for Subset Sum one is; see the section on its strict
-format below).
+version is formalized (for Subset Sum and for Partition one is; see the
+sections on their strict formats below).
 
 ### Subset Sum with binary numbers is NP-complete (Lean)
 
@@ -1170,8 +1170,9 @@ or `PNeNP` holds.
 
 ### Partition with binary numbers is NP-complete (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical (Karp
-1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-25-partition-independent-audit.md)).
+Classical (Karp 1972).
 
 [`Partition.lean`](../formalization/PvsNpCertificates/Partition.lean) (about
 2700 lines) defines `Part.HasPart xs` (some sublist of the list `xs` of
@@ -1214,13 +1215,13 @@ repository does not have. Instead the instance of a formula consists of the
 numbers that `SubsetSum.lean` writes for it (base eight, one digit per
 clause and per variable), without the target, and of one balancing number
 with the digit `5 - |c|` in the column of a clause `c` with at most three
-literals and the digit `5` in the column of a longer clause
-(`Part.ndig`, `Part.ptDigs`, `Part.ptRows`). If all variables of the
-formula are below the bound `L` used for the variable columns, then in every
-column the digits of all numbers add up to twice the digit of the old target
-(`Part.pp_col`), so the balancing number plus the total of the other numbers
-is twice the old target (`Part.pp_total`; no condition on carries is
-needed), and
+literals, the digit `5` in the column of a longer clause and no digit in
+the variable columns (`Part.ndig`, `Part.ptDigs`, `Part.ptRows`). If all
+variables of the formula are below the bound `L` used for the variable
+columns, then in every column the digits of all numbers add up to twice the
+digit of the old target (`Part.pp_col`), so the balancing number plus the
+total of the other numbers is twice the old target (`Part.pp_total`; no
+condition on carries is needed), and
 `Part.hasPart_cons_iff_hasSub` (if `N + xs.sum = 2 * T`, then `N :: xs` is a
 yes-instance of Partition exactly when `xs` has a sublist of sum `T`)
 reduces the correctness to `SSum.red_correct`. `Part.ptRed_correct`: if all
@@ -1762,9 +1763,10 @@ about growth rates.
   from audits) and the Python formula-size check have had no independent
   review.
 - Most NP-completeness results use unary indices and total decoders. Strict
-  formats are formalized only for the five graph problems and for Subset
-  Sum, and binary encodings only in `SubsetSum.lean` (numbers) and
-  `CnfSatBin.lean` (variable indices); other binary encodings are not
+  formats are formalized only for the five graph problems, for Subset Sum
+  and for Partition, and binary encodings only in `SubsetSum.lean` and
+  `Partition.lean` (numbers, in one format) and `CnfSatBin.lean` (variable
+  indices); other binary encodings are not
   formalized. 3-SAT with exactly three literals per clause is formalized
   only with repeated literals allowed and counted (`ExactThreeSat.lean`,
   unary indices); the variants with three pairwise different literals or
