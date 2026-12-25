@@ -919,6 +919,125 @@ language to the strict one, only that none computes this normaliser.
 
 This says nothing about whether Subset Sum is in P.
 
+### CNF-SAT with binary variable indices is NP-complete (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical (Cook
+1971, Levin 1973).
+
+The satisfiability results above write a variable index `v` as `v` marks,
+and the unary indices are listed as their main caveat.
+[`CnfSatBin.lean`](../formalization/PvsNpCertificates/CnfSatBin.lean) (about
+3500 lines) writes the indices in binary. It defines the languages
+`CnfSatBin`, `ThreeSatBin` (at most three literals in every clause) and
+`Width3Bin`, for the formulas and the semantics of `CnfSat.lean`
+(`CnfS.Satisfiable`), and proves `cnfSatBin_npComplete`,
+`cnfSat_reducible_cnfSatBin`, `inNP_cnfSatBin`, `pEqNP_iff_inP_cnfSatBin`,
+`threeSatBin_npComplete`, `threeSat_reducible_threeSatBin` and
+`inP_width3Bin`.
+
+The code. A formula is a list of rows of bits, written with the token code
+of `SubsetSum.lean` (bit 0 as `true`, bit 1 as `false, true`, end of a row as
+`false, false`). A literal is the row that consists of its sign (bit 1 for a
+positive literal) followed by the binary digits of its index, least
+significant bit first; a clause is the rows of its literals followed by the
+empty row (`CBin.encodeCnfB_eq`). The canonical code writes an index without
+leading zeros (`Nat.bits`; the index 0 has no digits). Decoding inverts
+encoding, the canonical code is injective, and the code of a formula is a
+member exactly when the formula is satisfiable
+(`CBin.decodeCnfB_encodeCnfB`, `CBin.encodeCnfB_injective`,
+`CBin.encodeCnfB_mem_cnfSatBin`). What is formalized about size: the code of
+a literal with the index `v` has at most `2 * Nat.size v + 4` symbols
+(`CBin.encLitB_length_le`); every index of the formula decoded from a string
+`w` is below `2 ^ |w|` (`CBin.bf_decode_var_lt`); and for the single literal
+with the index `2 ^ k` the binary code has at most `2 k + 8` symbols while
+the unary code of `CnfSat.lean` has `2 ^ k + 4`
+(`CBin.bf_unit_two_pow_length`).
+
+Conventions to know: the decoder is total and every bitstring decodes to a
+formula; leading zeros of an index are allowed and irrelevant, so different
+numerals can name the same variable (`CBin.rowsCnf_leading_zeros`,
+`CBin.leadingZeros_notMem_cnfSatBin`); whatever follows the last complete row
+is dropped, and so are the literals of a last clause that is not closed by an
+empty row (`CBin.decodeCnfB_encRows_append`, `CBin.rowsCnf_unclosed`); a
+string with no complete row decodes to the empty formula and is a member
+(`CBin.mem_cnfSatBin_of_rows_nil`), the empty string included; `ThreeSatBin`
+means at most three literals in every clause of the decoded formula, not
+exactly three. The token code, the little-endian order, the sign as the
+first bit of a row, the empty row as the end of a clause and the tolerance of
+leading zeros were chosen for the convenience of the proof: the tokeniser and
+the packer of `SubsetSum.lean` are reused, every list of rows is a formula,
+and the verifier pads names with zeros anyway.
+
+Hardness is one finite-state transducer from the unary code (`CBin.u2b`,
+three states). It copies the structure of the formula and writes one bit 1
+for every mark of a unary index. A row of `x` one bits is the numeral of
+`2 ^ x - 1`, so for every input bitstring the output decodes to the formula
+of the input with every variable `x` renamed to `2 ^ x - 1`
+(`CBin.u2b_spec`: `decodeCnfB (u2b w) = renCnf (decodeCnf w)`). The renaming
+is injective and so preserves satisfiability, and it preserves the number of
+literals of every clause (`CBin.sat_rename`, `CBin.u2b_mem`,
+`CBin.u2b_mem_three`). On a canonical unary code the output is the canonical
+binary code of the renamed formula (`CBin.u2b_encodeCnf`); on other inputs an
+unfinished literal becomes an unfinished row and a clause that is not closed
+stays not closed, and the decoder drops both. The reason why so simple a map
+is a polynomial-time reduction should be stated plainly: its outputs use only
+numerals of the form `11…1`, with one digit for every mark of the unary
+index. A name that had `x` marks has `x` digits and now denotes the large
+index `2 ^ x - 1`; nothing is compressed and nothing is computed about the
+names, and the output is at most twice as long as the input
+(`CBin.u2b_length_le`). The binary language is NP-hard because it contains a
+renamed copy of every unary instance.
+
+Membership in NP is where binary names cost something: a verifier must check
+that occurrences of the same name receive the same truth value, and names
+are strings of unbounded length at different places of the instance. The
+certificate is read in cells of four bits (`CBin.kd`) and mirrors the
+instance row by row; for every occurrence of a literal it carries the name
+padded with zero bits to a common width, a truth value for the variable and
+an identifier written in unary. The verifier `CBin.bV` runs three tests:
+the certificate without padding and annotations spells all complete rows of
+the instance; a finite-state test of the format, which also checks that
+every closed clause contains a literal whose sign is its value; and a test
+that equal names carry equal values. For the third test one round of
+`Clique.lean` lists the occurrences in the order of their identifiers, and
+a lockstep comparison of this list with itself shifted by one occurrence
+checks that neighbours have the same width and that the first name is
+smaller, or the names are equal and so are the values. The identifiers are
+not trusted: they only fix an order, and the test checks that this order
+sorts the names. `CBin.bV_iff` identifies the verifier with a machine-free
+predicate `CBin.certOK` on the tokens of the instance and the cells of the
+certificate. `CBin.certOK_sound` proves that an accepted pair has a
+satisfiable formula, for every certificate and with no side hypothesis.
+`CBin.certOK_complete` gives, for a satisfiable formula, an accepted
+certificate (the identifier of an occurrence is the number of occurrences
+with a smaller name) of at most `2 (|T| + 1) ^ 2` cells for `|T|` tokens,
+hence of at most `8 (|x| + 1) ^ 2` bits (`CBin.bV_correct`), and
+`CBin.bV_computable` is the polynomial-time machine.
+`CBin.tampered_passes_two_tests` and `CBin.bV_rejects_tampered` record a
+concrete certificate for `x₁ ∧ ¬x₁` that gives the two occurrences different
+identifiers and different values: it passes the first two tests and the
+verifier rejects it. `ThreeSatBin` is `Width3Bin ⊓ CnfSatBin`
+(`threeSatBin_eq`), the width test is a finite automaton (`inP_width3Bin`),
+and membership in NP is closure under intersection.
+
+No new Turing machine is defined. The reduction, the verifier and the width
+test compose machines proved earlier (the generic finite-state transducer,
+the lockstep comparison machine, the round of `Clique.lean`, which contains
+the repetition machine and the counter machine of `CnfSat.lean`, reversal,
+the scan for an error symbol, the combination of two tests), run on eight new
+finite-state transition tables and on the packer table of `SubsetSum.lean`.
+
+Not proved: other binary formats (big-endian, a separate token for the sign,
+decimal numerals as in the DIMACS format) and translations between formats;
+a strict format in which only canonical codes are members; a direct
+translation of binary codes into unary codes (`cnfSatBin_reducible_cnfSat`
+is only a corollary of NP-hardness through the generic chain, not an
+explicit map); the variant with exactly three literals in every clause;
+binary encodings of the other problems of the chain, whose numbers remain
+unary.
+
+This says nothing about whether satisfiability is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**

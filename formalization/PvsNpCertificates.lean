@@ -43,3 +43,4 @@ public import PvsNpCertificates.SetCover
 public import PvsNpCertificates.StrictGraphs
 public import PvsNpCertificates.SubsetSum
 public import PvsNpCertificates.SubsetSumStrict
+public import PvsNpCertificates.CnfSatBin

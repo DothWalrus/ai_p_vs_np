@@ -68,6 +68,10 @@ and `Quot.sound`:
   `SubsetSumCanon`, `SubsetSumStrict`, `inP_subsetSumCanon`,
   `subsetSum_reducible_subsetSumStrict`, `subsetSumStrict_npComplete`,
   `SSt.normF_spec`, `SSt.mem_subsetSumStrict`.
+- [`CnfSatBin.lean`](../formalization/PvsNpCertificates/CnfSatBin.lean):
+  `CnfSatBin`, `cnfSatBin_npComplete`, `cnfSat_reducible_cnfSatBin`,
+  `inNP_cnfSatBin`, `threeSatBin_npComplete`, `CBin.u2b_spec`,
+  `CBin.certOK_sound`, `CBin.bV_correct`, `CBin.encodeCnfB_mem_cnfSatBin`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.
