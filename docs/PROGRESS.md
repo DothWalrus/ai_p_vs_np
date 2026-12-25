@@ -779,8 +779,9 @@ formalized.
 
 ### Subset Sum with binary numbers is NP-complete (Lean)
 
-Status: **kernel-checked; headline statements confirmed by the synthesizing
-agent; not yet independently audited.** Classical (Karp 1972).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-24-subset-sum-independent-audit.md)).
+Classical (Karp 1972).
 
 [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean) (about
 4100 lines) is the first result in this repository about numbers written in
@@ -809,14 +810,23 @@ not formalized.
 
 Hardness is the classical reduction from 3-SAT with numbers written in base
 eight, one digit per clause and per variable, arranged so that no addition
-carries (`SSum.noCarry_sum_eq_iff`, `SSum.red_correct`, `SSum.ssRed_spec`,
+carries (`SSum.un_noCarry_getD`, on which `SSum.red_correct` rests; the list
+form `SSum.noCarry_sum_eq_iff` is stated for reference; `SSum.red_correct`, `SSum.ssRed_spec`,
 `SSum.ssRed_mem`); an empty clause or a clause with more than three literals
-gives a no-instance. Membership in NP is a verifier whose certificate
+gives a no-instance. The reduction writes every number with fixed three-bit
+digits, so its output always has leading zeros and is never a canonical code
+`encodeSS xs t`. Hardness for a strict format that admits only canonical
+codes is not formalized. Membership in NP is a verifier whose certificate
 carries the running sums row by row, so that every addition is checked
 locally by a finite-state test (`SSum.vOK_sound`, `SSum.vOK_complete`,
-`SSum.ssV_correct`). No binary arithmetic machine and no other new Turing
-machine was written; the file runs new transition tables on the existing
-transducer, counter, repetition and reversal machines.
+`SSum.ssV_correct`). No new Turing machine is defined. The
+verifier and the reduction are compositions of machines proved earlier (the
+generic finite-state transducer, padding, the lockstep comparison machine,
+the scan for an error symbol, the repetition round of `Clique.lean`, the
+counter machine of `CnfSat.lean`, reversal), run on six new finite-state
+transition tables. Binary addition is never computed by a machine; it is
+checked: the certificate contains every partial sum, and one of the tables
+checks each addition bit by bit with a carry.
 
 This says nothing about whether Subset Sum is in P.
 

@@ -277,7 +277,7 @@ it is in NP and every language in NP reduces to it.
 | `HittingSet` | Hitting Set (at most `k` elements meeting every set of a family) is NP-complete, by reduction from CNF-SAT. | `hittingSet_npComplete` | The code writes the family as a CNF code (element `e` = literal with variable `e / 2`), chosen so the reduction copies its input; equivalence with a plain unary element code is not formalized. |
 | `SetCover` | Set Cover (at most `k` sets of a family covering the numbers below `n`) is NP-complete, by a machine-computed duality with Hitting Set. | `setCover_npComplete` | Explicit universe; elements in plain unary; the union-of-family variant is not formalized. |
 | `StrictGraphs` | The five graph problems remain NP-complete when only canonical codes of clean instances (no loops, no edges outside the vertex range) count as members; recognising such codes is in P. | `inP_strictCode`, `independentSetStrict_npComplete` | Repeated edges and any `k` are still allowed; numbers remain unary. |
-| `SubsetSum` | Subset Sum (does some sublist of a list of numbers add up to a target?) with numbers written in binary is NP-complete, by reduction from 3-SAT. | `subsetSum_npComplete` | One particular binary format (little-endian, target first); other formats are not formalized. |
+| `SubsetSum` | Subset Sum (does some sublist of a list of numbers add up to a target?) with numbers written in binary is NP-complete, by reduction from 3-SAT. | `subsetSum_npComplete` | One particular binary format (little-endian, target first, leading zeros allowed and used by the reduction); other formats and a strict canonical format are not formalized. |
 | `CoNP` | coNP-hardness and coNP-completeness; unsatisfiability is coNP-complete; if P = NP then NP = coNP; NP = coNP exactly when unsatisfiability is in NP. | `pNeNP_of_not_npEqCoNP`, `npEqCoNP_iff_inNP_compl_cnfSat` | Only the implication from P = NP to NP = coNP is proved; nothing is decided. |
 
 Closure properties and coNP:
@@ -436,9 +436,7 @@ Limits:
   not by complexity theorists.
 - **The proofs are not idiomatic.** They have not been reviewed for style,
   generality or maintainability.
-- **Encodings are sometimes non-standard.** The NP-completeness results use
-  unary indices and decoders that accept every bitstring. The binary variants
-  are not formalized.
+- **Encodings are sometimes non-standard.** The NP-completeness results use decoders that accept every bitstring and, except for Subset Sum, unary indices and numbers. Binary variants of the other problems are not formalized.
 - **Nothing has been accepted into any library.** The only outside acceptance
   is the four Left to Solve steps, merged after that project's automatic
   check.

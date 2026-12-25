@@ -16,7 +16,7 @@ from check_axiom_report import check
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formalization"
 IMPORT = re.compile(r"^(?:public )?import (PvsNpCertificates(?:\.[A-Za-z0-9_]+)*)$", re.M)
-PRINT = re.compile(r"^#print axioms ([A-Za-z0-9_.]+)$", re.M)
+PRINT = re.compile(r"^#print axioms ([A-Za-z0-9_.']+)$", re.M)
 NAMESPACE = re.compile(r"^namespace ([A-Za-z0-9_.]+)$", re.M)
 
 
