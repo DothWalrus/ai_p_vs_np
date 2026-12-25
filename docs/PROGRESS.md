@@ -527,6 +527,41 @@ agrees with Mathlib's `SimpleGraph.IsClique` (`Clq.isClq_iff_simpleGraph`).
 
 This says nothing about whether Clique is in P.
 
+### 3-Colourability is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972; Garey, Johnson
+and Stockmeyer 1976).
+
+[`ThreeColoring.lean`](../formalization/PvsNpCertificates/ThreeColoring.lean)
+(about 1600 lines) defines `TCol.Colorable3 n E` (some assignment of three
+colours gives different colours to the endpoints of every listed edge whose
+endpoints are both among `0..n-1`) and the language `ThreeColorable`, using
+the code and total decoder of Independent Set with the number `k` ignored,
+and proves `threeColorable_npComplete`, `threeSat_reducible_threeColorable`
+and `pEqNP_iff_inP_threeColorable`.
+
+Hardness is the classical reduction from 3-SAT with a palette triangle, a
+pair of vertices per variable and OR-gadgets per clause. The gadgets are
+chained, one per literal, rather than arranged as the usual two-gadget tree,
+so clauses of width one and two need no padding; an empty clause or a clause
+with more than three literals produces an edge no colouring can satisfy
+(`TCol.graph_correct`). The map is computed for every bitstring by a
+transducer and the counter machine of `CnfSat.lean` (`TCol.tcRed_spec`,
+`TCol.tcRed_mem`). Membership in NP is a verifier assembled from existing
+machines (`TCol.np_correct`). No new Turing machine was written.
+
+Conventions to know: all numbers in unary; total decoder (a string ending
+inside the edge list decodes to `n = 0` and is a member, the empty string
+included); edges with an endpoint outside `0..n-1` impose nothing; a loop on
+an in-range vertex makes the instance a non-member; the reduction emits a
+variable gadget for every index below `|w|`. For loop-free edge lists the
+semantics agrees with Mathlib's `SimpleGraph.Colorable 3` on `Fin n`
+(`TCol.colorable3_iff_simpleGraph`). The file's docstring claims without
+proof that the reduction's outputs are loop-free; no theorem depends on it.
+
+This says nothing about whether 3-Colourability is in P.
+
 ### Exponential time: P ⊆ NP ⊆ EXP and P ≠ EXP (Lean)
 
 Status: **kernel-checked; independently audited**
