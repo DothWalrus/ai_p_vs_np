@@ -615,6 +615,43 @@ yes-instance. The pinned Mathlib has no notion of dominating set; the bridge
 
 This says nothing about whether Dominating Set is in P.
 
+### Hitting Set is NP-complete (Lean)
+
+Status: **kernel-checked; headline statements confirmed by the synthesizing
+agent; not yet independently audited.** Classical (Karp 1972).
+
+[`HittingSet.lean`](../formalization/PvsNpCertificates/HittingSet.lean)
+(about 1100 lines) defines `HSet.HasHit F k` (some set of at most `k` natural
+numbers contains an element of every set of the family `F`) and the language
+`HittingSet`, and proves `hittingSet_npComplete`,
+`cnfSat_reducible_hittingSet` and `pEqNP_iff_inP_hittingSet`.
+
+An instance is a family and a budget; there is no separate universe, which
+loses nothing (`HSet.hasHit_iff_union`, `HSet.hasHit_iff_universe`). The
+code is the budget in unary, a separator, and then the family written as a
+CNF code in which a set is a clause and the element `e` is the literal with
+variable `e / 2` and sign given by the parity of `e`. This is a bijective
+code of families (`HSet.decodeHS_encodeHS`, `HSet.encodeHS_injective`), but
+a reader should know that it was chosen so that the classical reduction from
+CNF-SAT (a pair `{2x, 2x+1}` per variable, a set per clause, budget the
+number of variables) copies the input formula verbatim after a prefix
+(`HSet.hsRed_spec`, `HSet.hit_correct`, `HSet.hsRed_mem`). Membership in NP
+is a verifier assembled from existing machines (`HSet.hv_correct`). No new
+Turing machine was written.
+
+Conventions to know: a string with no `false` decodes to the empty family and
+is a member (the empty string included); an unfinished last set is dropped; a
+family containing the empty set is a no-instance. The reductions to and from
+Vertex Cover in the file are corollaries of NP-completeness, not gadget
+reductions; Vertex Cover as the special case of two-element sets is proved as
+mathematics only (`HSet.hasCover_iff_hasHit`).
+
+Set Cover is not formalized as a language. Only the duality
+`HSet.hasHit_iff_hasSetCover_dual` between hitting sets of a family and set
+covers of the dual family is proved, as a statement about finite families.
+
+This says nothing about whether Hitting Set is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; headline statements confirmed by the synthesizing

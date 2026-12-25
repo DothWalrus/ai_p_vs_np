@@ -38,3 +38,4 @@ public import PvsNpCertificates.Clique
 public import PvsNpCertificates.ThreeColoring
 public import PvsNpCertificates.DominatingSet
 public import PvsNpCertificates.CoNP
+public import PvsNpCertificates.HittingSet
