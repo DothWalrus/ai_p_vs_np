@@ -29,8 +29,8 @@ Three things are unusual about it:
 - Separate AI agents, working without the authors' conclusions, then audited
   the *statements*: do the definitions and theorems say what the accompanying
   prose says they say? Their reports are in
-  [`research/reports/`](../research/reports/). Each of the 50 files except the
-  most recent, `UndirHamCycle`, is in the scope of at least one report.
+  [`research/reports/`](../research/reports/). Each of the 50 files is in the
+  scope of at least one report.
 
 The proofs are long and are not written to be read. The statements are short,
 and this guide is about them.

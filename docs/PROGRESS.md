@@ -1682,20 +1682,22 @@ counter machine, the scan for an error symbol and the negation of
 Not proved in this file: the undirected Hamiltonian cycle problem, which is
 the subject of the next section. Not proved anywhere in the repository:
 Hamiltonian path (directed or undirected) and the travelling salesman
-problem; a strict format in which only canonical codes are members (no
-strict language is defined, although the outputs of the reduction are
-canonical codes); the variant with binary vertex numbers. For the directed
-problem no comparison with a Mathlib notion is made: Mathlib's Hamiltonian
-cycles are those of undirected simple graphs, and the comparison is made for
-the undirected problem in the next section.
+problem; for the two Hamiltonian cycle problems, a strict format in which
+only canonical codes are members (no strict language is defined for them,
+although the outputs of both reductions are canonical codes) and the variant
+with binary vertex numbers. For the directed problem no comparison with a
+Mathlib notion is made: Mathlib's Hamiltonian cycles are those of undirected
+simple graphs, and the comparison is made for the undirected problem in the
+next section.
 
 This says nothing about whether Directed Hamiltonian Cycle is in P.
 
 ### Undirected Hamiltonian Cycle is NP-complete (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical (Karp
-1972; the reduction from the directed problem is the textbook vertex
-splitting, in which every vertex becomes a path of three vertices).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-30-undirected-hamiltonian-cycle-independent-audit.md)).
+Classical (Karp 1972; the reduction from the directed problem is the textbook
+vertex splitting, in which every vertex becomes a path of three vertices).
 
 [`UndirHamCycle.lean`](../formalization/PvsNpCertificates/UndirHamCycle.lean)
 (about 3100 lines) defines the language `UndirHamCycle` with the semantics
@@ -1725,7 +1727,13 @@ when the edge between them is listed in both orientations
 the definition: the condition on the cyclic arrangement alone holds for the
 graph without vertices, fails for one vertex, and holds for two vertices
 exactly when they are joined by an edge (`UHam.arrangement_zero`,
-`UHam.not_arrangement_one`, `UHam.arrangement_two`). The conventions differ
+`UHam.not_arrangement_one`, `UHam.arrangement_two`). Membership of the graph
+with one vertex is Mathlib's convention and not the plain textbook
+definition, under which a Hamiltonian graph has a cycle through all its
+vertices and so at least three of them. The two readings differ exactly on
+the strings that decode to `n = 1`; the variant without the convention is
+not formalized, and the reduction below never produces such a string (its
+outputs have at least three vertices). The conventions differ
 from those of `DirHamCycle`, where the graph without vertices is a member,
 one vertex needs the loop and two vertices need both arcs.
 
