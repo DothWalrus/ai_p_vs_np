@@ -1545,9 +1545,11 @@ Nothing here bears on whether `PEqNP` or `PNeNP` holds.
 
 ### Directed Hamiltonian Cycle is NP-complete (Lean)
 
-Status: **kernel-checked; not yet independently audited.** Classical (Karp
-1972; the reduction is the textbook one from satisfiability, as in Sipser's
-Theorem 7.46, closed into a cycle and with subdivided vertices).
+Status: **kernel-checked; independently audited**
+([report](../research/reports/2026-12-30-directed-hamiltonian-cycle-independent-audit.md)).
+Classical (Karp 1972; the reduction is the textbook one from satisfiability,
+as in Sipser's Theorem 7.46, closed into a cycle and with subdivided
+vertices).
 
 [`HamCycle.lean`](../formalization/PvsNpCertificates/HamCycle.lean) (about
 4300 lines) defines the language `DirHamCycle` with the semantics
@@ -1626,26 +1628,34 @@ abstract vertex type (`DHam.gad_iff`, from `DHam.gad_sound`, a local
 argument about the successor and the predecessor of a vertex on the cycle,
 and `DHam.gad_complete`, an explicit cycle) and transferred by an explicit
 numbering (`DHam.gnum_inj`, `DHam.gnum_lt`, `DHam.gnum_surj`,
-`DHam.mem_hcE`). The graph differs from the textbook one: where the textbook
-has one junction vertex between two rows, one closing arc and one vertex per
-clause, this graph has an exit followed by an entry, the path through the
-three hub vertices, and a path of three vertices per clause. That was chosen
-so that every vertex number is a sum of the two counters of the counter
-machine and a constant. The textbook graph itself is not formalized.
+`DHam.mem_hcE`). The graph differs from the textbook one. The textbook
+theorem is about Hamiltonian paths from a first to a last vertex, and its
+graph becomes an instance of the cycle problem by one closing arc from the
+last vertex to the first. Where that graph has one junction vertex between
+two rows, the closing arc and one vertex per clause, this graph has an exit
+followed by an entry, the path through the three hub vertices, and a path of
+three vertices per clause. The textbook row also has two further end
+vertices outside its first and last separator; here the entry leads directly
+to these two separators, and they lead to the exit. That was chosen so that
+every vertex number is a sum of the two counters of the counter machine and
+a constant. The textbook graph itself is not formalized.
 
 `DHam.hcRed_spec` holds for every bitstring `w`: the output is exactly
 `ISet.encodeIS (hcE |w| f) (hcN |w| f) 0` for the formula `f` decoded from
 `w`, a canonical code of a loop-free graph with all arcs in range
-(`DHam.hcE_noLoop`, `DHam.hcE_lt`). There is one row for every index below
-`|w|`, whether or not it occurs in `f` (all variables of `f` are below
-`|w|`), and one clause path for every clause of `f`. There are no empty
+(`DHam.hcE_noLoop`, `DHam.hcE_lt`). Arcs can be listed twice: if `f` has no
+clause, the first and the last separator of a row are the same vertex, and
+the list contains two arcs of every row twice. There is one row for every
+index below `|w|`, whether or not it occurs in `f` (all variables of `f` are
+below `|w|`), and one clause path for every clause of `f`. There are no empty
 clause slots and there is no junk: literals after the last end of a clause
 and an index cut short by the end of the input, which the decoder of
 formulas drops, produce no output. The empty string is mapped to the code of
 the directed triangle (`DHam.hcRed_nil`). The machine reads the code into
-unary runs, repeats them with one round of `Clique.lean` once for every
-index, and a finite-state writer emits, clause by clause, instructions for
-the counter machine of `CnfSat.lean`, which writes the unary vertex numbers.
+unary runs, repeats them with one round of `Clique.lean`, once for the
+clause paths and once for every index below `|w|`, and a finite-state writer
+emits, clause by clause, instructions for the counter machine of
+`CnfSat.lean`, which writes the unary vertex numbers.
 No new Turing machine was written: the file defines four transition tables
 (`DHam.hrδ`, `DHam.hwδ`, `DHam.vpδ`, `DHam.vwδ`) that are run by the existing
 generic transducer machine, and reuses the round of `Clique.lean`, the
@@ -2013,8 +2023,9 @@ about growth rates.
   ([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
   The Python formula-size check has had no independent review.
 - Most NP-completeness results use unary indices and total decoders. Strict
-  formats are formalized only for the five graph problems, for Subset Sum
-  and for Partition, and binary encodings only in `SubsetSum.lean` and
+  formats are formalized only for the five undirected graph problems, for
+  Subset Sum and for Partition (not for Directed Hamiltonian Cycle), and
+  binary encodings only in `SubsetSum.lean` and
   `Partition.lean` (numbers, in one format) and `CnfSatBin.lean` (variable
   indices); other binary encodings are not
   formalized. 3-SAT with exactly three literals per clause is formalized
