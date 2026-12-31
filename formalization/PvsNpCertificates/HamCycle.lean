@@ -292,11 +292,11 @@ length of the input instead of one row for every variable that occurs.
 In this file: the undirected Hamiltonian cycle problem (it is proved
 NP-complete in `UndirHamCycle.lean`, where its definition is also compared
 with Mathlib's `SimpleGraph.IsHamiltonian`). Anywhere in the repository:
-Hamiltonian path (directed or
-undirected); the travelling salesman problem; a strict format in which only
+Hamiltonian path (directed or undirected); the travelling salesman problem;
+and, for the two Hamiltonian cycle problems, a strict format in which only
 canonical codes are members (the outputs of the reduction are canonical
 codes of loop-free graphs with all arcs in range, but no strict language is
-defined here); binary vertex numbers; any restriction to special graph
+defined here), binary vertex numbers and any restriction to special graph
 classes. No comparison with a Mathlib notion of Hamiltonian digraph is made
 (Mathlib's `SimpleGraph.IsHamiltonian` is about undirected simple graphs).
 
