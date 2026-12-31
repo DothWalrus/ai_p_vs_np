@@ -615,31 +615,37 @@ the other projects' definitions; the table gives the caveat.
 | `LeftToSolve`, `LeftToSolveR1` | The same for the Left to Solve statement, and two steps of reductions posted there. | `lts_main_iff`, `LTS.R3_H3`, `LTS.R1_H2_R1_H2` | The same caveat for the equivalence. The two steps were later checked and merged upstream (below). |
 
 On Left to Solve, contributors post *reductions*: lists of intermediate steps
-that would together imply a problem's statement. Four proofs of such steps
-from this project were merged into the upstream repository on 2026-12-24
-(pull requests 354800, 354941, 355832 and 355836), after passing upstream's
-own automatic check. The last two exist only as files for the upstream
-toolchain, in [`research/upstream/`](../research/upstream/); they are not part
-of this repository's Lean project and are not covered by its replay script.
+that would together imply a problem's statement. Five proofs of such steps
+from this project were merged into the upstream repository, four on
+2026-12-24 (pull requests 354800, 354941, 355832 and 355836) and one on
+2026-12-25 (pull request 367815), after passing upstream's own automatic
+check. The third and fourth exist only as files for the upstream toolchain,
+in [`research/upstream/`](../research/upstream/), and the fifth only in the
+upstream repository; they are not part of this repository's Lean project and
+are not covered by its replay script.
 
-These four steps are **machine-construction facts**. They say that certain
+These five steps are **machine-construction facts**. They say that certain
 machines built from given ones (compositions, paddings, a parse-and-compare
 verifier) run within stated time bounds. They are not progress on the
 problem. Where the progress report looks at the rest of a reduction, the
 difficulty lies elsewhere: the reduction containing `R1.H2.R1.H2` also needs
-a hypothesis that, given the other steps, implies P ≠ NP, and the other
-unproved step of the reduction containing `R3.H3` reads informally as
-NEXP ⊄ EXP, a well-known open problem. On that site a step earns points only
-if its whole reduction is completed, and for a reduction to P ≠ NP that is
-not to be expected.
+a hypothesis that, given the other steps, implies P ≠ NP, and the one step
+of the reduction containing `R3.H3` that is still unproved, `R3.H1`, is the
+statement NEXP ⊄ EXP, a well-known open problem. Its Lean statement was read
+closely on 2026-12-30
+([report](../research/reports/2026-12-30-step-r3-h1-statement-reading.md)):
+it says exactly that, and no degenerate case settles it. On that site a step
+earns points only if its whole reduction is completed, and for a reduction
+to P ≠ NP that is not to be expected.
 
 One further contribution is a *review report*
 ([issue 355745](https://github.com/lefttosolve2/open-math-agents/issues/355745)):
 a Lean disproof, compiled with the upstream toolchain and kept in
 `research/upstream/`, of step `R7.H3` of another contributor's reduction. The step
 asserted that a table-lookup function has no polynomial-size circuits; it has
-circuits of linear size. The progress report records it as not yet confirmed
-by upstream contributors. A proof of one further item of the site's
+circuits of linear size. Another contributor had reported the same defect
+earlier, so the issue was closed as a duplicate of that report, which was
+still open on 2026-12-30. A proof of one further item of the site's
 catalogue, `mse-122690`, was prepared and not submitted, because upstream has
 that statement under review. Details are in
 [`research/upstream/README.md`](../research/upstream/README.md).
@@ -826,9 +832,9 @@ progress on P versus NP.
   circuits and of the graph and set problems.
 - The definition of the polynomial hierarchy by oracle machines, and its
   equivalence with the definition used here.
-- Upstream: the review report on step `R7.H3` awaits confirmation, and the
-  prepared proof of `mse-122690` is held back while upstream reviews that
-  statement.
+- Upstream: the defect of step `R7.H3` awaits confirmation there (the earlier
+  report by another contributor is still open), and the prepared proof of
+  `mse-122690` is held back while upstream reviews that statement.
 - A trial of the setup script on a fresh copy of the repository.
 
 ## What this is good for, honestly

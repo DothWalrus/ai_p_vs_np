@@ -169,8 +169,19 @@ by the maintainer's account. It passed upstream's CI check and was **merged on
 2026-12-24**. So this statement is now checked by the upstream project against
 its own declarations, not only against the local copies. It is the textbook padding bound (if `D` is in P then
 `x ↦ D(enc(x) 1^(2^p(|x|)))` is in EXP), a machine-construction fact and not
-progress on the problem. The other unproved step of that reduction, `R3.H1`,
-reads informally as NEXP ⊄ EXP, a well-known open problem.
+progress on the problem. Step `R3.H2` of that reduction had been proved by
+another contributor before (upstream pull request 298900, merged on
+2026-12-18). That leaves `R3.H1` as the only unproved step of the reduction.
+It was read closely on 2026-12-30
+([report](../research/reports/2026-12-30-step-r3-h1-statement-reading.md)):
+its Lean statement is a faithful statement of NEXP ⊄ EXP (equivalently
+EXP ≠ NEXP), a well-known open problem that implies P ≠ NP by this very
+reduction. No degenerate case makes it provable or false for a formal reason.
+The unfolding of the statement and the degenerate cases are kernel-checked in
+scratch files for the upstream toolchain; that the two formal classes are the
+textbook EXP and NEXP is a written argument, not formalized. Neither `H1` nor
+its negation is proved, and the reduction cannot be completed without
+settling that open problem.
 
 [`LeftToSolveR1.lean`](../formalization/PvsNpCertificates/LeftToSolveR1.lean)
 proves `LTS.R1_H2_R1_H2`, the statement of step `opg-p-vs-np.R1.H2.R1.H2` of
@@ -205,11 +216,17 @@ Two further step proofs prepared for the same upstream problem,
 Lean project; they are kept in [`research/upstream/`](../research/upstream/),
 passed upstream's check, and were merged upstream on 2026-12-24 (pull requests
 355832 and 355836). The same directory holds a disproof of the upstream step
-`ComplexityTheory.P_ne_NP.R7.H3`, reported upstream as issue 355745 and not
-yet confirmed there, and a prepared proof of `mse-122690` that was not
-submitted because upstream has that statement under review. On that site a
-step's points are held until its whole reduction closes, so none of these
-steps of P versus NP earns points; they are machine-construction facts.
+`ComplexityTheory.P_ne_NP.R7.H3`, reported upstream as issue 355745, and a
+prepared proof of `mse-122690` that was not submitted because upstream has
+that statement under review. Another contributor had reported the same defect
+of `R7.H3` earlier (issue 257088, of 2026-12-11), so issue 355745 was closed as
+a duplicate on 2026-12-25; the earlier report was still open on 2026-12-30. A
+fifth step, `ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H4` (a combination
+of two calls of a polynomial-time function is polynomial-time), was proved
+for the upstream toolchain and merged upstream on 2026-12-25 (pull request
+367815); its file exists only upstream. On that site a step's points are held
+until its whole reduction closes, so none of these steps of P versus NP earns
+points; they are machine-construction facts.
 
 ### An NP-complete language exists (Lean)
 
