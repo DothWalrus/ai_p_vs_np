@@ -1688,6 +1688,160 @@ cycles of undirected simple graphs is made.
 
 This says nothing about whether Directed Hamiltonian Cycle is in P.
 
+### Undirected Hamiltonian Cycle is NP-complete (Lean)
+
+Status: **kernel-checked; not yet independently audited.** Classical (Karp
+1972; the reduction from the directed problem is the textbook vertex
+splitting, in which every vertex becomes a path of three vertices).
+
+[`UndirHamCycle.lean`](../formalization/PvsNpCertificates/UndirHamCycle.lean)
+(about 3100 lines) defines the language `UndirHamCycle` with the semantics
+`UHam.HasHamCycle n E` and proves `undirHamCycle_npComplete`,
+`inNP_undirHamCycle`, `dirHamCycle_reducible_undirHamCycle`,
+`npHard_undirHamCycle` and `pEqNP_iff_inP_undirHamCycle`, on top of
+`npHard_dirHamCycle`. A graph is a number `n` of vertices `0, …, n - 1` and a
+list `E` of pairs of numbers; two different numbers are adjacent when a
+listed pair joins them, in either orientation (`UHam.Adj`).
+`UHam.HasHamCycle n E` says: `n = 1`, or `n ≥ 3` and some cyclic arrangement
+(a Mathlib `Cycle ℕ`) contains every number below `n` exactly once and
+nothing else, and every entry is adjacent to the next one, the last to the
+first. The list form is `UHam.hasHamCycle_iff_list`.
+
+The definition agrees with Mathlib's for every `n`.
+`UHam.hasHamCycle_iff_isHamiltonian` states, with no hypothesis, that
+`UHam.HasHamCycle n E` holds exactly when the simple graph on `Fin n` in
+which two different vertices are adjacent iff a listed pair joins them
+(built with `SimpleGraph.fromRel`) satisfies `SimpleGraph.IsHamiltonian`.
+For `n ≥ 3` that is a closed walk which is a Hamiltonian cycle in Mathlib's
+sense (`UHam.hasHamCycle_iff_walk`). The conventions for fewer than three
+vertices are therefore Mathlib's: the graph with one vertex is Hamiltonian
+whatever is listed (`UHam.hasHamCycle_one`), the graph without vertices is
+not (`UHam.not_hasHamCycle_zero`), and no graph with two vertices is, also
+when the edge between them is listed in both orientations
+(`UHam.not_hasHamCycle_two`). This is the effect of the case distinction in
+the definition: the condition on the cyclic arrangement alone holds for the
+graph without vertices, fails for one vertex, and holds for two vertices
+exactly when they are joined by an edge (`UHam.arrangement_zero`,
+`UHam.not_arrangement_one`, `UHam.arrangement_two`). The conventions differ
+from those of `DirHamCycle`, where the graph without vertices is a member,
+one vertex needs the loop and two vertices need both arcs.
+
+The code is the unary graph code of `IndependentSet.lean` with its total
+decoder: the listed pairs, then the number `n` of vertices, then a number
+`k`, which is ignored (`UHam.encodeIS_mem_undirHamCycle` holds for every
+`k`). Conventions to know: loops are irrelevant
+(`UHam.hasHamCycle_noLoop`); the orientation in which the pairs are listed
+is irrelevant: reversing all of them changes nothing
+(`UHam.hasHamCycle_swap`), and in general only the adjacency between
+vertices matters (`UHam.hasHamCycle_congr`); a pair with a number `≥ n` is
+permitted and cannot be used (`UHam.hasHamCycle_filter`); repeated pairs and
+the order of the list do not matter (`UHam.hasHamCycle_dedup`,
+`UHam.hasHamCycle_perm`). For `n ≥ 3` the graph is Hamiltonian exactly when
+the directed graph whose arcs are the listed pairs in both orientations has
+a Hamiltonian cycle in the sense of `HamCycle.lean`
+(`UHam.hasHamCycle_iff_dir`). In a member with `n ≥ 3` every vertex has two
+different neighbours (`UHam.hasHamCycle_two_neighbours`), and a member is
+connected: a property of vertices that is passed on to neighbours and holds
+for one vertex holds for all (`UHam.hasHamCycle_closed`). Membership of an
+ill-formed string is membership of the instance that the total decoder
+returns. A string that ends inside the list of pairs decodes to the complete
+pairs read and to `n = 0` (`UHam.decodeIS_cut_boundary`,
+`UHam.decodeIS_cut_first`, `UHam.decodeIS_cut_second`) and is not a member
+(`UHam.notMem_undirHamCycle_of_zero`), in particular the empty string
+(`UHam.nil_notMem_undirHamCycle`); a string that ends inside the run for `n`
+decodes to the pairs read and, as `n`, to the number of `true`s read so far
+(`UHam.decodeIS_cut_run`). Sanity checks: the triangle (listed as
+`(0, 1), (2, 1), (2, 0)`, a string that is not in `DirHamCycle`), the cycle
+on four vertices and the complete graph on four vertices without one edge
+are members; the path on three vertices, the star with three leaves and two
+disjoint triangles are not (`UHam.triangle_mem_undirHamCycle`,
+`UHam.fourCycle_mem_undirHamCycle`, `UHam.k4MinusEdge_mem_undirHamCycle`,
+`UHam.path_notMem_undirHamCycle`, `UHam.star_notMem_undirHamCycle`,
+`UHam.twoTriangles_notMem_undirHamCycle`). Chosen for the convenience of the
+proof: the reuse of the Independent Set code with an ignored third
+component, Mathlib's conventions for fewer than three vertices, and the
+certificate format of the directed problem.
+
+Membership in NP is a verifier (`UHam.uV`). The certificate is that of the
+directed problem: the vertices in the order of the cycle, each in unary and
+closed by `false`, the first vertex not repeated at the end. `UHam.uV_iff`:
+the verifier accepts `(x, c)` exactly when the instance decoded from `x` has
+exactly one vertex, or has at least three vertices and the entries of `c`
+are a Hamiltonian cycle of it, in list form. This holds for every `x` and
+`c`, so the verifier is sound for every certificate (`UHam.uV_sound`); for
+an instance with one vertex it accepts every certificate. Every member has
+an accepted certificate of length at most `|x|^2` (`UHam.uV_complete`). The
+machine reuses the directed verifier: the same packer and the same two
+rounds of `Clique.lean`, which make one copy for every pair `(j, i)` of
+numbers up to `n`, and a writer (`UHam.uwδ`) that is the directed writer
+with one more bit of state, so that a listed pair counts as the arc `(i, j)`
+when it is `(i, j)` or `(j, i)`. A second transducer (`UHam.ncδ`) follows
+the total decoder on the instance and counts the units of `n` up to three;
+the verifier accepts when `n = 1`, or `n ≥ 3` and no copy reports an error.
+The machine-free form of the test is `UHam.uAccB` (`UHam.uV_spec`, an
+equation for every pair `(x, c)`; `UHam.uAccB_iff`). The kernel evaluates
+the verifier on nine examples (`UHam.uV_accepts_triangle`,
+`UHam.uV_accepts_reversed`, `UHam.uV_rejects_repeated`,
+`UHam.uV_rejects_missing`, `UHam.uV_rejects_nonEdge`,
+`UHam.uV_rejects_closing`, `UHam.uV_accepts_one`, `UHam.uV_rejects_two`,
+`UHam.uV_rejects_zero`).
+
+Hardness is a reduction from `DirHamCycle` (`UHam.uRed`). For a directed
+graph `(n, E)` with `n ≥ 1` the split graph has `3 n` vertices: the vertex
+`v` becomes the path `3 v, 3 v + 1, 3 v + 2` (entry, middle, exit), and
+every listed arc `(u, v)` becomes the pair `(3 u + 2, 3 v)` from the exit of
+`u` to the entry of `v`. `UHam.split_pos`: for `n ≥ 1` the directed graph
+has a Hamiltonian cycle exactly when the split graph is Hamiltonian
+(`UHam.split_complete` replaces every vertex by its triple;
+`UHam.split_sound` uses that a middle vertex has only its two neighbours in
+the triple, so that all triples are passed in the same direction). With one
+vertex the directed graph needs the loop, whose image closes the path to a
+triangle; with two vertices both arcs, whose images close a cycle on six
+vertices; for `n ≥ 1` an arc with an endpoint `≥ n` becomes a pair with a
+number `≥ 3 n`, which cannot be used. The two conventions disagree for
+`n = 0`: the graph without vertices is a member of `DirHamCycle` and is not
+Hamiltonian here. So an instance with `n = 0` is mapped to the triangle on
+three vertices, with the images of its listed pairs kept; this is a member
+whatever else is listed (`UHam.split_zero`). `UHam.split_iff` is the
+equivalence for exactly the map that the machine computes, for every `n`;
+it allows additional pairs `J` (in the machine, the closed unfinished pair),
+which must be absent unless `n = 0`.
+
+`UHam.uRed_spec` holds for every bitstring `w`: with `(E, n, k)` the
+instance decoded from `w`, the output is exactly the code
+`ISet.encodeIS (sE (E ++ uOpen w) ++ sT n) (sN n) k`. Its pair list consists
+of the images of the decoded pairs; then the image of the pair that `w` ends
+inside of, closed (`UHam.uOpen w`: at most one pair, empty unless `w` ends
+inside a pair, which can happen only if `n = 0`; `UHam.uOpen_length_le`,
+`UHam.uOpen_eq_nil`); then the two fixed edges of every triple, or the
+triangle if `n = 0`. Its number of vertices is `3 n`, or `3` if `n = 0`, and
+its third component is `k`, copied. So an input that ends inside the list of
+pairs, which decodes to `n = 0` and is a member of `DirHamCycle`, is mapped
+to the code of a graph on three vertices whose pair list consists of the
+images of the complete pairs read, the image of the unfinished pair, closed,
+if the input ends inside a pair, and the triangle
+(`UHam.uRed_cut_boundary`, `UHam.uRed_cut_first`, `UHam.uRed_cut_second`), a
+member of `UndirHamCycle`. The pair list of the output has no loop
+(`UHam.split_noLoop`); it can contain pairs with a number out of range and
+repeated pairs. The empty string is mapped to the code of the triangle
+(`UHam.uRed_nil`). No new Turing machine was written: the
+reduction is one transition table (`UHam.sδ`) run by the existing generic
+transducer machine, followed by the counter machine of `CnfSat.lean`, which
+writes the vertex numbers of the triples; the verifier adds two transition
+tables (`UHam.ncδ`, `UHam.uwδ`) and reuses the packer of the directed
+verifier, the round of `Clique.lean`, the scan for a symbol and the
+combination of two deciders of `Closure.lean`, and the negation of
+`Complement.lean`.
+
+Not proved: Hamiltonian path (directed or undirected) and the travelling
+salesman problem; a strict format in which only canonical codes are members;
+the variant with binary vertex numbers; restrictions to special graph
+classes; an explicit reduction from the undirected to the directed problem
+as a machine. The comparison with Mathlib is made only for the simple graph
+that `SimpleGraph.fromRel` builds on `Fin n` from the pair list.
+
+This says nothing about whether Undirected Hamiltonian Cycle is in P.
+
 ### coNP, coNP-completeness and NP versus coNP (Lean)
 
 Status: **kernel-checked; independently audited**

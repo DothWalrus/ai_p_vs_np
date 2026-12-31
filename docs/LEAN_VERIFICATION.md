@@ -99,6 +99,11 @@ and `Quot.sound`:
   `DirHamCycle`, `dirHamCycle_npComplete`, `inNP_dirHamCycle`,
   `cnfSat_reducible_dirHamCycle`, `DHam.hcE_correct`, `DHam.hcRed_spec`,
   `DHam.hV_iff`, `DHam.encodeIS_mem_dirHamCycle`.
+- [`UndirHamCycle.lean`](../formalization/PvsNpCertificates/UndirHamCycle.lean):
+  `UndirHamCycle`, `undirHamCycle_npComplete`, `inNP_undirHamCycle`,
+  `dirHamCycle_reducible_undirHamCycle`,
+  `UHam.hasHamCycle_iff_isHamiltonian`, `UHam.split_iff`, `UHam.uRed_spec`,
+  `UHam.uV_iff`, `UHam.encodeIS_mem_undirHamCycle`.
 - [`SubsetSum.lean`](../formalization/PvsNpCertificates/SubsetSum.lean):
   `SubsetSum`, `subsetSum_npComplete`, `threeSat_reducible_subsetSum`,
   `SSum.red_correct`, `SSum.ssV_correct`, `SSum.encodeSS_mem_subsetSum`.
