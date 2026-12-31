@@ -17,7 +17,7 @@ one.** No new theorem is claimed.
 
 It is a collection of proofs, in the proof language Lean 4, of *known,
 classical* results of complexity theory: facts found in textbooks, some of
-them more than fifty years old. There are 49 Lean files with about 57,000
+them more than fifty years old. There are 50 Lean files with about 60,000
 lines. The results about P and NP are all stated for one fixed, formal
 definition of those classes.
 
@@ -102,8 +102,8 @@ files that contain the tokens `sorry`, `admit`, `set_option` or
 registered in the project. Its reports are kept in
 [`formalization/evidence/`](../formalization/evidence/).
 
-At present 1,956 theorems in the 49 files pass it: the figure is from a full
-run over all 49 files, made on 2026-12-25 after `HamCycle` was added.
+At present 2,129 theorems in the 50 files pass it: the figure is from a full
+run over all 50 files, made on 2026-12-30 after `UndirHamCycle` was added.
 
 The tool has two limits. It checks only theorems that carry a `#print axioms`
 line; a lemma without one is covered only if a checked theorem depends on it.
