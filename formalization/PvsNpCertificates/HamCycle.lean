@@ -30,9 +30,10 @@ satisfiability, Sipser, "Introduction to the Theory of Computation",
 Theorem 7.46, closed into a cycle and with subdivided vertices, see below).
 Nothing here bears on whether P = NP.
 
-Only the DIRECTED problem is treated. The undirected Hamiltonian cycle
-problem, the Hamiltonian path problems and the travelling salesman problem
-are not formalized.
+Only the DIRECTED problem is treated in this file. The undirected
+Hamiltonian cycle problem is treated in `UndirHamCycle.lean`, by a reduction
+from the problem of this file. The Hamiltonian path problems and the
+travelling salesman problem are not formalized.
 
 ## The language
 
@@ -209,16 +210,22 @@ the numbers below `3 (K + 1) (L + 1)` (`DHam.gnum_inj`, `DHam.gnum_lt`,
 `sep i q, va i q, vb i q` at offsets `3 q + 1, 3 q + 2, 3 q + 3` and
 `tout i` at offset `3 K + 2`. `DHam.mem_hcE`: the pairs of `hcE L f` are
 exactly the images of the arcs. So `hcE L f` has no loop and no pair out of
-range (`DHam.hcE_noLoop`, `DHam.hcE_lt`). `DHam.hcE_example` shows the list
-for `x₀ ∨ ¬x₀`.
+range (`DHam.hcE_noLoop`, `DHam.hcE_lt`). It can list an arc twice: for a
+formula without clauses `sep i 0` and `sep i K` are the same vertex, and
+the arcs `tin i → sep i 0` and `sep i 0 → tout i` are listed twice in every
+row. `DHam.hcE_example` shows the list for `x₀ ∨ ¬x₀`.
 
 Differences from the textbook construction, chosen for the convenience of
 the machine (every vertex number is then a sum of the two counters of the
 counter machine and a constant): the junction between two consecutive rows
 is the pair `tout i → tin (i + 1)` instead of one vertex; the closing arc
-is replaced by the path `tout (L - 1) → h0 → h1 → h2 → tin 0`; a clause
-vertex is replaced by the path `ci q → cm q → co q`, entered at `ci q` and
-left at `co q`.
+is replaced by the path `tout (L - 1) → h0 → h1 → h2 → tin 0` (the textbook
+theorem is about Hamiltonian paths; the closing arc is what turns its graph
+into an instance of the cycle problem); a clause vertex is replaced by the
+path `ci q → cm q → co q`, entered at `ci q` and left at `co q`; the row has
+no end vertices of its own (the textbook row has two more vertices, outside
+its first and last separator): `tin i` leads directly to `sep i 0` and
+`sep i K`, and these lead to `tout i`.
 
 ## The reduction
 
@@ -282,7 +289,10 @@ length of the input instead of one row for every variable that occurs.
 
 ## What is not proved
 
-The undirected Hamiltonian cycle problem; Hamiltonian path (directed or
+In this file: the undirected Hamiltonian cycle problem (it is proved
+NP-complete in `UndirHamCycle.lean`, where its definition is also compared
+with Mathlib's `SimpleGraph.IsHamiltonian`). Anywhere in the repository:
+Hamiltonian path (directed or
 undirected); the travelling salesman problem; a strict format in which only
 canonical codes are members (the outputs of the reduction are canonical
 codes of loop-free graphs with all arcs in range, but no strict language is

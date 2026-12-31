@@ -29,8 +29,8 @@ Three things are unusual about it:
 - Separate AI agents, working without the authors' conclusions, then audited
   the *statements*: do the definitions and theorems say what the accompanying
   prose says they say? Their reports are in
-  [`research/reports/`](../research/reports/). Each of the 49 files is in the
-  scope of at least one report.
+  [`research/reports/`](../research/reports/). Each of the 50 files except the
+  most recent, `UndirHamCycle`, is in the scope of at least one report.
 
 The proofs are long and are not written to be read. The statements are short,
 and this guide is about them.
@@ -48,8 +48,8 @@ In plain words, and in the order of the map further down:
 3. **A chain of classical problems is NP-complete**, that is, as hard as any
    problem in NP: circuit satisfiability, satisfiability of formulas (SAT and
    3-SAT), Independent Set, Vertex Cover, Clique, 3-Colourability, Dominating
-   Set, Hitting Set, Set Cover, Directed Hamiltonian Cycle, Subset Sum and
-   Partition.
+   Set, Hitting Set, Set Cover, Hamiltonian Cycle (for directed and for
+   undirected graphs), Subset Sum and Partition.
 4. **Some of these results are repeated for other ways of writing the
    input**: formats that reject badly written inputs, and numbers written in
    binary instead of as tally marks.
@@ -401,7 +401,7 @@ every language in NP
          ├─ 3-Colourability
          ├─ Dominating Set
          ├─ Hitting Set ─── Set Cover
-         ├─ Directed Hamiltonian Cycle
+         ├─ Directed Hamiltonian Cycle ─── Undirected Hamiltonian Cycle
          ├─ Subset Sum
          └─ Partition
 ```
@@ -451,7 +451,7 @@ Three things to know about every row of the table:
 | `SetCover` | Set Cover (at most `k` sets of a family covering the numbers below `n`) is NP-complete, by a machine-computed duality with Hitting Set. | `setCover_npComplete` | Explicit universe; elements in plain unary; the union-of-family variant is not formalized. |
 | `SubsetSum` | Subset Sum (does some sublist of a list of numbers add up to a target?) with numbers written in binary is NP-complete, by reduction from 3-SAT. | `subsetSum_npComplete` | One particular binary format (little-endian, target first, leading zeros allowed and used by the reduction); its strict canonical version is in `SubsetSumStrict`; other formats are not formalized. |
 | `Partition` | Partition (can a list of numbers be split into two parts of equal sum?) with numbers written in binary is NP-complete, by a reduction from 3-SAT that writes the numbers of the Subset Sum instance of `SubsetSum`, without its target, and one balancing number; it remains NP-complete when only canonical codes are members. | `partition_npComplete`, `partitionStrict_npComplete` | The one binary format of `SubsetSum` without a target (little-endian; in the lenient language leading zeros are allowed and used by the reduction; the empty string is a member of both languages); no explicit reduction from Subset Sum; other formats are not formalized. |
-| `HamCycle` | Directed Hamiltonian Cycle (a directed graph has a cycle through every vertex exactly once) is NP-complete, by a reduction from CNF-SAT and a verifier that checks a listed cycle. | `dirHamCycle_npComplete` | Directed graphs only, given as arc lists in the unary code and with the total decoder of Independent Set, with `k` ignored; the graph without vertices is a member; the reduction's graph closes the textbook construction into a cycle and replaces its junction and clause vertices by short paths; the undirected problem, Hamiltonian path and the travelling salesman problem are not formalized. |
+| `HamCycle` | Directed Hamiltonian Cycle (a directed graph has a cycle through every vertex exactly once) is NP-complete, by a reduction from CNF-SAT and a verifier that checks a listed cycle. | `dirHamCycle_npComplete` | Directed graphs only, given as arc lists in the unary code and with the total decoder of Independent Set, with `k` ignored; the graph without vertices is a member; the reduction's graph closes the textbook construction into a cycle and replaces its junction and clause vertices by short paths; the undirected problem is treated in `UndirHamCycle`; Hamiltonian path and the travelling salesman problem are not formalized. |
 | `UndirHamCycle` | Undirected Hamiltonian Cycle (an undirected graph has a cycle through every vertex exactly once) is NP-complete, by vertex splitting from the directed problem and a verifier that checks a listed cycle; the definition agrees with Mathlib's `SimpleGraph.IsHamiltonian` for every number of vertices. | `undirHamCycle_npComplete`, `UHam.hasHamCycle_iff_isHamiltonian` | Graphs given as pair lists in the unary code and with the total decoder of Independent Set, with `k` ignored; Mathlib's conventions for fewer than three vertices (the graph with one vertex is a member, graphs with no or two vertices are not), so the reduction maps a directed instance without vertices to a triangle; Hamiltonian path, the travelling salesman problem, strict formats and binary vertex numbers are not formalized. |
 
 ### 4. The same problems in stricter and more compact formats
@@ -465,8 +465,9 @@ the problems. The first table below shows for which.
 code of an instance, with nothing malformed and nothing left over. Every
 other string is a non-member. For the code in question this is the textbook
 "set of encodings of yes-instances". NP-completeness is proved for strict
-versions of the five undirected graph problems, of Subset Sum and of
-Partition; for Directed Hamiltonian Cycle no strict version is defined. For
+versions of five graph problems (Independent Set, Vertex Cover, Clique,
+3-Colourability and Dominating Set), of Subset Sum and of Partition; for the
+two Hamiltonian cycle problems no strict version is defined. For
 Subset Sum and Partition a clean-up map, proved correct on every input,
 turns every lenient input into a canonical code with the same answer. For
 the five graph problems no such general map is formalized; their strict
@@ -498,7 +499,7 @@ proved):
 | 3-SAT with exactly three literals per clause, repetitions counted | proved | not proved | unary |
 | Independent Set, Vertex Cover, Clique, 3-Colourability, Dominating Set | proved | proved (`StrictGraphs`) | unary |
 | Hitting Set, Set Cover | proved | not proved | unary |
-| Directed Hamiltonian Cycle | proved | not proved | unary |
+| Directed Hamiltonian Cycle, Undirected Hamiltonian Cycle | proved | not proved | unary |
 | Subset Sum, Partition | proved | proved (`SubsetSumStrict`, `Partition`) | binary, in one format |
 
 Each binary result is about one particular format. Other binary formats, and
@@ -506,7 +507,7 @@ translations between formats, are not formalized.
 
 | File | What is proved | Main theorem | Caveat |
 | --- | --- | --- | --- |
-| `StrictGraphs` | The five graph problems remain NP-complete when only canonical codes of clean instances (no loops, no edges outside the vertex range) count as members; recognising such codes is in P. | `inP_strictCode`, `independentSetStrict_npComplete` | Repeated edges and any `k` are still allowed; numbers remain unary. |
+| `StrictGraphs` | Independent Set, Vertex Cover, Clique, 3-Colourability and Dominating Set remain NP-complete when only canonical codes of clean instances (no loops, no edges outside the vertex range) count as members; recognising such codes is in P. | `inP_strictCode`, `independentSetStrict_npComplete` | Repeated edges and any `k` are still allowed; numbers remain unary. |
 | `SubsetSumStrict` | Subset Sum with binary numbers remains NP-complete when only canonical codes (no leading zeros, at least the target, nothing after the last number) are members: a polynomial-time normaliser reduces the lenient language to the strict one, and recognising canonical codes is in P. | `subsetSumStrict_npComplete`, `subsetSum_reducible_subsetSumStrict` | Still the one binary format of `SubsetSum` (little-endian, target first, three-token code); other binary formats and translations between formats are not formalized. |
 | `CnfSatBin` | Satisfiability of CNF formulas, and of formulas with at most three literals per clause, remains NP-complete when variable indices are written in binary. | `cnfSatBin_npComplete`, `threeSatBin_npComplete` | One particular binary format (little-endian rows, leading zeros allowed, every bitstring decodes to a formula); the hardness reduction only renames the variable `x` to `2^x - 1`, whose numeral is `x` one bits (one digit for every unary mark, so nothing is compressed); other binary formats are not formalized. |
 | `ExactThreeSat` | Satisfiability of CNF formulas with exactly three literals in every clause is NP-complete, by a padding reduction from 3-SAT with at most three literals per clause that is computed by one finite-state transducer. | `exactThreeSat_npComplete`, `threeSat_reducible_exactThreeSat` | A clause is a list, so repeated literals are allowed and counted, and the reduction's output uses them (clauses such as `¬z ∨ ¬z ∨ ¬z` and `l ∨ z ∨ z`); the variants with three pairwise different literals or three different variables per clause are not formalized; unary variable indices and the total decoder of `CnfSat`. |
@@ -793,10 +794,10 @@ python3 scripts/verify_lean_certificates.py
   consecutively; a translation that writes the index `x` as the binary
   numeral of `x`; a strict format; the exactly-three variant.
 - Strict formats for circuit satisfiability, for the satisfiability
-  languages, for Hitting Set, for Set Cover and for Directed Hamiltonian
-  Cycle.
-- The undirected Hamiltonian cycle problem, Hamiltonian path and the
-  travelling salesman problem. Only the directed cycle problem is proved.
+  languages, for Hitting Set, for Set Cover and for the two Hamiltonian
+  cycle problems.
+- Hamiltonian path and the travelling salesman problem. Only the two cycle
+  problems, for directed and for undirected graphs, are proved.
 - 3-SAT with three pairwise different literals, or with three different
   variables, in every clause.
 - The textbook translation from Subset Sum to Partition as an explicit map.

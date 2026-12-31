@@ -1,6 +1,6 @@
 # Progress and verification status
 
-Status as of 2026-12-25: **no proof that P ≠ NP or that P = NP; no new lower
+Status as of 2026-12-30: **no proof that P ≠ NP or that P = NP; no new lower
 bound or algorithm; no claim of a novel theorem.** The repository was started
 on 2026-12-23. It contains a Lean statement of the question with sanity
 checks, and a library of kernel-checked classical results, described section
@@ -1679,12 +1679,15 @@ generic transducer machine, and reuses the round of `Clique.lean`, the
 counter machine, the scan for an error symbol and the negation of
 `Complement.lean`.
 
-Not proved: the undirected Hamiltonian cycle problem, Hamiltonian path
-(directed or undirected) and the travelling salesman problem; a strict
-format in which only canonical codes are members (no strict language is
-defined, although the outputs of the reduction are canonical codes); the
-variant with binary vertex numbers. No comparison with Mathlib's Hamiltonian
-cycles of undirected simple graphs is made.
+Not proved in this file: the undirected Hamiltonian cycle problem, which is
+the subject of the next section. Not proved anywhere in the repository:
+Hamiltonian path (directed or undirected) and the travelling salesman
+problem; a strict format in which only canonical codes are members (no
+strict language is defined, although the outputs of the reduction are
+canonical codes); the variant with binary vertex numbers. For the directed
+problem no comparison with a Mathlib notion is made: Mathlib's Hamiltonian
+cycles are those of undirected simple graphs, and the comparison is made for
+the undirected problem in the next section.
 
 This says nothing about whether Directed Hamiltonian Cycle is in P.
 
@@ -2194,8 +2197,9 @@ about growth rates.
   ([report](../research/reports/2026-12-25-reduction-sanity-circuits-complete-independent-audit.md)).
   The Python formula-size check has had no independent review.
 - Most NP-completeness results use unary indices and total decoders. Strict
-  formats are formalized only for the five undirected graph problems, for
-  Subset Sum and for Partition (not for Directed Hamiltonian Cycle), and
+  formats are formalized only for five graph problems (Independent Set,
+  Vertex Cover, Clique, 3-Colourability and Dominating Set), for Subset Sum
+  and for Partition (not for the two Hamiltonian cycle problems), and
   binary encodings only in `SubsetSum.lean` and
   `Partition.lean` (numbers, in one format) and `CnfSatBin.lean` (variable
   indices); other binary encodings are not

@@ -64,9 +64,9 @@ obligations on the statement itself, from the independent audit:
   repeated literals allowed is done, in `ExactThreeSat.lean`),
   and further Karp reductions beyond those formalized (Independent Set,
   Vertex Cover, Clique, 3-Colourability, Dominating Set, Hitting Set, Set
-  Cover, Directed Hamiltonian Cycle, and Subset Sum and Partition in
-  binary), for example the undirected Hamiltonian cycle problem, Hamiltonian
-  path, the travelling salesman problem or 3-dimensional matching; the
+  Cover, Directed and Undirected Hamiltonian Cycle, and Subset Sum and
+  Partition in binary), for example Hamiltonian path, the travelling
+  salesman problem or 3-dimensional matching; the
   textbook reduction from Subset Sum to Partition as an explicit map; binary
   encodings of the graph and set
   problems; binary formats for Subset Sum and Partition other than the one
